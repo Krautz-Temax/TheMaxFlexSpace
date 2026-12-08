@@ -27,8 +27,6 @@
       margin: 0;
       overflow-x: hidden;
     }
-    .gold-border { border-color: var(--gold); }
-    .gold-text { color: var(--gold); }
     .gold-bg { background-color: var(--gold); }
     .gold-bg:hover { background-color: var(--gold-dark); }
     .btn-outline-black {
@@ -69,11 +67,11 @@
       accent-color: var(--gold);
     }
     @media print {
-      header, #planner .lg\:col-span-4, #booking-form, footer, .no-print {
+      header, #planner .lg\:col-span-4, #specs, #booking-form, footer, .no-print {
         display: none !important;
       }
       #canvas-container {
-        height: 360px !important;
+        height: 340px !important;
         border: 1px solid #C19E63 !important;
       }
       body { background: #FFFFFF !important; }
@@ -127,11 +125,11 @@
           <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="heroBadge">Office Unit B • 38.5 m² • Direct Beschikbaar</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
-          <span data-i18n="heroTitle1">Professionele Vergader- &amp;</span>
+          <span data-i18n="heroTitle1">Professionele Vergader- &amp; </span>
           <span class="font-bold text-[#C19E63] block sm:inline" data-i18n="heroTitle2">Werkruimte op Maat</span>
         </h1>
         <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed" data-i18n="heroDesc">
-          Ontwerp uw ideale opstelling in onze interactieve 3D-visualisatie op ware schaal (7,4 m × 5,2 m). Kies het aantal stoelen, tafels en presentatieapparatuur voordat u boekt.
+          Ontwerp uw ideale opstelling in onze interactieve 3D-visualisatie op ware schaal (7,4 m × 5,2 m). Kies het aantal stoelen, tafels en optionele presentatieapparatuur voordat u uw aanvraag verstuurt.
         </p>
       </div>
 
@@ -139,10 +137,10 @@
       <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
         <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
           <div>
-            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 block" data-i18n="rateLabel">All-in Dagtarief</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 block" data-i18n="rateLabel">Basis Dagtarief</span>
             <div class="flex items-baseline gap-1 mt-1">
               <span class="text-4xl font-bold text-[#111111]">€100</span>
-              <span class="text-xs uppercase tracking-[0.15em] text-neutral-500" data-i18n="perDay">/ 1 dag</span>
+              <span class="text-xs uppercase tracking-[0.15em] text-neutral-500" data-i18n="perDay">/ dag</span>
             </div>
           </div>
           <div class="w-10 h-10 border-2 border-[#C19E63] flex items-center justify-center text-[#C19E63] font-bold text-xs">
@@ -152,7 +150,7 @@
         <ul class="mt-4 space-y-2 text-xs text-neutral-700">
           <li class="flex items-center gap-2.5">
             <span class="text-[#C19E63] font-bold">✓</span>
-            <span class="font-semibold text-[#111111]" data-i18n="incCoffee">Inclusief onbeperkt koffie &amp; water</span>
+            <span class="font-semibold text-[#111111]" data-i18n="incCoffee">Inclusief koffie &amp; water</span>
           </li>
           <li class="flex items-center gap-2.5">
             <span class="text-[#C19E63] font-bold">✓</span>
@@ -160,7 +158,7 @@
           </li>
           <li class="flex items-center gap-2.5">
             <span class="text-[#C19E63] font-bold">✓</span>
-            <span data-i18n="incWifi">High-speed zakelijke Wi-Fi &amp; klimaatbeheersing</span>
+            <span data-i18n="optRates">Opties: Whiteboard +€15 • 4K Scherm +€50</span>
           </li>
         </ul>
       </div>
@@ -267,7 +265,7 @@
 
           <!-- STEP 3: ROOM EQUIPMENT IN 3D -->
           <div class="border-t border-neutral-200 pt-5">
-            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step3">3. Extra Uitrusting in 3D Tonen</label>
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step3">3. Uitrusting &amp; Opties in 3D</label>
             <div class="space-y-2.5 text-xs">
               <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
                 <div class="flex items-center gap-2.5">
@@ -279,10 +277,10 @@
 
               <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
                 <div class="flex items-center gap-2.5">
-                  <input type="checkbox" id="toggle-screen" checked onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <input type="checkbox" id="toggle-screen" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
                   <span class="font-medium" data-i18n="eqScreen">65" 4K Presentatiescherm</span>
                 </div>
-                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+                <span class="text-[11px] font-bold text-[#111111]">+€50</span>
               </label>
 
               <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
@@ -290,7 +288,7 @@
                   <input type="checkbox" id="toggle-flipchart" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
                   <span class="font-medium" data-i18n="eqFlip">Whiteboard op Standaard</span>
                 </div>
-                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+                <span class="text-[11px] font-bold text-[#111111]">+€15</span>
               </label>
             </div>
           </div>
@@ -305,34 +303,59 @@
     </div>
   </section>
 
-  <!-- ARCHITECTURAL DETAILS & SPECIFICATIONS -->
+  <!-- ARCHITECTURAL DETAILS, PHOTO REFERENCE & SPECIFICATIONS -->
   <section id="specs" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="specsSub">Ruimte Specificaties</span>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="specsSub">Ruimte Specificaties &amp; Foto's</span>
         <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="specsTitle">Kenmerken van Office Unit B</h2>
+      </div>
+
+      <!-- PHOTO CARDS (Place Office unit B.jpg, Office Unit B - 2.jpg, Office Unit B - 3.jpg in repo root) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white border border-neutral-200 overflow-hidden">
+          <img src="Office unit B.jpg" alt="Office Unit B Angle 1" onerror="this.style.display='none'" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#C19E63]" data-i18n="ph1Tag">Aanzicht 01</div>
+            <div class="text-xs text-neutral-700 mt-1" data-i18n="ph1Cap">Boardroomopstelling, stalen raampartij en spiraalkanaal.</div>
+          </div>
+        </div>
+        <div class="bg-white border border-neutral-200 overflow-hidden">
+          <img src="Office Unit B - 2.jpg" alt="Office Unit B Angle 2" onerror="this.style.display='none'" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#C19E63]" data-i18n="ph2Tag">Aanzicht 02</div>
+            <div class="text-xs text-neutral-700 mt-1" data-i18n="ph2Cap">Zicht op de glaswand, galerij en LED-verlichting.</div>
+          </div>
+        </div>
+        <div class="bg-white border border-neutral-200 overflow-hidden">
+          <img src="Office Unit B - 3.jpg" alt="Office Unit B Angle 3" onerror="this.style.display='none'" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#C19E63]" data-i18n="ph3Tag">Aanzicht 03</div>
+            <div class="text-xs text-neutral-700 mt-1" data-i18n="ph3Cap">Ergonomische stoelen, loopruimte en wandkast.</div>
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="bg-white border border-neutral-200 p-6">
           <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp1Title">Afmetingen</div>
           <div class="text-xl font-semibold text-[#111111]">7,4 m × 5,2 m</div>
-          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp1Desc">Totale oppervlakte van 38,5 m² met een vrije plafondhoogte van 3,40 meter en industriële zichtlijnen.</p>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp1Desc">Totale oppervlakte van 38,5 m² met een plafondhoogte van 3,40 meter en industriële details.</p>
         </div>
         <div class="bg-white border border-neutral-200 p-6">
           <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp2Title">Daglicht &amp; Akoestiek</div>
           <div class="text-xl font-semibold text-[#111111]" data-i18n="sp2Val">Brede Glaspartij</div>
-          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp2Desc">Grote stalen raampartij met toegang tot de galerij, akoestisch antraciet tapijt en 4 hangende LED-lijnarmaturen.</p>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp2Desc">Grote raampartij met uitzicht op de galerij, antraciet tapijt en 4 hangende LED-lijnarmaturen.</p>
         </div>
         <div class="bg-white border border-neutral-200 p-6">
           <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp3Title">Koffie &amp; Water</div>
-          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp3Val">100% Inbegrepen</div>
-          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp3Desc">Verse koffie, thee en gekoeld water staan klaar voor u en uw gasten zonder verborgen meerkosten.</p>
+          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp3Val">Inbegrepen</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp3Desc">Koffie en water zijn inbegrepen in het basistarief van €100 per dag.</p>
         </div>
         <div class="bg-white border border-neutral-200 p-6">
-          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp4Title">Flexibele Indeling</div>
-          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp4Val">Tot 24 Personen</div>
-          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp4Desc">Wij zetten de tafels en ergonomische stoelen voor aankomst exact klaar volgens uw 3D-ontwerp.</p>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp4Title">Opties op Maat</div>
+          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp4Val">+€15 / +€50</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp4Desc">Voeg eenvoudig een whiteboard (+€15) of 65" 4K presentatiescherm (+€50) toe aan uw offerte.</p>
         </div>
       </div>
     </div>
@@ -345,7 +368,7 @@
       <div class="lg:col-span-7">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
         <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="bookTitle">Boek Office Unit B</h2>
-        <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Aanvragen inclusief uw offerte en 3D-opstelling worden automatisch verzonden naar info@themax.world.</p>
+        <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
 
         <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -377,7 +400,7 @@
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <button type="submit" id="btn-submit-booking" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
-              Offerte &amp; Aanvraag Versturen
+              Aanvraag Versturen via Gmail
             </button>
             <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
               🖨 Offerte Afdrukken
@@ -385,20 +408,23 @@
           </div>
         </form>
 
-        <!-- CONFIRMATION MESSAGE -->
+        <!-- CONFIRMATION & DIRECT GMAIL / MAILTO LINKS -->
         <div id="booking-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Aanvraag Verzonden</div>
-          <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw offerte &amp; 3D-opstelling zijn verzonden naar info@themax.world!</h3>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
+          <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Gmail is geopend voor info@themax.world</h3>
           <p id="conf-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
-          <div id="conf-mailto-fallback" class="hidden mt-3">
-            <a id="mailto-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
-              Open E-mailapp voor info@themax.world
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a id="gmail-link" href="#" target="_blank" rel="noopener" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openGmailBtn">
+              Open Gmail Opnieuw
+            </a>
+            <a id="mailto-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
+              Standaard E-mailapp
             </a>
           </div>
         </div>
       </div>
 
-      <!-- LIVE SUMMARY BOX -->
+      <!-- LIVE ITEMIZED QUOTE BOX -->
       <div class="lg:col-span-5">
         <div id="printable-quote" class="border-2 border-[#111111] bg-white p-6 sm:p-8">
           <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
@@ -408,7 +434,7 @@
 
           <div class="py-4 space-y-3 text-xs border-b border-neutral-200">
             <div class="flex justify-between">
-              <span class="text-neutral-500" data-i18n="sumRef">Offerte / Aanvraag aan:</span>
+              <span class="text-neutral-500" data-i18n="sumRef">Ontvanger:</span>
               <span class="font-semibold">info@themax.world</span>
             </div>
             <div class="flex justify-between">
@@ -416,16 +442,16 @@
               <span id="sum-layout" class="font-semibold uppercase">Boardroom</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-500" data-i18n="sumSeats">Aantal stoelen &amp; tafels:</span>
+              <span class="text-neutral-500" data-i18n="sumSeats">Stoelen &amp; tafels:</span>
               <span id="sum-seats" class="font-semibold">12 stoelen • 6 tafels</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-500" data-i18n="sumEquip">Inbegrepen uitrusting:</span>
-              <span id="sum-equip" class="font-semibold text-right">Koffie &amp; Water, 65" 4K Scherm</span>
+              <span class="text-neutral-500" data-i18n="sumBaseLine">Basisruimte (incl. koffie &amp; water):</span>
+              <span id="sum-base" class="font-semibold">€100</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-500" data-i18n="sumDuration">Duur:</span>
-              <span id="sum-days" class="font-semibold">1 dag × €100</span>
+              <span class="text-neutral-500" data-i18n="sumExtrasLine">Extra's (Scherm €50 / Whiteboard €15):</span>
+              <span id="sum-extras" class="font-semibold text-right">€0</span>
             </div>
           </div>
 
@@ -452,11 +478,17 @@
         <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Office Unit B • info@themax.world</span>
       </div>
       <div class="text-xs text-neutral-400">
-        €100 / dag • Incl. Koffie &amp; Water • 38.5 m²
+        €100 / dag • Whiteboard +€15 • 4K Scherm +€50
       </div>
     </div>
-    <!-- THREE.JS 3D SCENE & APP LOGIC -->
+  </footer>
+  <!-- THREE.JS 3D SCENE & APP LOGIC -->
   <script>
+    // --- PRICING CONSTANTS ---
+    const RATE_BASE_DAY = 100;
+    const RATE_SCREEN = 50;
+    const RATE_WHITEBOARD = 15;
+
     // --- TRANSLATIONS (NL / EN) ---
     let currentLang = 'nl';
     const i18n = {
@@ -469,12 +501,12 @@
         heroBadge: "Office Unit B • 38.5 m² • Direct Beschikbaar",
         heroTitle1: "Professionele Vergader- & ",
         heroTitle2: "Werkruimte op Maat",
-        heroDesc: "Ontwerp uw ideale opstelling in onze interactieve 3D-visualisatie op ware schaal (7,4 m × 5,2 m). Kies het aantal stoelen, tafels en presentatieapparatuur voordat u boekt.",
-        rateLabel: "All-in Dagtarief",
-        perDay: "/ 1 dag",
-        incCoffee: "Inclusief onbeperkt koffie & water",
+        heroDesc: "Ontwerp uw ideale opstelling in onze interactieve 3D-visualisatie op ware schaal (7,4 m × 5,2 m). Kies het aantal stoelen, tafels en optionele presentatieapparatuur voordat u uw aanvraag verstuurt.",
+        rateLabel: "Basis Dagtarief",
+        perDay: "/ dag",
+        incCoffee: "Inclusief koffie & water",
         incFurniture: "Modulaire tafels & ergonomische bureaustoelen",
-        incWifi: "High-speed zakelijke Wi-Fi & klimaatbeheersing",
+        optRates: "Opties: Whiteboard +€15 • 4K Scherm +€50",
         plannerSub: "Interactieve 3D Visualisatie",
         plannerTitle: "Configureer Office Unit B in 3D",
         cam3d: "3D Overzicht",
@@ -494,44 +526,51 @@
         step2: "2. Aantal Stoelen & Tafels Aanpassen",
         lblChairs: "Ergonomische Bureaustoelen",
         lblTables: "Modulaire Tafels (160×80cm)",
-        step3: "3. Extra Uitrusting in 3D Tonen",
+        step3: "3. Uitrusting & Opties in 3D",
         eqCoffee: "Koffie & Water Station",
         eqScreen: "65\" 4K Presentatiescherm",
         eqFlip: "Whiteboard op Standaard",
         eqIncluded: "Inbegrepen",
         useSetupBtn: "Gebruik Deze Opstelling voor Boeking",
-        specsSub: "Ruimte Specificaties",
+        specsSub: "Ruimte Specificaties & Foto's",
         specsTitle: "Kenmerken van Office Unit B",
+        ph1Tag: "Aanzicht 01",
+        ph1Cap: "Boardroomopstelling, stalen raampartij en spiraalkanaal.",
+        ph2Tag: "Aanzicht 02",
+        ph2Cap: "Zicht op de glaswand, galerij en LED-verlichting.",
+        ph3Tag: "Aanzicht 03",
+        ph3Cap: "Ergonomische stoelen, loopruimte en wandkast.",
         sp1Title: "Afmetingen",
-        sp1Desc: "Totale oppervlakte van 38,5 m² met een vrije plafondhoogte van 3,40 meter en industriële zichtlijnen.",
+        sp1Desc: "Totale oppervlakte van 38,5 m² met een plafondhoogte van 3,40 meter en industriële details.",
         sp2Title: "Daglicht & Akoestiek",
         sp2Val: "Brede Glaspartij",
-        sp2Desc: "Grote stalen raampartij met toegang tot de galerij, akoestisch antraciet tapijt en 4 hangende LED-lijnarmaturen.",
+        sp2Desc: "Grote raampartij met uitzicht op de galerij, antraciet tapijt en 4 hangende LED-lijnarmaturen.",
         sp3Title: "Koffie & Water",
-        sp3Val: "100% Inbegrepen",
-        sp3Desc: "Verse koffie, thee en gekoeld water staan klaar voor u en uw gasten zonder verborgen meerkosten.",
-        sp4Title: "Flexibele Indeling",
-        sp4Val: "Tot 24 Personen",
-        sp4Desc: "Wij zetten de tafels en ergonomische stoelen voor aankomst exact klaar volgens uw 3D-ontwerp.",
+        sp3Val: "Inbegrepen",
+        sp3Desc: "Koffie en water zijn inbegrepen in het basistarief van €100 per dag.",
+        sp4Title: "Opties op Maat",
+        sp4Val: "+€15 / +€50",
+        sp4Desc: "Voeg eenvoudig een whiteboard (+€15) of 65\" 4K presentatiescherm (+€50) toe aan uw offerte.",
         bookSub: "Direct Reserveren",
         bookTitle: "Boek Office Unit B",
-        bookMailHint: "Aanvragen inclusief uw offerte en 3D-opstelling worden automatisch verzonden naar info@themax.world.",
+        bookMailHint: "Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.",
         fDate: "Gewenste Startdatum *",
         fDays: "Aantal Dagen (€100 / dag)",
         fName: "Naam / Bedrijfsnaam *",
         fEmail: "E-mailadres *",
         fNotes: "Opmerkingen voor onze opbouwploeg",
-        fSubmit: "Offerte & Aanvraag Versturen",
+        fSubmit: "Aanvraag Versturen via Gmail",
         fPrint: "🖨 Offerte Afdrukken",
-        confBadge: "Aanvraag Verzonden",
-        confTitle: "Uw offerte & 3D-opstelling zijn verzonden naar info@themax.world!",
-        openMailClient: "Open E-mailapp voor info@themax.world",
+        confBadge: "Offerte Klaar voor Verzending",
+        confTitle: "Gmail is geopend voor info@themax.world",
+        openGmailBtn: "Open Gmail Opnieuw",
+        openMailClient: "Standaard E-mailapp",
         sumTitle: "Offerte & 3D Opstelling",
-        sumRef: "Offerte / Aanvraag aan:",
+        sumRef: "Ontvanger:",
         sumLayout: "Gekozen opstelling:",
-        sumSeats: "Aantal stoelen & tafels:",
-        sumEquip: "Inbegrepen uitrusting:",
-        sumDuration: "Duur:",
+        sumSeats: "Stoelen & tafels:",
+        sumBaseLine: "Basisruimte (incl. koffie & water):",
+        sumExtrasLine: "Extra's (Scherm €50 / Whiteboard €15):",
         sumTotal: "Totaalprijs",
         sumVat: "Incl. koffie, water & opbouw"
       },
@@ -544,12 +583,12 @@
         heroBadge: "Office Unit B • 38.5 m² • Available Now",
         heroTitle1: "Tailored Executive Meeting & ",
         heroTitle2: "Workspace",
-        heroDesc: "Design your ideal room setup in our true-to-scale 3D visualizer (7.4 m × 5.2 m). Customize chairs, tables, and presentation gear before booking.",
-        rateLabel: "All-In Daily Rate",
-        perDay: "/ 1 day",
-        incCoffee: "Includes unlimited coffee & water",
+        heroDesc: "Design your ideal room setup in our true-to-scale 3D visualizer (7.4 m × 5.2 m). Customize chairs, tables, and optional presentation gear before sending your inquiry.",
+        rateLabel: "Base Daily Rate",
+        perDay: "/ day",
+        incCoffee: "Includes coffee & water",
         incFurniture: "Modular tables & ergonomic mesh chairs",
-        incWifi: "High-speed business Wi-Fi & climate control",
+        optRates: "Add-ons: Whiteboard +€15 • 4K Screen +€50",
         plannerSub: "Interactive 3D Visualization",
         plannerTitle: "Configure Office Unit B in 3D",
         cam3d: "3D Overview",
@@ -569,44 +608,51 @@
         step2: "2. Adjust Chairs & Tables",
         lblChairs: "Ergonomic Mesh Chairs",
         lblTables: "Modular Tables (160×80cm)",
-        step3: "3. Toggle Room Equipment in 3D",
+        step3: "3. Equipment & Add-Ons in 3D",
         eqCoffee: "Coffee & Water Station",
         eqScreen: "65\" 4K Presentation Screen",
         eqFlip: "Standing Whiteboard",
         eqIncluded: "Included",
         useSetupBtn: "Apply Layout to Booking",
-        specsSub: "Room Specifications",
+        specsSub: "Room Specifications & Photos",
         specsTitle: "Office Unit B Architecture",
+        ph1Tag: "View 01",
+        ph1Cap: "Boardroom setup, dark-framed glazing, and spiral duct.",
+        ph2Tag: "View 02",
+        ph2Cap: "Glass partition, balcony rail, and linear LED lighting.",
+        ph3Tag: "View 03",
+        ph3Cap: "Ergonomic chairs, aisle clearance, and shelving unit.",
         sp1Title: "Dimensions",
-        sp1Desc: "Total floor area of 38.5 m² with a 3.40 m ceiling height, concrete beams, and industrial HVAC ductwork.",
+        sp1Desc: "Total floor area of 38.5 m² with a 3.40 m ceiling height and industrial features.",
         sp2Title: "Daylight & Acoustics",
         sp2Val: "Full Glass Partition",
-        sp2Desc: "Industrial dark-framed window wall overlooking the atrium, acoustic charcoal carpet, and 4 linear LED fixtures.",
+        sp2Desc: "Industrial window wall overlooking the balcony, charcoal carpet, and 4 linear LED fixtures.",
         sp3Title: "Coffee & Water",
-        sp3Val: "100% Included",
-        sp3Desc: "Fresh coffee, tea, and chilled water are included in your €100 daily booking rate.",
-        sp4Title: "Flexible Setup",
-        sp4Val: "Up to 24 Guests",
-        sp4Desc: "Our setup crew arranges the desks and ergonomic chairs prior to your arrival to match your 3D plan.",
-        bookSub: "Instant Reservation",
+        sp3Val: "Included",
+        sp3Desc: "Coffee and water are included in the €100 daily base rate.",
+        sp4Title: "Custom Add-Ons",
+        sp4Val: "+€15 / +€50",
+        sp4Desc: "Add a standing whiteboard (+€15) or 65\" 4K presentation screen (+€50) to your quote.",
+        bookSub: "Direct Reservation",
         bookTitle: "Book Office Unit B",
-        bookMailHint: "Requests including your quote and 3D layout are automatically sent to info@themax.world.",
+        bookMailHint: "Submitting opens Gmail directly with your complete quote and 3D layout addressed to info@themax.world.",
         fDate: "Preferred Start Date *",
         fDays: "Number of Days (€100 / day)",
         fName: "Name / Company *",
         fEmail: "Email Address *",
         fNotes: "Setup notes for our team",
-        fSubmit: "Send Quote & Request",
+        fSubmit: "Send Inquiry via Gmail",
         fPrint: "🖨 Print Quote",
-        confBadge: "Request Sent",
-        confTitle: "Your quote & 3D setup have been sent to info@themax.world!",
-        openMailClient: "Open Email App for info@themax.world",
+        confBadge: "Quote Ready to Send",
+        confTitle: "Gmail opened for info@themax.world",
+        openGmailBtn: "Open Gmail Again",
+        openMailClient: "Default Email App",
         sumTitle: "Quote & 3D Setup Summary",
-        sumRef: "Quote / Inquiry to:",
+        sumRef: "Recipient:",
         sumLayout: "Selected layout:",
         sumSeats: "Chairs & tables:",
-        sumEquip: "Included equipment:",
-        sumDuration: "Duration:",
+        sumBaseLine: "Base room (incl. coffee & water):",
+        sumExtrasLine: "Add-ons (Screen €50 / Board €15):",
         sumTotal: "Total Price",
         sumVat: "Incl. coffee, water & room setup"
       }
@@ -794,7 +840,6 @@
       top.receiveShadow = true;
       g.add(top);
 
-      // Subtle gold accent strip on table edge
       const goldEdge = new THREE.Mesh(new THREE.BoxGeometry(1.61, 0.012, 0.81), matGold);
       goldEdge.position.y = 0.72;
       g.add(goldEdge);
@@ -811,12 +856,9 @@
       return g;
     }
 
-    // FIXED ERGONOMIC CHAIR BUILDER
-    // Local +Z faces toward the table; backrest & spine sit on the rear (-Z) edge facing +Z toward the user.
     function createChair(x, z, rotY = 0) {
       const g = new THREE.Group();
 
-      // Central pneumatic column & 5 chrome legs with casters
       const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.36, 12), matBlackMetal);
       hub.position.y = 0.24;
       hub.castShadow = true;
@@ -838,14 +880,12 @@
         g.add(wheel);
       }
 
-      // Contoured seat cushion (centered at y = 0.46)
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.055, 0.46), matBlackMetal);
       seat.position.y = 0.46;
       seat.castShadow = true;
       seat.receiveShadow = true;
       g.add(seat);
 
-      // Armrests on left (-X) and right (+X)
       const armPostGeo = new THREE.BoxGeometry(0.035, 0.18, 0.04);
       const armPadGeo = new THREE.BoxGeometry(0.055, 0.025, 0.24);
       [-0.25, 0.25].forEach(ax => {
@@ -860,21 +900,18 @@
         g.add(pad);
       });
 
-      // Spine bar connecting seat rear (-Z) to lumbar/backrest
       const spine = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.34, 0.035), matBlackMetal);
       spine.position.set(0, 0.62, -0.22);
       spine.rotation.x = -0.1;
       spine.castShadow = true;
       g.add(spine);
 
-      // Ergonomic mesh backrest (at z = -0.24, y = 0.74, tilted slightly back)
       const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.42, 0.035), matMeshBack);
       back.position.set(0, 0.74, -0.24);
       back.rotation.x = -0.12;
       back.castShadow = true;
       g.add(back);
 
-      // Headrest mounted on top of backrest
       const neck = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.03), matBlackMetal);
       neck.position.set(0, 0.98, -0.265);
       g.add(neck);
@@ -890,7 +927,7 @@
       return g;
     }
 
-    // --- EQUIPMENT ITEMS (WITH IMPROVED STANDING WHITEBOARD) ---
+    // --- EQUIPMENT ITEMS ---
     function updateEquipment() {
       while (equipmentGroup.children.length > 0) {
         equipmentGroup.remove(equipmentGroup.children[0]);
@@ -900,7 +937,7 @@
       const hasScreen = document.getElementById('toggle-screen').checked;
       const hasWhiteboard = document.getElementById('toggle-flipchart').checked;
 
-      // 1. Coffee & Water Station
+      // 1. Coffee & Water Station (Included)
       if (hasCoffee) {
         const cg = new THREE.Group();
         const counter = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.88, 0.5), matBlackMetal);
@@ -923,7 +960,7 @@
         equipmentGroup.add(cg);
       }
 
-      // 2. 65" 4K Presentation Screen on Mobile Stand
+      // 2. 65" 4K Presentation Screen (+€50)
       if (hasScreen) {
         const sg = new THREE.Group();
         const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.85), matBlackMetal);
@@ -949,11 +986,9 @@
         equipmentGroup.add(sg);
       }
 
-      // 3. Standing Whiteboard with Gold Frame, Legs & Marker Tray
+      // 3. Standing Whiteboard (+€15)
       if (hasWhiteboard) {
         const wg = new THREE.Group();
-
-        // Two angled black stand legs
         [-0.52, 0.52].forEach(lx => {
           const leg = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.78, 0.04), matBlackMetal);
           leg.position.set(lx, 0.89, 0);
@@ -967,7 +1002,6 @@
           wg.add(foot);
         });
 
-        // Gold outer frame & crisp white writing surface
         const frame = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.96, 0.04), matGold);
         frame.position.set(0, 1.32, 0.04);
         frame.castShadow = true;
@@ -977,7 +1011,6 @@
         boardSurface.position.set(0, 1.32, 0.044);
         wg.add(boardSurface);
 
-        // Marker tray along bottom of whiteboard
         const tray = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.03, 0.09), matBlackMetal);
         tray.position.set(0, 0.83, 0.07);
         wg.add(tray);
@@ -1008,9 +1041,6 @@
           furnitureGroup.add(createTable(...tableCoords[i]));
         }
 
-        // Chair rotY faces +Z (toward table) when placed on -Z side, or 0 (facing +Z) when on -Z side:
-        // Local +Z is front of chair, so a chair on -Z side needs rotY = 0 (facing +Z),
-        // and a chair on +Z side needs rotY = Math.PI (facing -Z).
         const chairSlots = [
           [-1.3, -1.32, 0], [-0.45, -1.32, 0], [0.45, -1.32, 0], [1.3, -1.32, 0],
           [-1.3, 1.32, Math.PI], [-0.45, 1.32, Math.PI], [0.45, 1.32, Math.PI], [1.3, 1.32, Math.PI],
@@ -1050,7 +1080,6 @@
         for (let i = 0; i < Math.min(tablesCount, tableCoords.length); i++) {
           furnitureGroup.add(createTable(...tableCoords[i]));
         }
-        // Facing -X toward the left presentation screen (rotY = -Math.PI / 2)
         const chairSlots = [
           [-0.65, -1.35, -Math.PI / 2], [-0.65, -0.55, -Math.PI / 2],
           [-0.65, 0.55, -Math.PI / 2], [-0.65, 1.35, -Math.PI / 2],
@@ -1162,19 +1191,23 @@
       }
     }
 
-    // --- QUOTE, PRINT & AUTOMATIC GMAIL INQUIRY (info@themax.world) ---
-    function getEquipmentList() {
-      const eqList = [];
-      if (document.getElementById('toggle-coffee').checked) {
-        eqList.push(currentLang === 'nl' ? 'Koffie & Water Station' : 'Coffee & Water Station');
-      }
-      if (document.getElementById('toggle-screen').checked) {
-        eqList.push(currentLang === 'nl' ? '65" 4K Presentatiescherm' : '65" 4K Presentation Screen');
-      }
-      if (document.getElementById('toggle-flipchart').checked) {
-        eqList.push(currentLang === 'nl' ? 'Whiteboard op Standaard' : 'Standing Whiteboard');
-      }
-      return eqList;
+    // --- QUOTE CALCULATION & GMAIL COMPOSER LAUNCH ---
+    function calculatePricing() {
+      const days = Math.max(1, parseInt(document.getElementById('book-days').value || '1', 10));
+      const hasScreen = document.getElementById('toggle-screen').checked;
+      const hasWhiteboard = document.getElementById('toggle-flipchart').checked;
+      const hasCoffee = document.getElementById('toggle-coffee').checked;
+
+      const baseTotal = days * RATE_BASE_DAY;
+      const extrasTotal = (hasScreen ? RATE_SCREEN : 0) + (hasWhiteboard ? RATE_WHITEBOARD : 0);
+      const grandTotal = baseTotal + extrasTotal;
+
+      const selectedItems = [];
+      if (hasCoffee) selectedItems.push(currentLang === 'nl' ? 'Koffie & Water (incl.)' : 'Coffee & Water (incl.)');
+      if (hasScreen) selectedItems.push(currentLang === 'nl' ? '65" 4K Scherm (+€50)' : '65" 4K Screen (+€50)');
+      if (hasWhiteboard) selectedItems.push(currentLang === 'nl' ? 'Whiteboard (+€15)' : 'Whiteboard (+€15)');
+
+      return { days, baseTotal, extrasTotal, grandTotal, selectedItems };
     }
 
     function updateSummaryText() {
@@ -1190,109 +1223,72 @@
       document.getElementById('sum-seats').textContent = currentLang === 'nl'
         ? `${chairs} stoelen • ${tables} tafels`
         : `${chairs} chairs • ${tables} tables`;
-
-      const eqList = getEquipmentList();
-      document.getElementById('sum-equip').textContent = eqList.length ? eqList.join(', ') : '-';
       updateQuote();
     }
 
     function updateQuote() {
-      const days = Math.max(1, parseInt(document.getElementById('book-days').value || '1', 10));
-      const total = days * 100;
-      document.getElementById('sum-days').textContent = currentLang === 'nl'
-        ? `${days} dag(en) × €100`
-        : `${days} day(s) × €100`;
-      document.getElementById('sum-price').textContent = `€${total}`;
+      const { days, baseTotal, extrasTotal, grandTotal, selectedItems } = calculatePricing();
+      document.getElementById('sum-base').textContent = currentLang === 'nl'
+        ? `${days}d × €100 = €${baseTotal}`
+        : `${days}d × €100 = €${baseTotal}`;
+      document.getElementById('sum-extras').textContent = extrasTotal > 0
+        ? `+€${extrasTotal} (${selectedItems.filter(x => x.includes('€')).join(', ')})`
+        : '€0';
+      document.getElementById('sum-price').textContent = `€${grandTotal}`;
     }
 
     function printQuote() {
       window.print();
     }
 
-    async function submitBooking(e) {
+    function submitBooking(e) {
       e.preventDefault();
       const date = document.getElementById('book-date').value;
-      const days = Math.max(1, parseInt(document.getElementById('book-days').value || '1', 10));
       const name = document.getElementById('book-name').value.trim();
       const email = document.getElementById('book-email').value.trim();
       const notes = document.getElementById('book-notes').value.trim();
       const chairs = document.getElementById('slider-chairs').value;
       const tables = document.getElementById('slider-tables').value;
-      const equipText = getEquipmentList().join(', ') || 'None';
-      const total = days * 100;
+      const { days, baseTotal, extrasTotal, grandTotal, selectedItems } = calculatePricing();
 
-      const submitBtn = document.getElementById('btn-submit-booking');
-      submitBtn.disabled = true;
-
-      const quoteBody = [
-        `THE MAX — Office Unit B Booking & Quote`,
-        `------------------------------------`,
-        `Client / Company: ${name}`,
-        `Client Email: ${email}`,
+      const subject = `THE MAX Booking Inquiry (€${grandTotal}) — ${name} — Office Unit B (${date})`;
+      const bodyLines = [
+        `Hello THE MAX Team (info@themax.world),`,
+        ``,
+        `New booking inquiry & quote for Office Unit B (38.5 m², 7.4m x 5.2m):`,
+        `--------------------------------------------------`,
+        `Name / Company: ${name}`,
+        `Reply Email: ${email}`,
         `Start Date: ${date}`,
-        `Duration: ${days} day(s) @ €100/day`,
-        `Total Quote: €${total} (incl. coffee & water)`,
+        `Duration: ${days} day(s)`,
         `3D Layout: ${activePreset.toUpperCase()}`,
         `Chairs: ${chairs} | Tables: ${tables}`,
-        `Equipment: ${equipText}`,
-        `Notes: ${notes || '-'}`
+        `Equipment / Add-ons: ${selectedItems.join(', ') || 'Base only'}`,
+        ``,
+        `QUOTE BREAKDOWN:`,
+        `- Base Rate (${days} day(s) x €100, incl. coffee & water): €${baseTotal}`,
+        `- Add-ons (4K Screen +€50 / Whiteboard +€15): €${extrasTotal}`,
+        `- TOTAL QUOTE: €${grandTotal}`,
+        ``,
+        `Notes: ${notes || '-'}`,
+        `--------------------------------------------------`
       ].join('\n');
 
-      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(
-        `THE MAX Booking & Quote (€${total}) — ${name} (${date})`
-      )}&body=${encodeURIComponent(quoteBody)}`;
-      document.getElementById('mailto-link').href = mailtoUrl;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@themax.world&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
 
-      let sentAutomatically = false;
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/info@themax.world', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `THE MAX Booking & Quote (€${total}) — ${name} (${date})`,
-            _replyto: email,
-            client_name: name,
-            client_email: email,
-            start_date: date,
-            days: days,
-            total_quote: `€${total}`,
-            layout_3d: activePreset.toUpperCase(),
-            chairs: chairs,
-            tables: tables,
-            equipment: equipText,
-            notes: notes || '-',
-            full_quote_summary: quoteBody
-          })
-        });
-        const data = await res.json();
-        if (res.ok && (data.success === 'true' || data.success === true)) {
-          sentAutomatically = true;
-        }
-      } catch (err) {
-        sentAutomatically = false;
-      }
+      document.getElementById('gmail-link').href = gmailUrl;
+      document.getElementById('mailto-link').href = mailtoUrl;
 
       const confirmBox = document.getElementById('booking-confirm');
       const details = document.getElementById('conf-details');
-      const fallbackDiv = document.getElementById('conf-mailto-fallback');
       confirmBox.classList.remove('hidden');
 
-      if (sentAutomatically) {
-        fallbackDiv.classList.add('hidden');
-        details.textContent = currentLang === 'nl'
-          ? `Bedankt ${name}! Uw offerte (€${total} voor ${days} dag(en) incl. koffie & water) met ${chairs} stoelen, ${tables} tafels en ${activePreset.toUpperCase()}-opstelling is verzonden naar info@themax.world.`
-          : `Thank you ${name}! Your quote (€${total} for ${days} day(s) incl. coffee & water) with ${chairs} chairs, ${tables} tables, and ${activePreset.toUpperCase()} layout has been sent to info@themax.world.`;
-      } else {
-        fallbackDiv.classList.remove('hidden');
-        details.textContent = currentLang === 'nl'
-          ? `Uw offerte (€${total} voor ${days} dag(en)) is voorbereid voor info@themax.world. Klik hieronder om uw e-mailapp direct te openen of gebruik 'Offerte Afdrukken'.`
-          : `Your quote (€${total} for ${days} day(s)) is ready for info@themax.world. Click below to open your email client directly or use 'Print Quote'.`;
-      }
+      details.textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, ${days} dag(en), totaal €${grandTotal} met ${chairs} stoelen & ${tables} tafels in ${activePreset.toUpperCase()}) staat klaar in Gmail voor info@themax.world.`
+        : `Quote for ${name} (${date}, ${days} day(s), total €${grandTotal} with ${chairs} chairs & ${tables} tables in ${activePreset.toUpperCase()}) is prepared in Gmail for info@themax.world.`;
 
-      submitBtn.disabled = false;
+      window.open(gmailUrl, '_blank', 'noopener');
     }
 
     // INIT DEFAULT DATE & SCENE
@@ -1319,4 +1315,3 @@
   </script>
 </body>
 </html>
-  
