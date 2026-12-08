@@ -68,6 +68,16 @@
     input[type="range"] {
       accent-color: var(--gold);
     }
+    @media print {
+      header, #planner .lg\:col-span-4, #booking-form, footer, .no-print {
+        display: none !important;
+      }
+      #canvas-container {
+        height: 360px !important;
+        border: 1px solid #C19E63 !important;
+      }
+      body { background: #FFFFFF !important; }
+    }
   </style>
 </head>
 <body>
@@ -75,7 +85,7 @@
   <!-- TOP NAVIGATION -->
   <header class="border-b border-neutral-200 bg-white sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- THE MAX LOGO (Matches uploaded brand emblem) -->
+      <!-- THE MAX LOGO -->
       <a href="#" class="flex items-center gap-3.5 group">
         <div class="w-12 h-12 border-[3px] border-[#C19E63] bg-white flex flex-col items-center justify-center leading-none select-none">
           <span class="text-[11px] font-extralight tracking-[0.22em] text-[#111111] ml-[2px]">THE</span>
@@ -96,12 +106,12 @@
         </div>
 
         <!-- NL / EN TOGGLE -->
-        <div class="flex border border-neutral-300 text-xs font-semibold">
+        <div class="flex border border-neutral-300 text-xs font-semibold no-print">
           <button id="lang-nl" onclick="setLang('nl')" class="px-2.5 py-1.5 bg-[#111111] text-white transition">NL</button>
           <button id="lang-en" onclick="setLang('en')" class="px-2.5 py-1.5 bg-white text-[#111111] transition">EN</button>
         </div>
 
-        <a href="#booking" class="gold-bg text-white text-xs font-semibold uppercase tracking-[0.15em] px-5 py-3 transition">
+        <a href="#booking" class="gold-bg text-white text-xs font-semibold uppercase tracking-[0.15em] px-5 py-3 transition no-print">
           <span data-i18n="ctaBookShort">Boek Nu — €100</span>
         </a>
       </div>
@@ -164,7 +174,7 @@
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="plannerSub">Interactieve 3D Visualisatie</span>
         <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="plannerTitle">Configureer Office Unit B in 3D</h2>
       </div>
-      <div class="flex flex-wrap gap-2 text-xs">
+      <div class="flex flex-wrap gap-2 text-xs no-print">
         <button onclick="setCameraView('perspective')" id="cam-perspective" class="btn-outline-black active px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="cam3d">3D Overzicht</button>
         <button onclick="setCameraView('top')" id="cam-top" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camTop">Plattegrond (2D)</button>
         <button onclick="setCameraView('eye')" id="cam-eye" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camEye">Ooghoogte POV</button>
@@ -202,7 +212,7 @@
           </div>
 
           <!-- CONTROLS HINT -->
-          <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none" data-i18n="controlsHint">
+          <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none no-print" data-i18n="controlsHint">
             Sleep om te draaien • Scroll om te zoomen
           </div>
         </div>
@@ -237,7 +247,7 @@
           <!-- STEP 2: FINE-TUNE COUNTS -->
           <div class="mb-6 border-t border-neutral-200 pt-5">
             <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step2">2. Aantal Stoelen &amp; Tafels Aanpassen</label>
-            
+
             <div class="mb-4">
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-medium" data-i18n="lblChairs">Ergonomische Bureaustoelen</span>
@@ -278,7 +288,7 @@
               <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
                 <div class="flex items-center gap-2.5">
                   <input type="checkbox" id="toggle-flipchart" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
-                  <span class="font-medium" data-i18n="eqFlip">Flipover / Whiteboard</span>
+                  <span class="font-medium" data-i18n="eqFlip">Whiteboard op Standaard</span>
                 </div>
                 <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
               </label>
@@ -334,7 +344,8 @@
       <!-- FORM -->
       <div class="lg:col-span-7">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
-        <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-6" data-i18n="bookTitle">Boek Office Unit B</h2>
+        <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="bookTitle">Boek Office Unit B</h2>
+        <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Aanvragen inclusief uw offerte en 3D-opstelling worden automatisch verzonden naar info@themax.world.</p>
 
         <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -364,28 +375,42 @@
             <textarea id="book-notes" rows="3" placeholder="Bijv. aankomstuur of specifieke wensen voor koffie & water..." class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]"></textarea>
           </div>
 
-          <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition w-full sm:w-auto" data-i18n="fSubmit">
-            Reserveringsaanvraag Versturen
-          </button>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="btn-submit-booking" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
+              Offerte &amp; Aanvraag Versturen
+            </button>
+            <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
+              🖨 Offerte Afdrukken
+            </button>
+          </div>
         </form>
 
         <!-- CONFIRMATION MESSAGE -->
         <div id="booking-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Aanvraag Ontvangen</div>
-          <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw 3D-opstelling is opgeslagen!</h3>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Aanvraag Verzonden</div>
+          <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw offerte &amp; 3D-opstelling zijn verzonden naar info@themax.world!</h3>
           <p id="conf-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
+          <div id="conf-mailto-fallback" class="hidden mt-3">
+            <a id="mailto-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
+              Open E-mailapp voor info@themax.world
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- LIVE SUMMARY BOX -->
       <div class="lg:col-span-5">
-        <div class="border-2 border-[#111111] bg-white p-6 sm:p-8">
+        <div id="printable-quote" class="border-2 border-[#111111] bg-white p-6 sm:p-8">
           <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#111111]" data-i18n="sumTitle">Overzicht &amp; 3D Opstelling</span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#111111]" data-i18n="sumTitle">Offerte &amp; 3D Opstelling</span>
             <span class="text-xs font-bold text-[#C19E63]">OFFICE UNIT B</span>
           </div>
 
           <div class="py-4 space-y-3 text-xs border-b border-neutral-200">
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumRef">Offerte / Aanvraag aan:</span>
+              <span class="font-semibold">info@themax.world</span>
+            </div>
             <div class="flex justify-between">
               <span class="text-neutral-500" data-i18n="sumLayout">Gekozen opstelling:</span>
               <span id="sum-layout" class="font-semibold uppercase">Boardroom</span>
@@ -424,15 +449,13 @@
           <span class="text-[8px] font-extralight tracking-[0.2em] text-white">THE</span>
           <span class="text-[10px] font-extrabold tracking-[0.1em] text-[#C19E63]">MAX</span>
         </div>
-        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Office Unit B</span>
+        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Office Unit B • info@themax.world</span>
       </div>
       <div class="text-xs text-neutral-400">
         €100 / dag • Incl. Koffie &amp; Water • 38.5 m²
       </div>
     </div>
-  </footer>
-
-  <!-- THREE.JS 3D SCENE & APP LOGIC -->
+    <!-- THREE.JS 3D SCENE & APP LOGIC -->
   <script>
     // --- TRANSLATIONS (NL / EN) ---
     let currentLang = 'nl';
@@ -474,7 +497,7 @@
         step3: "3. Extra Uitrusting in 3D Tonen",
         eqCoffee: "Koffie & Water Station",
         eqScreen: "65\" 4K Presentatiescherm",
-        eqFlip: "Flipover / Whiteboard",
+        eqFlip: "Whiteboard op Standaard",
         eqIncluded: "Inbegrepen",
         useSetupBtn: "Gebruik Deze Opstelling voor Boeking",
         specsSub: "Ruimte Specificaties",
@@ -492,15 +515,19 @@
         sp4Desc: "Wij zetten de tafels en ergonomische stoelen voor aankomst exact klaar volgens uw 3D-ontwerp.",
         bookSub: "Direct Reserveren",
         bookTitle: "Boek Office Unit B",
+        bookMailHint: "Aanvragen inclusief uw offerte en 3D-opstelling worden automatisch verzonden naar info@themax.world.",
         fDate: "Gewenste Startdatum *",
         fDays: "Aantal Dagen (€100 / dag)",
         fName: "Naam / Bedrijfsnaam *",
         fEmail: "E-mailadres *",
         fNotes: "Opmerkingen voor onze opbouwploeg",
-        fSubmit: "Reserveringsaanvraag Versturen",
-        confBadge: "Aanvraag Ontvangen",
-        confTitle: "Uw 3D-opstelling is opgeslagen!",
-        sumTitle: "Overzicht & 3D Opstelling",
+        fSubmit: "Offerte & Aanvraag Versturen",
+        fPrint: "🖨 Offerte Afdrukken",
+        confBadge: "Aanvraag Verzonden",
+        confTitle: "Uw offerte & 3D-opstelling zijn verzonden naar info@themax.world!",
+        openMailClient: "Open E-mailapp voor info@themax.world",
+        sumTitle: "Offerte & 3D Opstelling",
+        sumRef: "Offerte / Aanvraag aan:",
         sumLayout: "Gekozen opstelling:",
         sumSeats: "Aantal stoelen & tafels:",
         sumEquip: "Inbegrepen uitrusting:",
@@ -545,7 +572,7 @@
         step3: "3. Toggle Room Equipment in 3D",
         eqCoffee: "Coffee & Water Station",
         eqScreen: "65\" 4K Presentation Screen",
-        eqFlip: "Flipchart / Whiteboard",
+        eqFlip: "Standing Whiteboard",
         eqIncluded: "Included",
         useSetupBtn: "Apply Layout to Booking",
         specsSub: "Room Specifications",
@@ -563,15 +590,19 @@
         sp4Desc: "Our setup crew arranges the desks and ergonomic chairs prior to your arrival to match your 3D plan.",
         bookSub: "Instant Reservation",
         bookTitle: "Book Office Unit B",
+        bookMailHint: "Requests including your quote and 3D layout are automatically sent to info@themax.world.",
         fDate: "Preferred Start Date *",
         fDays: "Number of Days (€100 / day)",
         fName: "Name / Company *",
         fEmail: "Email Address *",
         fNotes: "Setup notes for our team",
-        fSubmit: "Submit Booking Request",
-        confBadge: "Request Saved",
-        confTitle: "Your 3D layout has been attached!",
-        sumTitle: "Booking & 3D Setup Summary",
+        fSubmit: "Send Quote & Request",
+        fPrint: "🖨 Print Quote",
+        confBadge: "Request Sent",
+        confTitle: "Your quote & 3D setup have been sent to info@themax.world!",
+        openMailClient: "Open Email App for info@themax.world",
+        sumTitle: "Quote & 3D Setup Summary",
+        sumRef: "Quote / Inquiry to:",
         sumLayout: "Selected layout:",
         sumSeats: "Chairs & tables:",
         sumEquip: "Included equipment:",
@@ -602,7 +633,7 @@
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
     camera.position.set(5.4, 4.6, 6.2);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -637,9 +668,9 @@
     });
 
     // ROOM DIMENSIONS
-    const ROOM_W = 7.4; // X axis (parallel to windows)
-    const ROOM_D = 5.2; // Z axis (window at -Z, rear wall at +Z)
-    const ROOM_H = 3.4; // Y axis
+    const ROOM_W = 7.4;
+    const ROOM_D = 5.2;
+    const ROOM_H = 3.4;
 
     // MATERIALS
     const matCarpet = new THREE.MeshStandardMaterial({ color: 0x3A3D42, roughness: 0.92 });
@@ -650,7 +681,8 @@
     const matGold = new THREE.MeshStandardMaterial({ color: 0xC19E63, roughness: 0.35, metalness: 0.65 });
     const matWood = new THREE.MeshStandardMaterial({ color: 0x9E7B56, roughness: 0.65 });
     const matTableTop = new THREE.MeshStandardMaterial({ color: 0xF5F5F3, roughness: 0.45 });
-    const matBlackMetal = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.4, metalness: 0.5 });
+    const matBlackMetal = new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.45, metalness: 0.45 });
+    const matMeshBack = new THREE.MeshStandardMaterial({ color: 0x26282C, roughness: 0.75, metalness: 0.15 });
 
     // FLOOR + GOLD ARCHITECTURAL GRID
     const floor = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.1, ROOM_D), matCarpet);
@@ -665,24 +697,21 @@
     gridHelper.material.transparent = true;
     scene.add(gridHelper);
 
-    // WALLS (Cutaway front/right walls slightly lowered for clean 3D viewing)
-    // Left Wall (-X) with Radiator
+    // WALLS
     const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.15, ROOM_H, ROOM_D), matWall);
     leftWall.position.set(-ROOM_W / 2 - 0.075, ROOM_H / 2, 0);
     leftWall.receiveShadow = true;
     scene.add(leftWall);
 
-    // White Radiator on Left Wall
     const radiator = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.75, 1.3), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3 }));
     radiator.position.set(-ROOM_W / 2 + 0.07, 0.52, -1.1);
     scene.add(radiator);
 
-    // Right Wall (+X) - Low cutaway wall so camera sees inside clearly
     const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.1, ROOM_D), matWall);
     rightWall.position.set(ROOM_W / 2 + 0.075, 0.55, 0);
     scene.add(rightWall);
 
-    // Wood & Black Metal Shelving Unit on Right Wall (from photo)
+    // Wood & Black Metal Shelving Unit on Right Wall
     const shelfGroup = new THREE.Group();
     const shelfFrame = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.25, 1.4), matBlackMetal);
     shelfFrame.position.y = 0.625;
@@ -692,7 +721,6 @@
       plank.position.y = sy;
       shelfGroup.add(plank);
     });
-    // Plant pot accent on shelf
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.18, 12), matGold);
     pot.position.set(0, 1.33, 0.35);
     shelfGroup.add(pot);
@@ -702,7 +730,7 @@
     shelfGroup.position.set(ROOM_W / 2 - 0.25, 0, 0.6);
     scene.add(shelfGroup);
 
-    // Rear Wall (+Z) - Cutaway height 1.1m with Gold Trim
+    // Rear Wall (+Z) with Gold Trim
     const rearWall = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W + 0.3, 1.1, 0.15), matWall);
     rearWall.position.set(0, 0.55, ROOM_D / 2 + 0.075);
     scene.add(rearWall);
@@ -710,26 +738,23 @@
     goldTrim.position.set(0, 1.11, ROOM_D / 2 + 0.075);
     scene.add(goldTrim);
 
-    // WINDOW WALL (-Z) - Industrial Dark-Framed Partition + Spiral HVAC Duct + Linear Lights
+    // Window Wall (-Z) + Spiral HVAC Duct + Linear LED Fixtures
     const winWallGroup = new THREE.Group();
-    // Main glass pane
     const glassPane = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W - 0.4, 2.75, 0.04), matGlass);
     glassPane.position.set(0, 1.4, -ROOM_D / 2);
     winWallGroup.add(glassPane);
 
-    // Vertical dark mullions & door frame
     [-3.5, -2.5, -1.65, -0.75, 0.75, 1.85, 2.35, 3.5].forEach(mx => {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.8, 0.1), matWindowFrame);
       post.position.set(mx, 1.4, -ROOM_D / 2);
       winWallGroup.add(post);
     });
-    // Horizontal transoms (bottom, door top 2.1m, top 2.75m)
     [0.04, 2.12, 2.76].forEach(my => {
       const bar = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.08, 0.1), matWindowFrame);
       bar.position.set(0, my, -ROOM_D / 2);
       winWallGroup.add(bar);
     });
-    // Exterior balcony railing visible outside glass
+
     const railTop = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.04, 0.04), matDuct);
     railTop.position.set(0, 1.05, -ROOM_D / 2 - 0.55);
     winWallGroup.add(railTop);
@@ -739,13 +764,11 @@
       winWallGroup.add(baluster);
     }
 
-    // Exposed Silver Spiral HVAC Duct along top of window wall
     const hvacDuct = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, ROOM_W, 20), matDuct);
     hvacDuct.rotation.z = Math.PI / 2;
     hvacDuct.position.set(0, 3.05, -ROOM_D / 2 + 0.22);
     winWallGroup.add(hvacDuct);
 
-    // 4 Suspended Linear LED Ceiling Fixtures
     [-2.4, -0.8, 0.8, 2.4].forEach(lx => {
       const fixture = new THREE.Mesh(
         new THREE.BoxGeometry(0.14, 0.06, 2.6),
@@ -756,7 +779,7 @@
     });
     scene.add(winWallGroup);
 
-    // --- FURNITURE BUILDERS ---
+    // --- FURNITURE & EQUIPMENT GROUPS ---
     const furnitureGroup = new THREE.Group();
     scene.add(furnitureGroup);
 
@@ -771,11 +794,15 @@
       top.receiveShadow = true;
       g.add(top);
 
-      // Modesty panel & 4 black metal legs
-      const legGeo = new THREE.BoxGeometry(0.05, 0.72, 0.05);
+      // Subtle gold accent strip on table edge
+      const goldEdge = new THREE.Mesh(new THREE.BoxGeometry(1.61, 0.012, 0.81), matGold);
+      goldEdge.position.y = 0.72;
+      g.add(goldEdge);
+
+      const legGeo = new THREE.BoxGeometry(0.05, 0.71, 0.05);
       [[-0.74, -0.34], [0.74, -0.34], [-0.74, 0.34], [0.74, 0.34]].forEach(([lx, lz]) => {
         const leg = new THREE.Mesh(legGeo, matBlackMetal);
-        leg.position.set(lx, 0.36, lz);
+        leg.position.set(lx, 0.355, lz);
         leg.castShadow = true;
         g.add(leg);
       });
@@ -784,31 +811,78 @@
       return g;
     }
 
+    // FIXED ERGONOMIC CHAIR BUILDER
+    // Local +Z faces toward the table; backrest & spine sit on the rear (-Z) edge facing +Z toward the user.
     function createChair(x, z, rotY = 0) {
       const g = new THREE.Group();
-      // Chrome 5-star base + stem
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 5), matDuct);
-      base.position.y = 0.04;
-      g.add(base);
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 8), matBlackMetal);
-      stem.position.y = 0.25;
-      g.add(stem);
 
-      // Seat cushion
-      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.06, 0.46), matBlackMetal);
-      seat.position.y = 0.47;
+      // Central pneumatic column & 5 chrome legs with casters
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.36, 12), matBlackMetal);
+      hub.position.y = 0.24;
+      hub.castShadow = true;
+      g.add(hub);
+
+      const legGeo = new THREE.BoxGeometry(0.032, 0.028, 0.28);
+      for (let i = 0; i < 5; i++) {
+        const angle = (i * Math.PI * 2) / 5;
+        const arm = new THREE.Mesh(legGeo, matDuct);
+        const radius = 0.14;
+        arm.position.set(Math.sin(angle) * radius, 0.075, Math.cos(angle) * radius);
+        arm.rotation.y = angle;
+        arm.castShadow = true;
+        g.add(arm);
+
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.028, 10), matBlackMetal);
+        wheel.rotation.z = Math.PI / 2;
+        wheel.position.set(Math.sin(angle) * 0.27, 0.025, Math.cos(angle) * 0.27);
+        g.add(wheel);
+      }
+
+      // Contoured seat cushion (centered at y = 0.46)
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.055, 0.46), matBlackMetal);
+      seat.position.y = 0.46;
       seat.castShadow = true;
+      seat.receiveShadow = true;
       g.add(seat);
 
-      // Mesh backrest + headrest
-      const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.52, 0.05), matBlackMetal);
-      back.position.set(0, 0.76, -0.21);
-      back.rotation.x = -0.08;
+      // Armrests on left (-X) and right (+X)
+      const armPostGeo = new THREE.BoxGeometry(0.035, 0.18, 0.04);
+      const armPadGeo = new THREE.BoxGeometry(0.055, 0.025, 0.24);
+      [-0.25, 0.25].forEach(ax => {
+        const post = new THREE.Mesh(armPostGeo, matBlackMetal);
+        post.position.set(ax, 0.56, 0.02);
+        post.castShadow = true;
+        g.add(post);
+
+        const pad = new THREE.Mesh(armPadGeo, matBlackMetal);
+        pad.position.set(ax, 0.655, 0.04);
+        pad.castShadow = true;
+        g.add(pad);
+      });
+
+      // Spine bar connecting seat rear (-Z) to lumbar/backrest
+      const spine = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.34, 0.035), matBlackMetal);
+      spine.position.set(0, 0.62, -0.22);
+      spine.rotation.x = -0.1;
+      spine.castShadow = true;
+      g.add(spine);
+
+      // Ergonomic mesh backrest (at z = -0.24, y = 0.74, tilted slightly back)
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.42, 0.035), matMeshBack);
+      back.position.set(0, 0.74, -0.24);
+      back.rotation.x = -0.12;
       back.castShadow = true;
       g.add(back);
 
-      const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.05), matBlackMetal);
-      headrest.position.set(0, 1.1, -0.23);
+      // Headrest mounted on top of backrest
+      const neck = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.03), matBlackMetal);
+      neck.position.set(0, 0.98, -0.265);
+      g.add(neck);
+
+      const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 0.035), matMeshBack);
+      headrest.position.set(0, 1.06, -0.275);
+      headrest.rotation.x = -0.08;
+      headrest.castShadow = true;
       g.add(headrest);
 
       g.position.set(x, 0, z);
@@ -816,7 +890,7 @@
       return g;
     }
 
-    // --- EQUIPMENT ITEMS ---
+    // --- EQUIPMENT ITEMS (WITH IMPROVED STANDING WHITEBOARD) ---
     function updateEquipment() {
       while (equipmentGroup.children.length > 0) {
         equipmentGroup.remove(equipmentGroup.children[0]);
@@ -824,61 +898,93 @@
 
       const hasCoffee = document.getElementById('toggle-coffee').checked;
       const hasScreen = document.getElementById('toggle-screen').checked;
-      const hasFlip = document.getElementById('toggle-flipchart').checked;
+      const hasWhiteboard = document.getElementById('toggle-flipchart').checked;
 
-      // 1. Coffee & Water Station (Front-left corner near radiator/door)
+      // 1. Coffee & Water Station
       if (hasCoffee) {
         const cg = new THREE.Group();
         const counter = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.88, 0.5), matBlackMetal);
         counter.position.y = 0.44;
+        counter.castShadow = true;
         cg.add(counter);
         const top = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.04, 0.54), matGold);
         top.position.y = 0.89;
         cg.add(top);
-        // Espresso machine & water dispenser
+
         const machine = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.38, 0.32), matDuct);
         machine.position.set(-0.25, 1.09, 0);
         cg.add(machine);
+
         const dispenser = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.34, 12), matGlass);
         dispenser.position.set(0.25, 1.07, 0);
         cg.add(dispenser);
+
         cg.position.set(-2.95, 0, 1.85);
         equipmentGroup.add(cg);
       }
 
-      // 2. 65" 4K Presentation Screen on Mobile Stand (Left wall focal point)
+      // 2. 65" 4K Presentation Screen on Mobile Stand
       if (hasScreen) {
         const sg = new THREE.Group();
         const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.85), matBlackMetal);
         standBase.position.y = 0.02;
+        standBase.castShadow = true;
         sg.add(standBase);
+
         const pole = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 0.08), matBlackMetal);
         pole.position.y = 0.75;
+        pole.castShadow = true;
         sg.add(pole);
+
         const tv = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.86, 1.48), matBlackMetal);
         tv.position.set(0.03, 1.45, 0);
+        tv.castShadow = true;
         sg.add(tv);
+
         const screenGlow = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.80, 1.42), matGold);
         screenGlow.position.set(0.062, 1.45, 0);
         sg.add(screenGlow);
+
         sg.position.set(-3.15, 0, -0.15);
         equipmentGroup.add(sg);
       }
 
-      // 3. Flipchart / Whiteboard (Front-right corner)
-      if (hasFlip) {
-        const fg = new THREE.Group();
-        const easel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.75, 0.72), matBlackMetal);
-        easel.position.y = 0.9;
-        easel.rotation.z = -0.12;
-        fg.add(easel);
-        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.95, 0.66), matTableTop);
-        pad.position.set(-0.02, 1.25, 0);
-        pad.rotation.z = -0.12;
-        fg.add(pad);
-        fg.position.set(2.75, 0, -1.75);
-        fg.rotation.y = -0.5;
-        equipmentGroup.add(fg);
+      // 3. Standing Whiteboard with Gold Frame, Legs & Marker Tray
+      if (hasWhiteboard) {
+        const wg = new THREE.Group();
+
+        // Two angled black stand legs
+        [-0.52, 0.52].forEach(lx => {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.78, 0.04), matBlackMetal);
+          leg.position.set(lx, 0.89, 0);
+          leg.rotation.x = 0.08;
+          leg.castShadow = true;
+          wg.add(leg);
+
+          const foot = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.45), matBlackMetal);
+          foot.position.set(lx, 0.015, 0.05);
+          foot.castShadow = true;
+          wg.add(foot);
+        });
+
+        // Gold outer frame & crisp white writing surface
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.96, 0.04), matGold);
+        frame.position.set(0, 1.32, 0.04);
+        frame.castShadow = true;
+        wg.add(frame);
+
+        const boardSurface = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.88, 0.045), matTableTop);
+        boardSurface.position.set(0, 1.32, 0.044);
+        wg.add(boardSurface);
+
+        // Marker tray along bottom of whiteboard
+        const tray = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.03, 0.09), matBlackMetal);
+        tray.position.set(0, 0.83, 0.07);
+        wg.add(tray);
+
+        wg.position.set(2.55, 0, -1.75);
+        wg.rotation.y = -0.6;
+        equipmentGroup.add(wg);
       }
 
       updateSummaryText();
@@ -893,7 +999,6 @@
       }
 
       if (mode === 'boardroom') {
-        // Exact photo layout: 6 desks forming hollow rectangle (2 top, 2 bottom, 1 left, 1 right)
         const tableCoords = [
           [-0.85, -0.75, 0], [0.85, -0.75, 0],
           [-0.85, 0.75, 0], [0.85, 0.75, 0],
@@ -903,15 +1008,17 @@
           furnitureGroup.add(createTable(...tableCoords[i]));
         }
 
+        // Chair rotY faces +Z (toward table) when placed on -Z side, or 0 (facing +Z) when on -Z side:
+        // Local +Z is front of chair, so a chair on -Z side needs rotY = 0 (facing +Z),
+        // and a chair on +Z side needs rotY = Math.PI (facing -Z).
         const chairSlots = [
-          [-1.3, -1.32, Math.PI], [-0.45, -1.32, Math.PI], [0.45, -1.32, Math.PI], [1.3, -1.32, Math.PI],
-          [-1.3, 1.32, 0], [-0.45, 1.32, 0], [0.45, 1.32, 0], [1.3, 1.32, 0],
-          [-2.62, -0.4, -Math.PI / 2], [-2.62, 0.4, -Math.PI / 2],
-          [2.62, -0.4, Math.PI / 2], [2.62, 0.4, Math.PI / 2],
-          // Overflow outer chairs if slider > 12
-          [-1.9, -1.32, Math.PI], [1.9, -1.32, Math.PI], [-1.9, 1.32, 0], [1.9, 1.32, 0],
-          [-2.62, -1.0, -Math.PI / 2], [-2.62, 1.0, -Math.PI / 2], [2.62, -1.0, Math.PI / 2], [2.62, 1.0, Math.PI / 2],
-          [-0.85, -1.85, Math.PI], [0.85, -1.85, Math.PI], [-0.85, 1.85, 0], [0.85, 1.85, 0]
+          [-1.3, -1.32, 0], [-0.45, -1.32, 0], [0.45, -1.32, 0], [1.3, -1.32, 0],
+          [-1.3, 1.32, Math.PI], [-0.45, 1.32, Math.PI], [0.45, 1.32, Math.PI], [1.3, 1.32, Math.PI],
+          [-2.62, -0.4, Math.PI / 2], [-2.62, 0.4, Math.PI / 2],
+          [2.62, -0.4, -Math.PI / 2], [2.62, 0.4, -Math.PI / 2],
+          [-1.9, -1.32, 0], [1.9, -1.32, 0], [-1.9, 1.32, Math.PI], [1.9, 1.32, Math.PI],
+          [-2.62, -1.0, Math.PI / 2], [-2.62, 1.0, Math.PI / 2], [2.62, -1.0, -Math.PI / 2], [2.62, 1.0, -Math.PI / 2],
+          [-0.85, -1.85, 0], [0.85, -1.85, 0], [-0.85, 1.85, Math.PI], [0.85, 1.85, Math.PI]
         ];
         for (let i = 0; i < Math.min(chairsCount, chairSlots.length); i++) {
           furnitureGroup.add(createChair(...chairSlots[i]));
@@ -926,16 +1033,15 @@
           furnitureGroup.add(createTable(...tableCoords[i]));
         }
         const chairSlots = [
-          [-1.0, -1.5, Math.PI], [-0.1, -1.5, Math.PI], [0.8, -1.5, Math.PI], [1.65, -1.5, Math.PI],
-          [-1.0, 1.5, 0], [-0.1, 1.5, 0], [0.8, 1.5, 0], [1.65, 1.5, 0],
-          [2.82, -0.4, Math.PI / 2], [2.82, 0.4, Math.PI / 2],
-          [-1.4, -0.35, 0], [-1.4, 0.35, Math.PI], [0.4, -0.35, 0], [0.4, 0.35, Math.PI]
+          [-1.0, -1.5, 0], [-0.1, -1.5, 0], [0.8, -1.5, 0], [1.65, -1.5, 0],
+          [-1.0, 1.5, Math.PI], [-0.1, 1.5, Math.PI], [0.8, 1.5, Math.PI], [1.65, 1.5, Math.PI],
+          [2.82, -0.4, -Math.PI / 2], [2.82, 0.4, -Math.PI / 2],
+          [-1.4, -0.35, Math.PI], [-1.4, 0.35, 0], [0.4, -0.35, Math.PI], [0.4, 0.35, 0]
         ];
         for (let i = 0; i < Math.min(chairsCount, chairSlots.length); i++) {
           furnitureGroup.add(createChair(...chairSlots[i]));
         }
       } else if (mode === 'classroom') {
-        // 3 columns x 2 rows facing left presentation screen
         const tableCoords = [
           [-1.2, -0.95, Math.PI / 2], [-1.2, 0.95, Math.PI / 2],
           [0.3, -0.95, Math.PI / 2], [0.3, 0.95, Math.PI / 2],
@@ -944,21 +1050,21 @@
         for (let i = 0; i < Math.min(tablesCount, tableCoords.length); i++) {
           furnitureGroup.add(createTable(...tableCoords[i]));
         }
+        // Facing -X toward the left presentation screen (rotY = -Math.PI / 2)
         const chairSlots = [
-          [-0.65, -1.35, Math.PI / 2], [-0.65, -0.55, Math.PI / 2],
-          [-0.65, 0.55, Math.PI / 2], [-0.65, 1.35, Math.PI / 2],
-          [0.85, -1.35, Math.PI / 2], [0.85, -0.55, Math.PI / 2],
-          [0.85, 0.55, Math.PI / 2], [0.85, 1.35, Math.PI / 2],
-          [2.35, -1.35, Math.PI / 2], [2.35, -0.55, Math.PI / 2],
-          [2.35, 0.55, Math.PI / 2], [2.35, 1.35, Math.PI / 2],
-          [-0.65, 0, Math.PI / 2], [0.85, 0, Math.PI / 2], [2.35, 0, Math.PI / 2],
-          [2.95, -1.2, Math.PI / 2], [2.95, -0.4, Math.PI / 2], [2.95, 0.4, Math.PI / 2], [2.95, 1.2, Math.PI / 2]
+          [-0.65, -1.35, -Math.PI / 2], [-0.65, -0.55, -Math.PI / 2],
+          [-0.65, 0.55, -Math.PI / 2], [-0.65, 1.35, -Math.PI / 2],
+          [0.85, -1.35, -Math.PI / 2], [0.85, -0.55, -Math.PI / 2],
+          [0.85, 0.55, -Math.PI / 2], [0.85, 1.35, -Math.PI / 2],
+          [2.35, -1.35, -Math.PI / 2], [2.35, -0.55, -Math.PI / 2],
+          [2.35, 0.55, -Math.PI / 2], [2.35, 1.35, -Math.PI / 2],
+          [-0.65, 0, -Math.PI / 2], [0.85, 0, -Math.PI / 2], [2.35, 0, -Math.PI / 2],
+          [2.95, -1.2, -Math.PI / 2], [2.95, -0.4, -Math.PI / 2], [2.95, 0.4, -Math.PI / 2], [2.95, 1.2, -Math.PI / 2]
         ];
         for (let i = 0; i < Math.min(chairsCount, chairSlots.length); i++) {
           furnitureGroup.add(createChair(...chairSlots[i]));
         }
       } else if (mode === 'theater') {
-        // 1 speaker table + rows of chairs facing screen
         if (tablesCount > 0) {
           furnitureGroup.add(createTable(-2.1, -1.35, Math.PI / 2));
         }
@@ -968,12 +1074,11 @@
         for (let r = 0; r < rowsX.length; r++) {
           for (let c = 0; c < colsZ.length; c++) {
             if (placed >= chairsCount) break;
-            furnitureGroup.add(createChair(rowsX[r], colsZ[c], Math.PI / 2));
+            furnitureGroup.add(createChair(rowsX[r], colsZ[c], -Math.PI / 2));
             placed++;
           }
         }
       } else {
-        // Custom slider arrangement
         for (let t = 0; t < tablesCount; t++) {
           const col = t % 2;
           const row = Math.floor(t / 2);
@@ -982,11 +1087,10 @@
         for (let c = 0; c < chairsCount; c++) {
           const row = Math.floor(c / 4);
           const col = c % 4;
-          furnitureGroup.add(createChair(-1.8 + row * 0.9, -1.4 + col * 0.92, Math.PI / 2));
+          furnitureGroup.add(createChair(-1.8 + row * 0.9, -1.4 + col * 0.92, -Math.PI / 2));
         }
       }
 
-      // Update HUD & Sliders
       document.getElementById('hud-guests').textContent = chairsCount;
       document.getElementById('hud-tables').textContent = tablesCount;
       document.getElementById('hud-sqm-pp').textContent = (38.5 / Math.max(chairsCount, 1)).toFixed(1);
@@ -1058,7 +1162,21 @@
       }
     }
 
-    // --- QUOTE & BOOKING SUMMARY ---
+    // --- QUOTE, PRINT & AUTOMATIC GMAIL INQUIRY (info@themax.world) ---
+    function getEquipmentList() {
+      const eqList = [];
+      if (document.getElementById('toggle-coffee').checked) {
+        eqList.push(currentLang === 'nl' ? 'Koffie & Water Station' : 'Coffee & Water Station');
+      }
+      if (document.getElementById('toggle-screen').checked) {
+        eqList.push(currentLang === 'nl' ? '65" 4K Presentatiescherm' : '65" 4K Presentation Screen');
+      }
+      if (document.getElementById('toggle-flipchart').checked) {
+        eqList.push(currentLang === 'nl' ? 'Whiteboard op Standaard' : 'Standing Whiteboard');
+      }
+      return eqList;
+    }
+
     function updateSummaryText() {
       const chairs = document.getElementById('slider-chairs').value;
       const tables = document.getElementById('slider-tables').value;
@@ -1073,10 +1191,7 @@
         ? `${chairs} stoelen • ${tables} tafels`
         : `${chairs} chairs • ${tables} tables`;
 
-      const eqList = [];
-      if (document.getElementById('toggle-coffee').checked) eqList.push(currentLang === 'nl' ? 'Koffie & Water' : 'Coffee & Water');
-      if (document.getElementById('toggle-screen').checked) eqList.push(currentLang === 'nl' ? '65" 4K Scherm' : '65" 4K Screen');
-      if (document.getElementById('toggle-flipchart').checked) eqList.push('Flipover');
+      const eqList = getEquipmentList();
       document.getElementById('sum-equip').textContent = eqList.length ? eqList.join(', ') : '-';
       updateQuote();
     }
@@ -1090,22 +1205,94 @@
       document.getElementById('sum-price').textContent = `€${total}`;
     }
 
-    function submitBooking(e) {
+    function printQuote() {
+      window.print();
+    }
+
+    async function submitBooking(e) {
       e.preventDefault();
       const date = document.getElementById('book-date').value;
-      const days = document.getElementById('book-days').value;
-      const name = document.getElementById('book-name').value;
+      const days = Math.max(1, parseInt(document.getElementById('book-days').value || '1', 10));
+      const name = document.getElementById('book-name').value.trim();
+      const email = document.getElementById('book-email').value.trim();
+      const notes = document.getElementById('book-notes').value.trim();
       const chairs = document.getElementById('slider-chairs').value;
       const tables = document.getElementById('slider-tables').value;
+      const equipText = getEquipmentList().join(', ') || 'None';
       const total = days * 100;
+
+      const submitBtn = document.getElementById('btn-submit-booking');
+      submitBtn.disabled = true;
+
+      const quoteBody = [
+        `THE MAX — Office Unit B Booking & Quote`,
+        `------------------------------------`,
+        `Client / Company: ${name}`,
+        `Client Email: ${email}`,
+        `Start Date: ${date}`,
+        `Duration: ${days} day(s) @ €100/day`,
+        `Total Quote: €${total} (incl. coffee & water)`,
+        `3D Layout: ${activePreset.toUpperCase()}`,
+        `Chairs: ${chairs} | Tables: ${tables}`,
+        `Equipment: ${equipText}`,
+        `Notes: ${notes || '-'}`
+      ].join('\n');
+
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(
+        `THE MAX Booking & Quote (€${total}) — ${name} (${date})`
+      )}&body=${encodeURIComponent(quoteBody)}`;
+      document.getElementById('mailto-link').href = mailtoUrl;
+
+      let sentAutomatically = false;
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/info@themax.world', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `THE MAX Booking & Quote (€${total}) — ${name} (${date})`,
+            _replyto: email,
+            client_name: name,
+            client_email: email,
+            start_date: date,
+            days: days,
+            total_quote: `€${total}`,
+            layout_3d: activePreset.toUpperCase(),
+            chairs: chairs,
+            tables: tables,
+            equipment: equipText,
+            notes: notes || '-',
+            full_quote_summary: quoteBody
+          })
+        });
+        const data = await res.json();
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          sentAutomatically = true;
+        }
+      } catch (err) {
+        sentAutomatically = false;
+      }
 
       const confirmBox = document.getElementById('booking-confirm');
       const details = document.getElementById('conf-details');
+      const fallbackDiv = document.getElementById('conf-mailto-fallback');
       confirmBox.classList.remove('hidden');
 
-      details.textContent = currentLang === 'nl'
-        ? `Bedankt ${name}! Uw reservering voor Office Unit B op ${date} (${days} dag(en) — €${total} incl. koffie & water) met ${chairs} stoelen en ${tables} tafels in ${activePreset.toUpperCase()}-opstelling staat geregistreerd.`
-        : `Thank you ${name}! Your booking request for Office Unit B on ${date} (${days} day(s) — €${total} incl. coffee & water) with ${chairs} chairs and ${tables} tables in ${activePreset.toUpperCase()} layout is recorded.`;
+      if (sentAutomatically) {
+        fallbackDiv.classList.add('hidden');
+        details.textContent = currentLang === 'nl'
+          ? `Bedankt ${name}! Uw offerte (€${total} voor ${days} dag(en) incl. koffie & water) met ${chairs} stoelen, ${tables} tafels en ${activePreset.toUpperCase()}-opstelling is verzonden naar info@themax.world.`
+          : `Thank you ${name}! Your quote (€${total} for ${days} day(s) incl. coffee & water) with ${chairs} chairs, ${tables} tables, and ${activePreset.toUpperCase()} layout has been sent to info@themax.world.`;
+      } else {
+        fallbackDiv.classList.remove('hidden');
+        details.textContent = currentLang === 'nl'
+          ? `Uw offerte (€${total} voor ${days} dag(en)) is voorbereid voor info@themax.world. Klik hieronder om uw e-mailapp direct te openen of gebruik 'Offerte Afdrukken'.`
+          : `Your quote (€${total} for ${days} day(s)) is ready for info@themax.world. Click below to open your email client directly or use 'Print Quote'.`;
+      }
+
+      submitBtn.disabled = false;
     }
 
     // INIT DEFAULT DATE & SCENE
@@ -1132,3 +1319,4 @@
   </script>
 </body>
 </html>
+  
