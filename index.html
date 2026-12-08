@@ -1,1 +1,1134 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE MAX — Office Unit B | 3D Venue Planner & Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --gold: #C19E63;
+      --gold-dark: #A68449;
+      --gold-light: #F7F3EB;
+      --black: #111111;
+      --white: #FFFFFF;
+      --offwhite: #FAF9F6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .gold-border { border-color: var(--gold); }
+    .gold-text { color: var(--gold); }
+    .gold-bg { background-color: var(--gold); }
+    .gold-bg:hover { background-color: var(--gold-dark); }
+    .btn-outline-black {
+      border: 1px solid var(--black);
+      color: var(--black);
+      background: var(--white);
+      transition: all 0.2s ease;
+    }
+    .btn-outline-black:hover, .btn-outline-black.active {
+      background: var(--black);
+      color: var(--white);
+    }
+    .btn-gold-tab {
+      border: 1px solid #E5E0D5;
+      background: var(--white);
+      color: var(--black);
+      transition: all 0.2s ease;
+    }
+    .btn-gold-tab:hover {
+      border-color: var(--gold);
+    }
+    .btn-gold-tab.active {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 600;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 540px;
+      position: relative;
+      background: #F4F2ED;
+      border: 1px solid #E5E0D5;
+      cursor: grab;
+    }
+    #canvas-container:active { cursor: grabbing; }
+    input[type="range"] {
+      accent-color: var(--gold);
+    }
+  </style>
+</head>
+<body>
 
+  <!-- TOP NAVIGATION -->
+  <header class="border-b border-neutral-200 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- THE MAX LOGO (Matches uploaded brand emblem) -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 border-[3px] border-[#C19E63] bg-white flex flex-col items-center justify-center leading-none select-none">
+          <span class="text-[11px] font-extralight tracking-[0.22em] text-[#111111] ml-[2px]">THE</span>
+          <span class="text-[13px] font-extrabold tracking-[0.12em] text-[#C19E63] mt-0.5 ml-[1px]">MAX</span>
+        </div>
+        <div>
+          <div class="text-sm font-semibold tracking-[0.2em] uppercase text-[#111111]">THE MAX</div>
+          <div class="text-[11px] tracking-[0.15em] uppercase text-neutral-500" data-i18n="brandSub">Flex Space &amp; Meeting Rooms</div>
+        </div>
+      </a>
+
+      <!-- NAV ACTIONS -->
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.15em] font-medium">
+          <a href="#planner" class="hover:text-[#C19E63] transition" data-i18n="navPlanner">3D Planner</a>
+          <a href="#specs" class="hover:text-[#C19E63] transition" data-i18n="navSpecs">Ruimte &amp; Foto's</a>
+          <a href="#booking" class="hover:text-[#C19E63] transition" data-i18n="navBook">Reserveren</a>
+        </div>
+
+        <!-- NL / EN TOGGLE -->
+        <div class="flex border border-neutral-300 text-xs font-semibold">
+          <button id="lang-nl" onclick="setLang('nl')" class="px-2.5 py-1.5 bg-[#111111] text-white transition">NL</button>
+          <button id="lang-en" onclick="setLang('en')" class="px-2.5 py-1.5 bg-white text-[#111111] transition">EN</button>
+        </div>
+
+        <a href="#booking" class="gold-bg text-white text-xs font-semibold uppercase tracking-[0.15em] px-5 py-3 transition">
+          <span data-i18n="ctaBookShort">Boek Nu — €100</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="border-b border-neutral-200 bg-[#FAF9F6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <div class="inline-flex items-center gap-2 border border-[#C19E63] bg-white px-3 py-1 mb-4">
+          <span class="w-2 h-2 bg-[#C19E63]"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="heroBadge">Office Unit B • 38.5 m² • Direct Beschikbaar</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
+          <span data-i18n="heroTitle1">Professionele Vergader- &amp;</span>
+          <span class="font-bold text-[#C19E63] block sm:inline" data-i18n="heroTitle2">Werkruimte op Maat</span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed" data-i18n="heroDesc">
+          Ontwerp uw ideale opstelling in onze interactieve 3D-visualisatie op ware schaal (7,4 m × 5,2 m). Kies het aantal stoelen, tafels en presentatieapparatuur voordat u boekt.
+        </p>
+      </div>
+
+      <!-- PRICE CARD -->
+      <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
+        <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 block" data-i18n="rateLabel">All-in Dagtarief</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span class="text-4xl font-bold text-[#111111]">€100</span>
+              <span class="text-xs uppercase tracking-[0.15em] text-neutral-500" data-i18n="perDay">/ 1 dag</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 border-2 border-[#C19E63] flex items-center justify-center text-[#C19E63] font-bold text-xs">
+            MAX
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2 text-xs text-neutral-700">
+          <li class="flex items-center gap-2.5">
+            <span class="text-[#C19E63] font-bold">✓</span>
+            <span class="font-semibold text-[#111111]" data-i18n="incCoffee">Inclusief onbeperkt koffie &amp; water</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-[#C19E63] font-bold">✓</span>
+            <span data-i18n="incFurniture">Modulaire tafels &amp; ergonomische bureaustoelen</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-[#C19E63] font-bold">✓</span>
+            <span data-i18n="incWifi">High-speed zakelijke Wi-Fi &amp; klimaatbeheersing</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 3D PLANNER SECTION -->
+  <section id="planner" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="plannerSub">Interactieve 3D Visualisatie</span>
+        <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="plannerTitle">Configureer Office Unit B in 3D</h2>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="setCameraView('perspective')" id="cam-perspective" class="btn-outline-black active px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="cam3d">3D Overzicht</button>
+        <button onclick="setCameraView('top')" id="cam-top" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camTop">Plattegrond (2D)</button>
+        <button onclick="setCameraView('eye')" id="cam-eye" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camEye">Ooghoogte POV</button>
+        <button onclick="toggleLighting()" id="btn-light" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="lightDay">☀ Daglicht</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- 3D VIEWPORT -->
+      <div class="lg:col-span-8 relative">
+        <div id="canvas-container">
+          <!-- LIVE HUD OVERLAY -->
+          <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-[#C19E63] px-4 py-3 shadow-sm pointer-events-none">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500" data-i18n="hudCapLabel">Huidige Capaciteit</div>
+            <div class="flex items-baseline gap-4 mt-1">
+              <div>
+                <span id="hud-guests" class="text-2xl font-bold text-[#111111]">12</span>
+                <span class="text-xs text-neutral-600 ml-1" data-i18n="hudGuests">personen</span>
+              </div>
+              <div class="h-4 w-[1px] bg-neutral-300"></div>
+              <div>
+                <span id="hud-tables" class="text-lg font-semibold text-[#C19E63]">6</span>
+                <span class="text-xs text-neutral-600 ml-1" data-i18n="hudTables">tafels</span>
+              </div>
+              <div class="h-4 w-[1px] bg-neutral-300"></div>
+              <div class="text-xs text-neutral-600">
+                <span id="hud-sqm-pp">3.2</span> m² / p.p.
+              </div>
+            </div>
+          </div>
+
+          <!-- DIMENSIONS BADGE -->
+          <div class="absolute bottom-4 left-4 z-10 bg-[#111111]/90 text-white px-3.5 py-2 text-[11px] tracking-wider uppercase pointer-events-none">
+            7.40m × 5.20m (38.5 m²) • H: 3.40m
+          </div>
+
+          <!-- CONTROLS HINT -->
+          <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none" data-i18n="controlsHint">
+            Sleep om te draaien • Scroll om te zoomen
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D CONFIGURATION SIDEBAR -->
+      <div class="lg:col-span-4 bg-[#FAF9F6] border border-neutral-200 p-6 flex flex-col justify-between">
+        <div>
+          <!-- STEP 1: PRESETS -->
+          <div class="mb-6">
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step1">1. Kies Opstelling</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="applyPreset('boardroom')" id="preset-boardroom" class="btn-gold-tab active py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preBoard">Boardroom</div>
+                <div class="text-[10px] opacity-80">12 stoelen • 6 tafels</div>
+              </button>
+              <button onclick="applyPreset('ushape')" id="preset-ushape" class="btn-gold-tab py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preUshape">U-Vorm</div>
+                <div class="text-[10px] opacity-80">10 stoelen • 5 tafels</div>
+              </button>
+              <button onclick="applyPreset('classroom')" id="preset-classroom" class="btn-gold-tab py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preClass">Training / Klas</div>
+                <div class="text-[10px] opacity-80">12 stoelen • 6 tafels</div>
+              </button>
+              <button onclick="applyPreset('theater')" id="preset-theater" class="btn-gold-tab py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preTheater">Theater / Presentatie</div>
+                <div class="text-[10px] opacity-80">20 stoelen • 1 tafel</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: FINE-TUNE COUNTS -->
+          <div class="mb-6 border-t border-neutral-200 pt-5">
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step2">2. Aantal Stoelen &amp; Tafels Aanpassen</label>
+            
+            <div class="mb-4">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium" data-i18n="lblChairs">Ergonomische Bureaustoelen</span>
+                <span id="val-chairs" class="font-bold text-[#C19E63]">12</span>
+              </div>
+              <input type="range" id="slider-chairs" min="2" max="24" value="12" oninput="customAdjust()" class="w-full cursor-pointer">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium" data-i18n="lblTables">Modulaire Tafels (160×80cm)</span>
+                <span id="val-tables" class="font-bold text-[#C19E63]">6</span>
+              </div>
+              <input type="range" id="slider-tables" min="0" max="8" value="6" oninput="customAdjust()" class="w-full cursor-pointer">
+            </div>
+          </div>
+
+          <!-- STEP 3: ROOM EQUIPMENT IN 3D -->
+          <div class="border-t border-neutral-200 pt-5">
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step3">3. Extra Uitrusting in 3D Tonen</label>
+            <div class="space-y-2.5 text-xs">
+              <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="toggle-coffee" checked onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqCoffee">Koffie &amp; Water Station</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+              </label>
+
+              <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="toggle-screen" checked onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqScreen">65" 4K Presentatiescherm</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+              </label>
+
+              <label class="flex items-center justify-between p-2.5 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="toggle-flipchart" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqFlip">Flipover / Whiteboard</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-neutral-200">
+          <a href="#booking" class="block w-full text-center gold-bg text-white text-xs font-bold uppercase tracking-[0.18em] py-3.5 transition" data-i18n="useSetupBtn">
+            Gebruik Deze Opstelling voor Boeking
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL DETAILS & SPECIFICATIONS -->
+  <section id="specs" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="specsSub">Ruimte Specificaties</span>
+        <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="specsTitle">Kenmerken van Office Unit B</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp1Title">Afmetingen</div>
+          <div class="text-xl font-semibold text-[#111111]">7,4 m × 5,2 m</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp1Desc">Totale oppervlakte van 38,5 m² met een vrije plafondhoogte van 3,40 meter en industriële zichtlijnen.</p>
+        </div>
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp2Title">Daglicht &amp; Akoestiek</div>
+          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp2Val">Brede Glaspartij</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp2Desc">Grote stalen raampartij met toegang tot de galerij, akoestisch antraciet tapijt en 4 hangende LED-lijnarmaturen.</p>
+        </div>
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp3Title">Koffie &amp; Water</div>
+          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp3Val">100% Inbegrepen</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp3Desc">Verse koffie, thee en gekoeld water staan klaar voor u en uw gasten zonder verborgen meerkosten.</p>
+        </div>
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp4Title">Flexibele Indeling</div>
+          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp4Val">Tot 24 Personen</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp4Desc">Wij zetten de tafels en ergonomische stoelen voor aankomst exact klaar volgens uw 3D-ontwerp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING & LIVE QUOTE SECTION -->
+  <section id="booking" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- FORM -->
+      <div class="lg:col-span-7">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
+        <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-6" data-i18n="bookTitle">Boek Office Unit B</h2>
+
+        <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fDate">Gewenste Startdatum *</label>
+              <input type="date" id="book-date" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fDays">Aantal Dagen (€100 / dag)</label>
+              <input type="number" id="book-days" min="1" max="30" value="1" oninput="updateQuote()" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fName">Naam / Bedrijfsnaam *</label>
+              <input type="text" id="book-name" required placeholder="Bijv. Krautz-Temax" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fEmail">E-mailadres *</label>
+              <input type="email" id="book-email" required placeholder="naam@bedrijf.be" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fNotes">Opmerkingen voor onze opbouwploeg</label>
+            <textarea id="book-notes" rows="3" placeholder="Bijv. aankomstuur of specifieke wensen voor koffie & water..." class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]"></textarea>
+          </div>
+
+          <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition w-full sm:w-auto" data-i18n="fSubmit">
+            Reserveringsaanvraag Versturen
+          </button>
+        </form>
+
+        <!-- CONFIRMATION MESSAGE -->
+        <div id="booking-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Aanvraag Ontvangen</div>
+          <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw 3D-opstelling is opgeslagen!</h3>
+          <p id="conf-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- LIVE SUMMARY BOX -->
+      <div class="lg:col-span-5">
+        <div class="border-2 border-[#111111] bg-white p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#111111]" data-i18n="sumTitle">Overzicht &amp; 3D Opstelling</span>
+            <span class="text-xs font-bold text-[#C19E63]">OFFICE UNIT B</span>
+          </div>
+
+          <div class="py-4 space-y-3 text-xs border-b border-neutral-200">
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumLayout">Gekozen opstelling:</span>
+              <span id="sum-layout" class="font-semibold uppercase">Boardroom</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumSeats">Aantal stoelen &amp; tafels:</span>
+              <span id="sum-seats" class="font-semibold">12 stoelen • 6 tafels</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumEquip">Inbegrepen uitrusting:</span>
+              <span id="sum-equip" class="font-semibold text-right">Koffie &amp; Water, 65" 4K Scherm</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumDuration">Duur:</span>
+              <span id="sum-days" class="font-semibold">1 dag × €100</span>
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-baseline justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.18em] block" data-i18n="sumTotal">Totaalprijs</span>
+              <span class="text-[11px] text-neutral-500" data-i18n="sumVat">Incl. koffie, water &amp; opbouw</span>
+            </div>
+            <div id="sum-price" class="text-3xl font-bold text-[#C19E63]">€100</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#111111] text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 border-2 border-[#C19E63] flex flex-col items-center justify-center leading-none">
+          <span class="text-[8px] font-extralight tracking-[0.2em] text-white">THE</span>
+          <span class="text-[10px] font-extrabold tracking-[0.1em] text-[#C19E63]">MAX</span>
+        </div>
+        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Office Unit B</span>
+      </div>
+      <div class="text-xs text-neutral-400">
+        €100 / dag • Incl. Koffie &amp; Water • 38.5 m²
+      </div>
+    </div>
+  </footer>
+
+  <!-- THREE.JS 3D SCENE & APP LOGIC -->
+  <script>
+    // --- TRANSLATIONS (NL / EN) ---
+    let currentLang = 'nl';
+    const i18n = {
+      nl: {
+        brandSub: "Flex Space & Vergaderruimtes",
+        navPlanner: "3D Planner",
+        navSpecs: "Ruimte & Foto's",
+        navBook: "Reserveren",
+        ctaBookShort: "Boek Nu — €100",
+        heroBadge: "Office Unit B • 38.5 m² • Direct Beschikbaar",
+        heroTitle1: "Professionele Vergader- & ",
+        heroTitle2: "Werkruimte op Maat",
+        heroDesc: "Ontwerp uw ideale opstelling in onze interactieve 3D-visualisatie op ware schaal (7,4 m × 5,2 m). Kies het aantal stoelen, tafels en presentatieapparatuur voordat u boekt.",
+        rateLabel: "All-in Dagtarief",
+        perDay: "/ 1 dag",
+        incCoffee: "Inclusief onbeperkt koffie & water",
+        incFurniture: "Modulaire tafels & ergonomische bureaustoelen",
+        incWifi: "High-speed zakelijke Wi-Fi & klimaatbeheersing",
+        plannerSub: "Interactieve 3D Visualisatie",
+        plannerTitle: "Configureer Office Unit B in 3D",
+        cam3d: "3D Overzicht",
+        camTop: "Plattegrond (2D)",
+        camEye: "Ooghoogte POV",
+        lightDay: "☀ Daglicht",
+        lightEve: "☾ Avondlicht",
+        hudCapLabel: "Huidige Capaciteit",
+        hudGuests: "personen",
+        hudTables: "tafels",
+        controlsHint: "Sleep om te draaien • Scroll om te zoomen",
+        step1: "1. Kies Opstelling",
+        preBoard: "Boardroom",
+        preUshape: "U-Vorm",
+        preClass: "Training / Klas",
+        preTheater: "Theater / Presentatie",
+        step2: "2. Aantal Stoelen & Tafels Aanpassen",
+        lblChairs: "Ergonomische Bureaustoelen",
+        lblTables: "Modulaire Tafels (160×80cm)",
+        step3: "3. Extra Uitrusting in 3D Tonen",
+        eqCoffee: "Koffie & Water Station",
+        eqScreen: "65\" 4K Presentatiescherm",
+        eqFlip: "Flipover / Whiteboard",
+        eqIncluded: "Inbegrepen",
+        useSetupBtn: "Gebruik Deze Opstelling voor Boeking",
+        specsSub: "Ruimte Specificaties",
+        specsTitle: "Kenmerken van Office Unit B",
+        sp1Title: "Afmetingen",
+        sp1Desc: "Totale oppervlakte van 38,5 m² met een vrije plafondhoogte van 3,40 meter en industriële zichtlijnen.",
+        sp2Title: "Daglicht & Akoestiek",
+        sp2Val: "Brede Glaspartij",
+        sp2Desc: "Grote stalen raampartij met toegang tot de galerij, akoestisch antraciet tapijt en 4 hangende LED-lijnarmaturen.",
+        sp3Title: "Koffie & Water",
+        sp3Val: "100% Inbegrepen",
+        sp3Desc: "Verse koffie, thee en gekoeld water staan klaar voor u en uw gasten zonder verborgen meerkosten.",
+        sp4Title: "Flexibele Indeling",
+        sp4Val: "Tot 24 Personen",
+        sp4Desc: "Wij zetten de tafels en ergonomische stoelen voor aankomst exact klaar volgens uw 3D-ontwerp.",
+        bookSub: "Direct Reserveren",
+        bookTitle: "Boek Office Unit B",
+        fDate: "Gewenste Startdatum *",
+        fDays: "Aantal Dagen (€100 / dag)",
+        fName: "Naam / Bedrijfsnaam *",
+        fEmail: "E-mailadres *",
+        fNotes: "Opmerkingen voor onze opbouwploeg",
+        fSubmit: "Reserveringsaanvraag Versturen",
+        confBadge: "Aanvraag Ontvangen",
+        confTitle: "Uw 3D-opstelling is opgeslagen!",
+        sumTitle: "Overzicht & 3D Opstelling",
+        sumLayout: "Gekozen opstelling:",
+        sumSeats: "Aantal stoelen & tafels:",
+        sumEquip: "Inbegrepen uitrusting:",
+        sumDuration: "Duur:",
+        sumTotal: "Totaalprijs",
+        sumVat: "Incl. koffie, water & opbouw"
+      },
+      en: {
+        brandSub: "Flex Space & Meeting Rooms",
+        navPlanner: "3D Planner",
+        navSpecs: "Space & Specs",
+        navBook: "Book Now",
+        ctaBookShort: "Book Now — €100",
+        heroBadge: "Office Unit B • 38.5 m² • Available Now",
+        heroTitle1: "Tailored Executive Meeting & ",
+        heroTitle2: "Workspace",
+        heroDesc: "Design your ideal room setup in our true-to-scale 3D visualizer (7.4 m × 5.2 m). Customize chairs, tables, and presentation gear before booking.",
+        rateLabel: "All-In Daily Rate",
+        perDay: "/ 1 day",
+        incCoffee: "Includes unlimited coffee & water",
+        incFurniture: "Modular tables & ergonomic mesh chairs",
+        incWifi: "High-speed business Wi-Fi & climate control",
+        plannerSub: "Interactive 3D Visualization",
+        plannerTitle: "Configure Office Unit B in 3D",
+        cam3d: "3D Overview",
+        camTop: "Floor Plan (2D)",
+        camEye: "Eye-Level POV",
+        lightDay: "☀ Daylight",
+        lightEve: "☾ Evening Mode",
+        hudCapLabel: "Current Capacity",
+        hudGuests: "guests",
+        hudTables: "tables",
+        controlsHint: "Drag to orbit • Scroll to zoom",
+        step1: "1. Choose Layout Preset",
+        preBoard: "Boardroom",
+        preUshape: "U-Shape",
+        preClass: "Classroom / Training",
+        preTheater: "Theater / Presentation",
+        step2: "2. Adjust Chairs & Tables",
+        lblChairs: "Ergonomic Mesh Chairs",
+        lblTables: "Modular Tables (160×80cm)",
+        step3: "3. Toggle Room Equipment in 3D",
+        eqCoffee: "Coffee & Water Station",
+        eqScreen: "65\" 4K Presentation Screen",
+        eqFlip: "Flipchart / Whiteboard",
+        eqIncluded: "Included",
+        useSetupBtn: "Apply Layout to Booking",
+        specsSub: "Room Specifications",
+        specsTitle: "Office Unit B Architecture",
+        sp1Title: "Dimensions",
+        sp1Desc: "Total floor area of 38.5 m² with a 3.40 m ceiling height, concrete beams, and industrial HVAC ductwork.",
+        sp2Title: "Daylight & Acoustics",
+        sp2Val: "Full Glass Partition",
+        sp2Desc: "Industrial dark-framed window wall overlooking the atrium, acoustic charcoal carpet, and 4 linear LED fixtures.",
+        sp3Title: "Coffee & Water",
+        sp3Val: "100% Included",
+        sp3Desc: "Fresh coffee, tea, and chilled water are included in your €100 daily booking rate.",
+        sp4Title: "Flexible Setup",
+        sp4Val: "Up to 24 Guests",
+        sp4Desc: "Our setup crew arranges the desks and ergonomic chairs prior to your arrival to match your 3D plan.",
+        bookSub: "Instant Reservation",
+        bookTitle: "Book Office Unit B",
+        fDate: "Preferred Start Date *",
+        fDays: "Number of Days (€100 / day)",
+        fName: "Name / Company *",
+        fEmail: "Email Address *",
+        fNotes: "Setup notes for our team",
+        fSubmit: "Submit Booking Request",
+        confBadge: "Request Saved",
+        confTitle: "Your 3D layout has been attached!",
+        sumTitle: "Booking & 3D Setup Summary",
+        sumLayout: "Selected layout:",
+        sumSeats: "Chairs & tables:",
+        sumEquip: "Included equipment:",
+        sumDuration: "Duration:",
+        sumTotal: "Total Price",
+        sumVat: "Incl. coffee, water & room setup"
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-nl').className = lang === 'nl' ? 'px-2.5 py-1.5 bg-[#111111] text-white transition' : 'px-2.5 py-1.5 bg-white text-[#111111] transition';
+      document.getElementById('lang-en').className = lang === 'en' ? 'px-2.5 py-1.5 bg-[#111111] text-white transition' : 'px-2.5 py-1.5 bg-white text-[#111111] transition';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      const lightBtn = document.getElementById('btn-light');
+      lightBtn.textContent = isEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
+      updateSummaryText();
+    }
+
+    // --- THREE.JS ARCHITECTURAL ROOM (7.4m x 5.2m x 3.4m) ---
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xF4F2ED);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(5.4, 4.6, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 0.9, 0);
+    controls.maxPolarAngle = Math.PI / 2 - 0.03;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 14;
+
+    // LIGHTING
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.75);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff9ee, 0.9);
+    sunLight.position.set(-4, 6, -6);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    scene.add(sunLight);
+
+    const warmPoints = [];
+    [-2.4, -0.8, 0.8, 2.4].forEach(xPos => {
+      const pt = new THREE.PointLight(0xffdfb0, 0.25, 8);
+      pt.position.set(xPos, 2.9, 0);
+      scene.add(pt);
+      warmPoints.push(pt);
+    });
+
+    // ROOM DIMENSIONS
+    const ROOM_W = 7.4; // X axis (parallel to windows)
+    const ROOM_D = 5.2; // Z axis (window at -Z, rear wall at +Z)
+    const ROOM_H = 3.4; // Y axis
+
+    // MATERIALS
+    const matCarpet = new THREE.MeshStandardMaterial({ color: 0x3A3D42, roughness: 0.92 });
+    const matWall = new THREE.MeshStandardMaterial({ color: 0xFBFBF9, roughness: 0.7 });
+    const matWindowFrame = new THREE.MeshStandardMaterial({ color: 0x1E1B18, roughness: 0.4, metalness: 0.4 });
+    const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdcebf7, transparent: true, opacity: 0.28, roughness: 0.1 });
+    const matDuct = new THREE.MeshStandardMaterial({ color: 0xB8BDC2, roughness: 0.35, metalness: 0.75 });
+    const matGold = new THREE.MeshStandardMaterial({ color: 0xC19E63, roughness: 0.35, metalness: 0.65 });
+    const matWood = new THREE.MeshStandardMaterial({ color: 0x9E7B56, roughness: 0.65 });
+    const matTableTop = new THREE.MeshStandardMaterial({ color: 0xF5F5F3, roughness: 0.45 });
+    const matBlackMetal = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.4, metalness: 0.5 });
+
+    // FLOOR + GOLD ARCHITECTURAL GRID
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.1, ROOM_D), matCarpet);
+    floor.position.y = -0.05;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const gridHelper = new THREE.GridHelper(ROOM_W, 15, 0xC19E63, 0x55585E);
+    gridHelper.position.y = 0.003;
+    gridHelper.scale.z = ROOM_D / ROOM_W;
+    gridHelper.material.opacity = 0.28;
+    gridHelper.material.transparent = true;
+    scene.add(gridHelper);
+
+    // WALLS (Cutaway front/right walls slightly lowered for clean 3D viewing)
+    // Left Wall (-X) with Radiator
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.15, ROOM_H, ROOM_D), matWall);
+    leftWall.position.set(-ROOM_W / 2 - 0.075, ROOM_H / 2, 0);
+    leftWall.receiveShadow = true;
+    scene.add(leftWall);
+
+    // White Radiator on Left Wall
+    const radiator = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.75, 1.3), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.3 }));
+    radiator.position.set(-ROOM_W / 2 + 0.07, 0.52, -1.1);
+    scene.add(radiator);
+
+    // Right Wall (+X) - Low cutaway wall so camera sees inside clearly
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.1, ROOM_D), matWall);
+    rightWall.position.set(ROOM_W / 2 + 0.075, 0.55, 0);
+    scene.add(rightWall);
+
+    // Wood & Black Metal Shelving Unit on Right Wall (from photo)
+    const shelfGroup = new THREE.Group();
+    const shelfFrame = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.25, 1.4), matBlackMetal);
+    shelfFrame.position.y = 0.625;
+    shelfGroup.add(shelfFrame);
+    [0.05, 0.62, 1.22].forEach(sy => {
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 1.44), matWood);
+      plank.position.y = sy;
+      shelfGroup.add(plank);
+    });
+    // Plant pot accent on shelf
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.18, 12), matGold);
+    pot.position.set(0, 1.33, 0.35);
+    shelfGroup.add(pot);
+    const foliage = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22), new THREE.MeshStandardMaterial({ color: 0x2E5A36, roughness: 0.8 }));
+    foliage.position.set(0, 1.52, 0.35);
+    shelfGroup.add(foliage);
+    shelfGroup.position.set(ROOM_W / 2 - 0.25, 0, 0.6);
+    scene.add(shelfGroup);
+
+    // Rear Wall (+Z) - Cutaway height 1.1m with Gold Trim
+    const rearWall = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W + 0.3, 1.1, 0.15), matWall);
+    rearWall.position.set(0, 0.55, ROOM_D / 2 + 0.075);
+    scene.add(rearWall);
+    const goldTrim = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W + 0.32, 0.03, 0.17), matGold);
+    goldTrim.position.set(0, 1.11, ROOM_D / 2 + 0.075);
+    scene.add(goldTrim);
+
+    // WINDOW WALL (-Z) - Industrial Dark-Framed Partition + Spiral HVAC Duct + Linear Lights
+    const winWallGroup = new THREE.Group();
+    // Main glass pane
+    const glassPane = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W - 0.4, 2.75, 0.04), matGlass);
+    glassPane.position.set(0, 1.4, -ROOM_D / 2);
+    winWallGroup.add(glassPane);
+
+    // Vertical dark mullions & door frame
+    [-3.5, -2.5, -1.65, -0.75, 0.75, 1.85, 2.35, 3.5].forEach(mx => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.8, 0.1), matWindowFrame);
+      post.position.set(mx, 1.4, -ROOM_D / 2);
+      winWallGroup.add(post);
+    });
+    // Horizontal transoms (bottom, door top 2.1m, top 2.75m)
+    [0.04, 2.12, 2.76].forEach(my => {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.08, 0.1), matWindowFrame);
+      bar.position.set(0, my, -ROOM_D / 2);
+      winWallGroup.add(bar);
+    });
+    // Exterior balcony railing visible outside glass
+    const railTop = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.04, 0.04), matDuct);
+    railTop.position.set(0, 1.05, -ROOM_D / 2 - 0.55);
+    winWallGroup.add(railTop);
+    for (let rx = -3.4; rx <= 3.4; rx += 0.25) {
+      const baluster = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.05, 6), matDuct);
+      baluster.position.set(rx, 0.525, -ROOM_D / 2 - 0.55);
+      winWallGroup.add(baluster);
+    }
+
+    // Exposed Silver Spiral HVAC Duct along top of window wall
+    const hvacDuct = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, ROOM_W, 20), matDuct);
+    hvacDuct.rotation.z = Math.PI / 2;
+    hvacDuct.position.set(0, 3.05, -ROOM_D / 2 + 0.22);
+    winWallGroup.add(hvacDuct);
+
+    // 4 Suspended Linear LED Ceiling Fixtures
+    [-2.4, -0.8, 0.8, 2.4].forEach(lx => {
+      const fixture = new THREE.Mesh(
+        new THREE.BoxGeometry(0.14, 0.06, 2.6),
+        new THREE.MeshBasicMaterial({ color: 0xFFFFFF })
+      );
+      fixture.position.set(lx, 3.05, -0.2);
+      winWallGroup.add(fixture);
+    });
+    scene.add(winWallGroup);
+
+    // --- FURNITURE BUILDERS ---
+    const furnitureGroup = new THREE.Group();
+    scene.add(furnitureGroup);
+
+    const equipmentGroup = new THREE.Group();
+    scene.add(equipmentGroup);
+
+    function createTable(x, z, rotY = 0) {
+      const g = new THREE.Group();
+      const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.8), matTableTop);
+      top.position.y = 0.74;
+      top.castShadow = true;
+      top.receiveShadow = true;
+      g.add(top);
+
+      // Modesty panel & 4 black metal legs
+      const legGeo = new THREE.BoxGeometry(0.05, 0.72, 0.05);
+      [[-0.74, -0.34], [0.74, -0.34], [-0.74, 0.34], [0.74, 0.34]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(legGeo, matBlackMetal);
+        leg.position.set(lx, 0.36, lz);
+        leg.castShadow = true;
+        g.add(leg);
+      });
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      return g;
+    }
+
+    function createChair(x, z, rotY = 0) {
+      const g = new THREE.Group();
+      // Chrome 5-star base + stem
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 5), matDuct);
+      base.position.y = 0.04;
+      g.add(base);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 8), matBlackMetal);
+      stem.position.y = 0.25;
+      g.add(stem);
+
+      // Seat cushion
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.06, 0.46), matBlackMetal);
+      seat.position.y = 0.47;
+      seat.castShadow = true;
+      g.add(seat);
+
+      // Mesh backrest + headrest
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.52, 0.05), matBlackMetal);
+      back.position.set(0, 0.76, -0.21);
+      back.rotation.x = -0.08;
+      back.castShadow = true;
+      g.add(back);
+
+      const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.05), matBlackMetal);
+      headrest.position.set(0, 1.1, -0.23);
+      g.add(headrest);
+
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      return g;
+    }
+
+    // --- EQUIPMENT ITEMS ---
+    function updateEquipment() {
+      while (equipmentGroup.children.length > 0) {
+        equipmentGroup.remove(equipmentGroup.children[0]);
+      }
+
+      const hasCoffee = document.getElementById('toggle-coffee').checked;
+      const hasScreen = document.getElementById('toggle-screen').checked;
+      const hasFlip = document.getElementById('toggle-flipchart').checked;
+
+      // 1. Coffee & Water Station (Front-left corner near radiator/door)
+      if (hasCoffee) {
+        const cg = new THREE.Group();
+        const counter = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.88, 0.5), matBlackMetal);
+        counter.position.y = 0.44;
+        cg.add(counter);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.04, 0.54), matGold);
+        top.position.y = 0.89;
+        cg.add(top);
+        // Espresso machine & water dispenser
+        const machine = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.38, 0.32), matDuct);
+        machine.position.set(-0.25, 1.09, 0);
+        cg.add(machine);
+        const dispenser = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.34, 12), matGlass);
+        dispenser.position.set(0.25, 1.07, 0);
+        cg.add(dispenser);
+        cg.position.set(-2.95, 0, 1.85);
+        equipmentGroup.add(cg);
+      }
+
+      // 2. 65" 4K Presentation Screen on Mobile Stand (Left wall focal point)
+      if (hasScreen) {
+        const sg = new THREE.Group();
+        const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.85), matBlackMetal);
+        standBase.position.y = 0.02;
+        sg.add(standBase);
+        const pole = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 0.08), matBlackMetal);
+        pole.position.y = 0.75;
+        sg.add(pole);
+        const tv = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.86, 1.48), matBlackMetal);
+        tv.position.set(0.03, 1.45, 0);
+        sg.add(tv);
+        const screenGlow = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.80, 1.42), matGold);
+        screenGlow.position.set(0.062, 1.45, 0);
+        sg.add(screenGlow);
+        sg.position.set(-3.15, 0, -0.15);
+        equipmentGroup.add(sg);
+      }
+
+      // 3. Flipchart / Whiteboard (Front-right corner)
+      if (hasFlip) {
+        const fg = new THREE.Group();
+        const easel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.75, 0.72), matBlackMetal);
+        easel.position.y = 0.9;
+        easel.rotation.z = -0.12;
+        fg.add(easel);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.95, 0.66), matTableTop);
+        pad.position.set(-0.02, 1.25, 0);
+        pad.rotation.z = -0.12;
+        fg.add(pad);
+        fg.position.set(2.75, 0, -1.75);
+        fg.rotation.y = -0.5;
+        equipmentGroup.add(fg);
+      }
+
+      updateSummaryText();
+    }
+
+    // --- LAYOUT GENERATOR ---
+    let activePreset = 'boardroom';
+
+    function rebuildFurniture(chairsCount, tablesCount, mode) {
+      while (furnitureGroup.children.length > 0) {
+        furnitureGroup.remove(furnitureGroup.children[0]);
+      }
+
+      if (mode === 'boardroom') {
+        // Exact photo layout: 6 desks forming hollow rectangle (2 top, 2 bottom, 1 left, 1 right)
+        const tableCoords = [
+          [-0.85, -0.75, 0], [0.85, -0.75, 0],
+          [-0.85, 0.75, 0], [0.85, 0.75, 0],
+          [-2.05, 0, Math.PI / 2], [2.05, 0, Math.PI / 2]
+        ];
+        for (let i = 0; i < Math.min(tablesCount, tableCoords.length); i++) {
+          furnitureGroup.add(createTable(...tableCoords[i]));
+        }
+
+        const chairSlots = [
+          [-1.3, -1.32, Math.PI], [-0.45, -1.32, Math.PI], [0.45, -1.32, Math.PI], [1.3, -1.32, Math.PI],
+          [-1.3, 1.32, 0], [-0.45, 1.32, 0], [0.45, 1.32, 0], [1.3, 1.32, 0],
+          [-2.62, -0.4, -Math.PI / 2], [-2.62, 0.4, -Math.PI / 2],
+          [2.62, -0.4, Math.PI / 2], [2.62, 0.4, Math.PI / 2],
+          // Overflow outer chairs if slider > 12
+          [-1.9, -1.32, Math.PI], [1.9, -1.32, Math.PI], [-1.9, 1.32, 0], [1.9, 1.32, 0],
+          [-2.62, -1.0, -Math.PI / 2], [-2.62, 1.0, -Math.PI / 2], [2.62, -1.0, Math.PI / 2], [2.62, 1.0, Math.PI / 2],
+          [-0.85, -1.85, Math.PI], [0.85, -1.85, Math.PI], [-0.85, 1.85, 0], [0.85, 1.85, 0]
+        ];
+        for (let i = 0; i < Math.min(chairsCount, chairSlots.length); i++) {
+          furnitureGroup.add(createChair(...chairSlots[i]));
+        }
+      } else if (mode === 'ushape') {
+        const tableCoords = [
+          [-0.6, -0.95, 0], [1.05, -0.95, 0],
+          [-0.6, 0.95, 0], [1.05, 0.95, 0],
+          [2.25, 0, Math.PI / 2]
+        ];
+        for (let i = 0; i < Math.min(tablesCount, tableCoords.length); i++) {
+          furnitureGroup.add(createTable(...tableCoords[i]));
+        }
+        const chairSlots = [
+          [-1.0, -1.5, Math.PI], [-0.1, -1.5, Math.PI], [0.8, -1.5, Math.PI], [1.65, -1.5, Math.PI],
+          [-1.0, 1.5, 0], [-0.1, 1.5, 0], [0.8, 1.5, 0], [1.65, 1.5, 0],
+          [2.82, -0.4, Math.PI / 2], [2.82, 0.4, Math.PI / 2],
+          [-1.4, -0.35, 0], [-1.4, 0.35, Math.PI], [0.4, -0.35, 0], [0.4, 0.35, Math.PI]
+        ];
+        for (let i = 0; i < Math.min(chairsCount, chairSlots.length); i++) {
+          furnitureGroup.add(createChair(...chairSlots[i]));
+        }
+      } else if (mode === 'classroom') {
+        // 3 columns x 2 rows facing left presentation screen
+        const tableCoords = [
+          [-1.2, -0.95, Math.PI / 2], [-1.2, 0.95, Math.PI / 2],
+          [0.3, -0.95, Math.PI / 2], [0.3, 0.95, Math.PI / 2],
+          [1.8, -0.95, Math.PI / 2], [1.8, 0.95, Math.PI / 2]
+        ];
+        for (let i = 0; i < Math.min(tablesCount, tableCoords.length); i++) {
+          furnitureGroup.add(createTable(...tableCoords[i]));
+        }
+        const chairSlots = [
+          [-0.65, -1.35, Math.PI / 2], [-0.65, -0.55, Math.PI / 2],
+          [-0.65, 0.55, Math.PI / 2], [-0.65, 1.35, Math.PI / 2],
+          [0.85, -1.35, Math.PI / 2], [0.85, -0.55, Math.PI / 2],
+          [0.85, 0.55, Math.PI / 2], [0.85, 1.35, Math.PI / 2],
+          [2.35, -1.35, Math.PI / 2], [2.35, -0.55, Math.PI / 2],
+          [2.35, 0.55, Math.PI / 2], [2.35, 1.35, Math.PI / 2],
+          [-0.65, 0, Math.PI / 2], [0.85, 0, Math.PI / 2], [2.35, 0, Math.PI / 2],
+          [2.95, -1.2, Math.PI / 2], [2.95, -0.4, Math.PI / 2], [2.95, 0.4, Math.PI / 2], [2.95, 1.2, Math.PI / 2]
+        ];
+        for (let i = 0; i < Math.min(chairsCount, chairSlots.length); i++) {
+          furnitureGroup.add(createChair(...chairSlots[i]));
+        }
+      } else if (mode === 'theater') {
+        // 1 speaker table + rows of chairs facing screen
+        if (tablesCount > 0) {
+          furnitureGroup.add(createTable(-2.1, -1.35, Math.PI / 2));
+        }
+        let placed = 0;
+        const rowsX = [-1.1, -0.25, 0.6, 1.45, 2.3];
+        const colsZ = [-1.35, -0.45, 0.45, 1.35];
+        for (let r = 0; r < rowsX.length; r++) {
+          for (let c = 0; c < colsZ.length; c++) {
+            if (placed >= chairsCount) break;
+            furnitureGroup.add(createChair(rowsX[r], colsZ[c], Math.PI / 2));
+            placed++;
+          }
+        }
+      } else {
+        // Custom slider arrangement
+        for (let t = 0; t < tablesCount; t++) {
+          const col = t % 2;
+          const row = Math.floor(t / 2);
+          furnitureGroup.add(createTable(-1.5 + row * 1.35, -0.9 + col * 1.8, Math.PI / 2));
+        }
+        for (let c = 0; c < chairsCount; c++) {
+          const row = Math.floor(c / 4);
+          const col = c % 4;
+          furnitureGroup.add(createChair(-1.8 + row * 0.9, -1.4 + col * 0.92, Math.PI / 2));
+        }
+      }
+
+      // Update HUD & Sliders
+      document.getElementById('hud-guests').textContent = chairsCount;
+      document.getElementById('hud-tables').textContent = tablesCount;
+      document.getElementById('hud-sqm-pp').textContent = (38.5 / Math.max(chairsCount, 1)).toFixed(1);
+      document.getElementById('val-chairs').textContent = chairsCount;
+      document.getElementById('val-tables').textContent = tablesCount;
+      updateSummaryText();
+    }
+
+    function applyPreset(preset) {
+      activePreset = preset;
+      document.querySelectorAll('.btn-gold-tab').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('preset-' + preset);
+      if (btn) btn.classList.add('active');
+
+      const configs = {
+        boardroom: { chairs: 12, tables: 6 },
+        ushape: { chairs: 10, tables: 5 },
+        classroom: { chairs: 12, tables: 6 },
+        theater: { chairs: 20, tables: 1 }
+      };
+      const cfg = configs[preset];
+      document.getElementById('slider-chairs').value = cfg.chairs;
+      document.getElementById('slider-tables').value = cfg.tables;
+      rebuildFurniture(cfg.chairs, cfg.tables, preset);
+    }
+
+    function customAdjust() {
+      const c = parseInt(document.getElementById('slider-chairs').value, 10);
+      const t = parseInt(document.getElementById('slider-tables').value, 10);
+      rebuildFurniture(c, t, activePreset);
+    }
+
+    // --- CAMERA & LIGHTING CONTROLS ---
+    function setCameraView(view) {
+      ['perspective', 'top', 'eye'].forEach(v => {
+        document.getElementById('cam-' + v).classList.remove('active');
+      });
+      document.getElementById('cam-' + view).classList.add('active');
+
+      if (view === 'perspective') {
+        camera.position.set(5.4, 4.6, 6.2);
+        controls.target.set(0, 0.9, 0);
+      } else if (view === 'top') {
+        camera.position.set(0, 8.6, 0.01);
+        controls.target.set(0, 0, 0);
+      } else if (view === 'eye') {
+        camera.position.set(2.8, 1.65, 1.8);
+        controls.target.set(-2.5, 1.2, -0.3);
+      }
+      controls.update();
+    }
+
+    let isEvening = false;
+    function toggleLighting() {
+      isEvening = !isEvening;
+      const btn = document.getElementById('btn-light');
+      if (isEvening) {
+        scene.background = new THREE.Color(0x1C1B1A);
+        hemiLight.intensity = 0.25;
+        sunLight.intensity = 0.1;
+        warmPoints.forEach(p => p.intensity = 0.85);
+        btn.textContent = i18n[currentLang].lightEve;
+      } else {
+        scene.background = new THREE.Color(0xF4F2ED);
+        hemiLight.intensity = 0.75;
+        sunLight.intensity = 0.9;
+        warmPoints.forEach(p => p.intensity = 0.25);
+        btn.textContent = i18n[currentLang].lightDay;
+      }
+    }
+
+    // --- QUOTE & BOOKING SUMMARY ---
+    function updateSummaryText() {
+      const chairs = document.getElementById('slider-chairs').value;
+      const tables = document.getElementById('slider-tables').value;
+      const layoutNames = {
+        boardroom: 'Boardroom',
+        ushape: currentLang === 'nl' ? 'U-Vorm' : 'U-Shape',
+        classroom: currentLang === 'nl' ? 'Training / Klas' : 'Classroom',
+        theater: 'Theater'
+      };
+      document.getElementById('sum-layout').textContent = layoutNames[activePreset] || activePreset;
+      document.getElementById('sum-seats').textContent = currentLang === 'nl'
+        ? `${chairs} stoelen • ${tables} tafels`
+        : `${chairs} chairs • ${tables} tables`;
+
+      const eqList = [];
+      if (document.getElementById('toggle-coffee').checked) eqList.push(currentLang === 'nl' ? 'Koffie & Water' : 'Coffee & Water');
+      if (document.getElementById('toggle-screen').checked) eqList.push(currentLang === 'nl' ? '65" 4K Scherm' : '65" 4K Screen');
+      if (document.getElementById('toggle-flipchart').checked) eqList.push('Flipover');
+      document.getElementById('sum-equip').textContent = eqList.length ? eqList.join(', ') : '-';
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const days = Math.max(1, parseInt(document.getElementById('book-days').value || '1', 10));
+      const total = days * 100;
+      document.getElementById('sum-days').textContent = currentLang === 'nl'
+        ? `${days} dag(en) × €100`
+        : `${days} day(s) × €100`;
+      document.getElementById('sum-price').textContent = `€${total}`;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const date = document.getElementById('book-date').value;
+      const days = document.getElementById('book-days').value;
+      const name = document.getElementById('book-name').value;
+      const chairs = document.getElementById('slider-chairs').value;
+      const tables = document.getElementById('slider-tables').value;
+      const total = days * 100;
+
+      const confirmBox = document.getElementById('booking-confirm');
+      const details = document.getElementById('conf-details');
+      confirmBox.classList.remove('hidden');
+
+      details.textContent = currentLang === 'nl'
+        ? `Bedankt ${name}! Uw reservering voor Office Unit B op ${date} (${days} dag(en) — €${total} incl. koffie & water) met ${chairs} stoelen en ${tables} tafels in ${activePreset.toUpperCase()}-opstelling staat geregistreerd.`
+        : `Thank you ${name}! Your booking request for Office Unit B on ${date} (${days} day(s) — €${total} incl. coffee & water) with ${chairs} chairs and ${tables} tables in ${activePreset.toUpperCase()} layout is recorded.`;
+    }
+
+    // INIT DEFAULT DATE & SCENE
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('book-date').valueAsDate = tomorrow;
+
+    applyPreset('boardroom');
+    updateEquipment();
+
+    // RESIZE & RENDER LOOP
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
