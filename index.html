@@ -1,855 +1,1298 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>The Max Eventcenter — 3D Venue & Pricing Planner (Zaal Le Grand)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        venue: {
-                            50: '#fef9ec',
-                            100: '#fbecc4',
-                            400: '#eab308',
-                            500: '#ca8a04',
-                            600: '#a16207',
-                            900: '#1e1b18'
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #090d16; color: #f8fafc; }
-        .webgl-viewport { touch-action: none; position: relative; overflow: hidden; }
-        .webgl-viewport canvas { width: 100% !important; height: 100% !important; display: block; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE MAX — Feestzaal Le Grand | 3D Venue Planner &amp; 2026 Prijslijst</title>
+  <link rel="icon" href="logo.png.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --gold: #C19E63;
+      --gold-dark: #A68449;
+      --gold-light: #F7F3EB;
+      --black: #111111;
+      --white: #FFFFFF;
+      --offwhite: #FAF9F6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .gold-bg { background-color: var(--gold); }
+    .gold-bg:hover { background-color: var(--gold-dark); }
+    .btn-outline-black {
+      border: 1px solid var(--black);
+      color: var(--black);
+      background: var(--white);
+      transition: all 0.2s ease;
+    }
+    .btn-outline-black:hover, .btn-outline-black.active {
+      background: var(--black);
+      color: var(--white);
+    }
+    .btn-gold-tab {
+      border: 1px solid #E5E0D5;
+      background: var(--white);
+      color: var(--black);
+      transition: all 0.2s ease;
+    }
+    .btn-gold-tab:hover {
+      border-color: var(--gold);
+    }
+    .btn-gold-tab.active {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 600;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 540px;
+      position: relative;
+      background: #F4F2ED;
+      border: 1px solid #E5E0D5;
+      cursor: grab;
+    }
+    #canvas-container:active { cursor: grabbing; }
+    input[type="range"] {
+      accent-color: var(--gold);
+    }
+    @media print {
+      header, #planner .lg\:col-span-4, #specs, #options-grid, #booking, footer, .no-print {
+        display: none !important;
+      }
+      #canvas-container {
+        height: 340px !important;
+        border: 1px solid #C19E63 !important;
+      }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body>
 
-    <!-- Top Header -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-extrabold">
-                    M
-                </div>
-                <div>
-                    <h1 class="text-sm sm:text-base font-bold text-white tracking-tight flex items-center gap-2">
-                        THE MAX EVENTCENTER <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">3D VENUE</span>
-                    </h1>
-                    <p class="text-[11px] text-slate-400">Zaal Le Grand • 250 m² • Max 150 Guests • 2026 Pricelist</p>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span id="legrand-total-excl-pill" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 font-semibold">
-                    Excl. VAT: € 5.750,00
-                </span>
-                <span id="legrand-total-incl-pill" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">
-                    Incl. VAT: € 6.957,50
-                </span>
-                <button type="button" onclick="resetVenueCamera()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold transition">
-                    Reset 3D View
-                </button>
-            </div>
+  <!-- TOP NAVIGATION -->
+  <header class="border-b border-neutral-200 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- THE MAX LOGO -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <img src="logo.png.jpeg" alt="THE MAX Logo" class="w-12 h-12 object-contain border border-[#C19E63] bg-white" />
+        <div>
+          <div class="text-sm font-semibold tracking-[0.2em] uppercase text-[#111111]">THE MAX</div>
+          <div class="text-[11px] tracking-[0.15em] uppercase text-neutral-500" data-i18n="brandSub">Eventcenter &amp; Feestzalen</div>
         </div>
-    </header>
+      </a>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
-
-        <!-- KPI Summary Strip -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1">
-                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Hall Size & Capacity</span>
-                <div id="kpi-hall-area" class="text-xl font-extrabold text-white">250 m² • 150 pax</div>
-                <span id="kpi-hall-dims" class="text-[11px] text-amber-300 font-mono">20.0 × 12.5 × 3.6 m (est.)</span>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1">
-                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Seated Layout</span>
-                <div id="kpi-seating-count" class="text-xl font-extrabold text-cyan-300">150 Chairs • 15 Tables</div>
-                <span id="kpi-chair-size" class="text-[11px] text-slate-400">Royal Chair ~48×47×93 cm (est.)</span>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1">
-                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Le Grand Base Price</span>
-                <div class="text-xl font-extrabold text-emerald-400">€ 5.750,00 <span class="text-xs font-normal text-slate-400">excl.</span></div>
-                <span class="text-[11px] text-slate-300">€ 6.957,50 incl. VAT</span>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1">
-                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Selected Package Total</span>
-                <div id="kpi-package-total" class="text-xl font-extrabold text-amber-300">€ 6.957,50</div>
-                <span id="kpi-package-sub" class="text-[11px] text-slate-400">Incl. VAT • Le Grand Hall</span>
-            </div>
-        </section>
-
-        <!-- Main Split: Controls (4 cols) + 3D Hall & Pricing (8 cols) -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-            <!-- Left Controls Panel -->
-            <div class="lg:col-span-4 space-y-4">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                        <h2 class="text-sm font-bold text-white flex items-center gap-2">
-                            <i data-lucide="sliders" class="w-4 h-4 text-amber-400"></i> Le Grand Configuration
-                        </h2>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-400">2026</span>
-                    </div>
-
-                    <div class="space-y-3 text-xs">
-                        <div>
-                            <label class="text-[11px] text-slate-400 block mb-1">Guest Count (Max 150)</label>
-                            <input type="number" id="venue-guests" value="150" min="1" max="150" oninput="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-bold text-white">
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="text-[10px] text-slate-400 block mb-1">Hall Length (m)</label>
-                                <input type="number" id="venue-len-m" value="20.0" min="8" max="40" step="0.5" oninput="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-bold text-white">
-                            </div>
-                            <div>
-                                <label class="text-[10px] text-slate-400 block mb-1">Hall Width (m)</label>
-                                <input type="number" id="venue-wid-m" value="12.5" min="6" max="30" step="0.5" oninput="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-bold text-white">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="text-[10px] text-slate-400 block mb-1">Table Style</label>
-                                <select id="venue-table-type" onchange="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-semibold text-white">
-                                    <option value="round10" selected>Round 10p (€9,50)</option>
-                                    <option value="round8">Round 8p (€9,50)</option>
-                                    <option value="rect6">Rectangular 6p (€9,50)</option>
-                                    <option value="cocktail">Standing Table (€9,50)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="text-[10px] text-slate-400 block mb-1">Chair Style</label>
-                                <select id="venue-chair-type" onchange="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-semibold text-white">
-                                    <option value="royal" selected>Royal White/Black (€1,00)</option>
-                                    <option value="rustiek">Rustiek Black (€1,00)</option>
-                                    <option value="congress">Congress Grey (€1,00)</option>
-                                    <option value="bar">Bar Rustic White (€1,00)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2 pt-2 border-t border-slate-800">
-                            <label class="flex items-center justify-between bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 cursor-pointer">
-                                <span>Include <strong>Mezzanine — Le Grand</strong> <span class="text-emerald-400 font-semibold">(+€1.500 excl.)</span></span>
-                                <input type="checkbox" id="opt-mezzanine" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                            </label>
-                            <label class="flex items-center justify-between bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 cursor-pointer">
-                                <span>Include <strong>Opbouw- / afbouwdag — Le Grand</strong> <span class="text-emerald-400 font-semibold">(+€2.875 excl.)</span></span>
-                                <input type="checkbox" id="opt-setup-day" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                            </label>
-                            <label class="flex items-center justify-between bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 cursor-pointer">
-                                <span>Include <strong>Poets — Le Grand</strong> <span class="text-emerald-400 font-semibold">(+€500 excl.)</span></span>
-                                <input type="checkbox" id="opt-cleaning" checked onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                            </label>
-                            <label class="flex items-center justify-between bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 cursor-pointer">
-                                <span>Include <strong>Mobiele podium</strong> <span class="text-emerald-400 font-semibold">(+€100 excl.)</span></span>
-                                <input type="checkbox" id="opt-stage" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                            </label>
-                            <label class="flex items-center justify-between bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 cursor-pointer">
-                                <span>Include <strong>Decoratie — bruid-bruidegom tafel</strong> <span class="text-emerald-400 font-semibold">(+€300 excl.)</span></span>
-                                <input type="checkbox" id="opt-bridal-table" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right 3D Viewport & Quote Breakdown -->
-            <div class="lg:col-span-8 space-y-4">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-xl">
-                    <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 gap-2">
-                        <div>
-                            <h2 class="text-sm font-bold text-white">3D Floorplan & Seating Preview — Zaal Le Grand</h2>
-                            <p class="text-[11px] text-slate-400">Drag to orbit • Scroll to zoom • Right-drag to pan • Barok wall panels, chandeliers, windows, mezzanine, tables & chairs</p>
-                        </div>
-                        <div class="flex items-center gap-3 text-[11px]">
-                            <label class="flex items-center gap-1.5 cursor-pointer">
-                                <input type="checkbox" id="show-mezzanine-3d" checked onchange="updateLeGrand3D()" class="accent-amber-400">
-                                <span>Mezzanine</span>
-                            </label>
-                            <label class="flex items-center gap-1.5 cursor-pointer">
-                                <input type="checkbox" id="show-chandeliers-3d" checked onchange="updateLeGrand3D()" class="accent-amber-400">
-                                <span>Chandeliers</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div id="canvas-legrand" class="webgl-viewport w-full h-[380px] bg-slate-950 rounded-xl border border-slate-800"></div>
-
-                    <div id="legrand-estimate-notes" class="text-xs text-slate-300 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 leading-relaxed"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-  <!-- Supporting Rooms, Catering & Full 2026 Pricelist Comparison Section -->
-    <section class="max-w-7xl mx-auto px-4 pb-8 w-full space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-            <!-- Left Column (5 cols): Catering, Staff & Supporting Rooms (SR) -->
-            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <h2 class="text-sm font-bold text-white flex items-center gap-2">
-                        <i data-lucide="utensils" class="w-4 h-4 text-amber-400"></i> Catering, Staff & Supporting Rooms (2026)
-                    </h2>
-                    <span class="text-[10px] text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">Excl. / Incl. VAT</span>
-                </div>
-
-                <div class="space-y-3 text-xs">
-                    <div>
-                        <label class="text-[11px] text-slate-400 block mb-1">Lavandi Catering Menu (per guest)</label>
-                        <select id="opt-catering-menu" onchange="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-semibold text-white">
-                            <option value="0" selected>None — Hall & Furniture Only (€0,00)</option>
-                            <option value="14">Open Buffet 1: Fries / Croquettes (€14,00 excl. / €15,68 incl.)</option>
-                            <option value="18">Open Buffet 2/3: Bolognaise / Rice (€18,00 excl. / €20,16 incl.)</option>
-                            <option value="30">Open Buffet 4: Full Menu (€30,00 excl. / €33,60 incl.)</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="text-[11px] text-slate-400 block mb-1">Lavandi Drinks Package (per guest)</label>
-                        <select id="opt-drinks-menu" onchange="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-semibold text-white">
-                            <option value="0" selected>None (€0,00)</option>
-                            <option value="4">Aperitif: Prosecco & Fruit Juice (€4,00 excl. / €4,84 incl.)</option>
-                            <option value="7.53">Soft Drinks: 4 Choices (€7,53 excl. / €9,11 incl.)</option>
-                            <option value="15">Soft Drinks + Beer & Wine (€15,00 excl. / €18,15 incl.)</option>
-                            <option value="25">Red, White, Rosé Wine & Prosecco (€25,00 excl. / €30,25 incl.)</option>
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">Service / Bar Staff (hrs)</label>
-                            <input type="number" id="opt-staff-hrs" value="0" min="0" max="200" oninput="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-bold text-white">
-                            <span class="text-[10px] text-slate-500">€22,00 excl. / €26,62 incl. per hr</span>
-                        </div>
-                        <div>
-                            <label class="text-[10px] text-slate-400 block mb-1">Technician / Security (hrs)</label>
-                            <input type="number" id="opt-tech-hrs" value="0" min="0" max="100" oninput="updateLeGrandPlanner()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-bold text-white">
-                            <span class="text-[10px] text-slate-500">€70,00 excl. / €84,70 incl. per hr</span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1.5 pt-2 border-t border-slate-800">
-                        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">Supporting Rooms (SR) & Sanitary</span>
-                        <label class="flex items-center justify-between bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 cursor-pointer">
-                            <span>SR - Big Kitchen <span class="text-emerald-400">(+€250 excl. / €302,50 incl.)</span></span>
-                            <input type="checkbox" id="opt-sr-kitchen" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                        </label>
-                        <label class="flex items-center justify-between bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 cursor-pointer">
-                            <span>SR - VIP Backstage <span class="text-emerald-400">(+€150 excl. / €181,50 incl.)</span></span>
-                            <input type="checkbox" id="opt-sr-vip" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                        </label>
-                        <label class="flex items-center justify-between bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 cursor-pointer">
-                            <span>SR - Vestiaire (Cloakroom) <span class="text-emerald-400">(+€150 excl. / €181,50 incl.)</span></span>
-                            <input type="checkbox" id="opt-sr-vestiaire" onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                        </label>
-                        <label class="flex items-center justify-between bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 cursor-pointer">
-                            <span>Sanitair (7 lavabo's & 8 wc's) <span class="text-emerald-400">(+€25 excl. / €30,25 incl.)</span></span>
-                            <input type="checkbox" id="opt-sanitair" checked onchange="updateLeGrandPlanner()" class="w-4 h-4 accent-amber-500">
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Column (7 cols): Itemized Quote Breakdown & All Halls 2026 Pricelist Comparison -->
-            <div class="lg:col-span-7 space-y-5">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
-                    <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 gap-2">
-                        <div>
-                            <h2 class="text-sm font-bold text-white flex items-center gap-2">
-                                <i data-lucide="receipt" class="w-4 h-4 text-emerald-400"></i> Live Itemized Quote — Zaal Le Grand
-                            </h2>
-                            <p class="text-[11px] text-slate-400">Official 2026 The Max Eventcenter rates (Excl. & Incl. VAT)</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="copyLeGrandQuote()" id="btn-copy-quote" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition">
-                                📋 Copy Quote
-                            </button>
-                            <button type="button" onclick="openVenueRfqModal()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow transition">
-                                Request Booking →
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="legrand-line-items" class="divide-y divide-slate-800/80 text-xs max-h-[210px] overflow-y-auto pr-1"></div>
-                </div>
-
-                <!-- 2026 Halls Overview Table -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                            <i data-lucide="building-2" class="w-4 h-4 text-amber-400"></i> The Max Eventcenter — 2026 Halls & Spaces Comparison
-                        </h3>
-                        <span class="text-[10px] text-slate-400">Prijslijst 2026</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs border-collapse">
-                            <thead>
-                                <tr class="border-b border-slate-800 text-slate-400">
-                                    <th class="py-2 pr-3">Hall / Space</th>
-                                    <th class="py-2 px-2">Type</th>
-                                    <th class="py-2 px-2 text-right">Price Excl.</th>
-                                    <th class="py-2 pl-2 text-right">Price Incl.</th>
-                                </tr>
-                            </thead>
-                            <tbody id="venue-halls-tbody" class="divide-y divide-slate-800/70"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+      <!-- NAV ACTIONS -->
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.15em] font-medium">
+          <a href="#planner" class="hover:text-[#C19E63] transition" data-i18n="navPlanner">3D Planner</a>
+          <a href="#specs" class="hover:text-[#C19E63] transition" data-i18n="navSpecs">Zaal &amp; Maten</a>
+          <a href="#booking" class="hover:text-[#C19E63] transition" data-i18n="navBook">Offerte</a>
         </div>
-    </section>
 
-    <!-- Venue Booking / RFQ Modal -->
-    <div id="venueRfqModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="bg-amber-500/20 text-amber-300 p-2 rounded-lg"><i data-lucide="calendar-check" class="w-4 h-4"></i></span>
-                    <div>
-                        <h3 class="text-base font-bold text-white">Request Zaal Le Grand Reservation</h3>
-                        <p class="text-[11px] text-slate-400">The Max Eventcenter • info@themax.world</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeVenueRfqModal()" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-                <div>
-                    <label class="text-[11px] text-slate-400 block mb-1">Contact / Organization *</label>
-                    <input type="text" id="rfq-venue-name" placeholder="Name or Company" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
-                </div>
-                <div>
-                    <label class="text-[11px] text-slate-400 block mb-1">Preferred Event Date</label>
-                    <input type="date" id="rfq-venue-date" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
-                </div>
-            </div>
-            <div>
-                <label class="text-[11px] text-slate-400 block mb-1">3D Layout & 2026 Price Summary</label>
-                <textarea id="rfq-venue-summary" rows="9" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-200"></textarea>
-            </div>
-            <div class="flex items-center justify-between pt-2">
-                <button type="button" onclick="copyModalRfqText()" id="btn-modal-copy" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 rounded-xl border border-slate-700 transition">📋 Copy Summary</button>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="closeVenueRfqModal()" class="px-3 py-2 text-xs text-slate-400 hover:text-white">Cancel</button>
-                    <button type="button" onclick="sendVenueRfqEmail()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white rounded-xl shadow transition">Send to info@themax.world →</button>
-                </div>
-            </div>
+        <!-- NL / EN TOGGLE -->
+        <div class="flex border border-neutral-300 text-xs font-semibold no-print">
+          <button id="lang-nl" onclick="setLang('nl')" class="px-2.5 py-1.5 bg-[#111111] text-white transition">NL</button>
+          <button id="lang-en" onclick="setLang('en')" class="px-2.5 py-1.5 bg-white text-[#111111] transition">EN</button>
         </div>
+
+        <a href="#booking" class="gold-bg text-white text-xs font-semibold uppercase tracking-[0.15em] px-5 py-3 transition no-print">
+          <span data-i18n="ctaBookShort">Le Grand — €5.750</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="border-b border-neutral-200 bg-[#FAF9F6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <div class="inline-flex items-center gap-2 border border-[#C19E63] bg-white px-3 py-1 mb-4">
+          <span class="w-2 h-2 bg-[#C19E63]"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="heroBadge">Feestzaal Le Grand • 250 m² • Capaciteit 150</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
+          <span data-i18n="heroTitle1">Stijlvolle Feestzaal </span>
+          <span class="font-bold text-[#C19E63] block sm:inline" data-i18n="heroTitle2">Le Grand in 3D</span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed" data-i18n="heroDesc">
+          Bekijk Zaal Le Grand (250 m², ca. 20,0 m × 12,5 m) met kroonluchters, barokwandpanelen, mezzanine, ronde tafels en Royal stoelen in een interactieve 3D-opstelling op basis van de 2026 prijslijst.
+        </p>
+      </div>
+
+      <!-- PRICE CARD -->
+      <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
+        <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 block" data-i18n="rateLabel">Zaal Le Grand (Excl. BTW)</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-3xl sm:text-4xl font-bold text-[#111111]">€5.750</span>
+              <span class="text-xs font-semibold text-[#C19E63]" data-i18n="inclVatLabel">(€6.957,50 incl.)</span>
+            </div>
+          </div>
+          <div class="w-10 h-10 border-2 border-[#C19E63] flex items-center justify-center text-[#C19E63] font-bold text-xs">
+            MAX
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2 text-xs text-neutral-700">
+          <li class="flex items-center gap-2.5">
+            <span class="text-[#C19E63] font-bold">✓</span>
+            <span class="font-semibold text-[#111111]" data-i18n="incCap">Capaciteit: 150 personen • 250 m²</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-[#C19E63] font-bold">✓</span>
+            <span data-i18n="incOptMezz">Mezzanine Le Grand: €1.500 excl. (€1.815 incl.)</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-[#C19E63] font-bold">✓</span>
+            <span data-i18n="incOptSetup">Opbouw-/afbouwdag: €2.875 excl. • Poets: €500 excl.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <!-- INTERACTIVE 3D PLANNER SECTION -->
+  <section id="planner" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="plannerSub">Interactieve 3D Visualisatie</span>
+        <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="plannerTitle">Configureer Feestzaal Le Grand in 3D</h2>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs no-print">
+        <button onclick="setCameraView('perspective')" id="cam-perspective" class="btn-outline-black active px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="cam3d">3D Overzicht</button>
+        <button onclick="setCameraView('top')" id="cam-top" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camTop">Plattegrond (2D)</button>
+        <button onclick="setCameraView('eye')" id="cam-eye" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camEye">Ooghoogte POV</button>
+        <button onclick="toggleLighting()" id="btn-light" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="lightDay">☀ Daglicht</button>
+      </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-900/50 text-center py-4 text-xs text-slate-500 space-y-1">
-        <div>© 2026 The Max Eventcenter • Zaal Le Grand 3D Floorplan & 2026 Pricelist Configurator</div>
-        <div>Contact: <a href="mailto:info@themax.world" class="text-amber-400 hover:underline">info@themax.world</a></div>
-    </footer>
-  <!-- JavaScript Application: Part 3 (2026 Pricelist Data, Chair/Table Dimensions, Live Quote & Modal) -->
-    <script>
-        if (window.lucide) lucide.createIcons();
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- 3D VIEWPORT -->
+      <div class="lg:col-span-8 relative">
+        <div id="canvas-container">
+          <!-- LIVE HUD OVERLAY -->
+          <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-[#C19E63] px-4 py-3 shadow-sm pointer-events-none">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500" data-i18n="hudCapLabel">Huidige Opstelling</div>
+            <div class="flex items-baseline gap-4 mt-1">
+              <div>
+                <span id="hud-guests" class="text-2xl font-bold text-[#111111]">150</span>
+                <span class="text-xs text-neutral-600 ml-1" data-i18n="hudGuests">personen</span>
+              </div>
+              <div class="h-4 w-[1px] bg-neutral-300"></div>
+              <div>
+                <span id="hud-tables" class="text-lg font-semibold text-[#C19E63]">15</span>
+                <span class="text-xs text-neutral-600 ml-1" data-i18n="hudTables">tafels</span>
+              </div>
+              <div class="h-4 w-[1px] bg-neutral-300"></div>
+              <div class="text-xs text-neutral-600">
+                <span id="hud-sqm-pp">1.7</span> m² / p.p.
+              </div>
+            </div>
+          </div>
 
-        const MAX_HALLS_2026 = [
-            { name: 'Zaal Le Grand (250 m²)', type: 'Main Banquet Hall', excl: 5750.00, incl: 6957.50 },
-            { name: 'Mezzanine — Le Grand', type: 'Gallery / Add-on', excl: 1500.00, incl: 1815.00 },
-            { name: 'Opbouw- / afbouwdag — Le Grand', type: 'Setup / Breakdown Day', excl: 2875.00, incl: 3478.75 },
-            { name: 'Poets — Le Grand', type: 'Hall Cleaning', excl: 500.00, incl: 605.00 },
-            { name: 'Zaal - Royal - Enkel zaal', type: 'Baroque Hall', excl: 830.00, incl: 1004.30 },
-            { name: 'Zaal - Royal - All-in', type: 'Baroque Hall All-in', excl: 1650.00, incl: 1996.50 },
-            { name: 'Zaal Julia - Enkel zaal', type: 'Event Hall', excl: 730.00, incl: 883.30 },
-            { name: 'Zaal - Julia All-in', type: 'Event Hall All-in', excl: 1150.00, incl: 1391.50 },
-            { name: 'Zaal - Laura - Zaal - Enkel zaal', type: 'Event Hall', excl: 250.00, incl: 302.50 },
-            { name: 'Zaal - Laura - All-in', type: 'Event Hall All-in', excl: 550.00, incl: 665.50 },
-            { name: 'Zaal - Auditorium - All-in', type: 'Auditorium', excl: 930.00, incl: 1125.30 },
-            { name: 'Zaal - The Miner - All-in', type: 'Event Space', excl: 830.00, incl: 1004.30 },
-            { name: 'Zaal - Terras Lavandi - All-in', type: 'Terrace / Lounge', excl: 1000.00, incl: 1210.00 },
-            { name: 'Zaal Churchill - Enkel zaal', type: 'Meeting / Salon', excl: 150.00, incl: 181.50 },
-            { name: 'Zaal - Office Mijnlamp - All-in', type: 'Office Space', excl: 100.00, incl: 121.00 },
-            { name: 'Zaal - Office The Miner - All-in', type: 'Office Space', excl: 65.00, incl: 78.65 },
-            { name: 'Zaal - Office Zolder - All-in', type: 'Office Space', excl: 100.00, incl: 121.00 }
-        ];
+          <!-- DIMENSIONS BADGE -->
+          <div class="absolute bottom-4 left-4 z-10 bg-[#111111]/90 text-white px-3.5 py-2 text-[11px] tracking-wider uppercase pointer-events-none">
+            20.0m × 12.5m (250 m²) • H: 3.60m (est.)
+          </div>
 
-        const CHAIR_SPECS = {
-            royal:    { label: 'Royal (wit met zwarte kussen)', w: 0.48, d: 0.47, h: 0.93, seatH: 0.46, color: 0xf8fafc, cushion: 0x1e293b },
-            rustiek:  { label: 'Rustiek (zwart)', w: 0.46, d: 0.45, h: 0.88, seatH: 0.45, color: 0x1e293b, cushion: 0x0f172a },
-            congress: { label: 'Congress (grijs)', w: 0.47, d: 0.46, h: 0.85, seatH: 0.45, color: 0x64748b, cushion: 0x475569 },
-            bar:      { label: 'Bar (rustiek wit en hoog)', w: 0.44, d: 0.44, h: 1.05, seatH: 0.75, color: 0xf1f5f9, cushion: 0xcbd5e1 }
-        };
+          <!-- CONTROLS HINT -->
+          <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none no-print" data-i18n="controlsHint">
+            Sleep om te draaien • Scroll om te zoomen
+          </div>
+        </div>
+      </div>
 
-        const TABLE_SPECS = {
-            round10:  { label: 'Round 10p', seats: 10, shape: 'round', radius: 0.90, h: 0.75, cloth: 0x1e293b },
-            round8:   { label: 'Round 8p', seats: 8,  shape: 'round', radius: 0.75, h: 0.75, cloth: 0x1e293b },
-            rect6:    { label: 'Rectangular 6p', seats: 6, shape: 'rect', l: 1.80, w: 0.85, h: 0.75, cloth: 0xf8fafc },
-            cocktail: { label: 'Standing Table', seats: 4, shape: 'round', radius: 0.42, h: 1.10, cloth: 0xf8fafc }
-        };
+      <!-- 3D CONFIGURATION SIDEBAR -->
+      <div class="lg:col-span-4 bg-[#FAF9F6] border border-neutral-200 p-6 flex flex-col justify-between">
+        <div>
+          <!-- STEP 1: PRESETS -->
+          <div class="mb-6">
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step1">1. Kies Zaalopstelling</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="applyPreset('banquet')" id="preset-banquet" class="btn-gold-tab active py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preBanquet">Feest / Banket</div>
+                <div class="text-[10px] opacity-80">150 stoelen • 15 tafels</div>
+              </button>
+              <button onclick="applyPreset('gala')" id="preset-gala" class="btn-gold-tab py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preGala">Gala / Diner</div>
+                <div class="text-[10px] opacity-80">120 stoelen • 15 tafels</div>
+              </button>
+              <button onclick="applyPreset('reception')" id="preset-reception" class="btn-gold-tab py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preReception">Receptie / Staand</div>
+                <div class="text-[10px] opacity-80">60 stoelen • 12 tafels</div>
+              </button>
+              <button onclick="applyPreset('conference')" id="preset-conference" class="btn-gold-tab py-2.5 px-3 text-left">
+                <div class="font-semibold" data-i18n="preConference">Seminarie / Show</div>
+                <div class="text-[10px] opacity-80">150 stoelen • 4 tafels</div>
+              </button>
+            </div>
+          </div>
 
-        const VAT_MULTIPLIER_21 = 1.21;
-        const CATERING_VAT_MULTIPLIER = 1.12;
+          <!-- STEP 2: FINE-TUNE COUNTS -->
+          <div class="mb-6 border-t border-neutral-200 pt-5">
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step2">2. Stoelen &amp; Tafels Aanpassen</label>
 
-        const venueState = {
-            guests: 150,
-            hallL: 20.0,
-            hallW: 12.5,
-            hallH: 3.6,
-            tableKey: 'round10',
-            chairKey: 'royal',
-            tablesCount: 15,
-            chairsCount: 150,
-            totalExcl: 5750.00,
-            totalIncl: 6957.50,
-            quoteText: ''
-        };
+            <div class="mb-4">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium" data-i18n="lblChairs">Stoel - Royal (~48×47×93cm)</span>
+                <span id="val-chairs" class="font-bold text-[#C19E63]">150</span>
+              </div>
+              <input type="range" id="slider-chairs" min="10" max="150" step="5" value="150" oninput="customAdjust()" class="w-full cursor-pointer">
+            </div>
 
-        function formatEur(num) {
-            return '€ ' + (Number(num) || 0).toLocaleString('nl-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium" data-i18n="lblTables">Ronde Tafels (~Ø180cm)</span>
+                <span id="val-tables" class="font-bold text-[#C19E63]">15</span>
+              </div>
+              <input type="range" id="slider-tables" min="0" max="20" value="15" oninput="customAdjust()" class="w-full cursor-pointer">
+            </div>
+          </div>
 
-        function renderHallsComparisonTable() {
-            const tbody = document.getElementById('venue-halls-tbody');
-            if (!tbody) return;
-            tbody.innerHTML = MAX_HALLS_2026.map(h => {
-                const isLeGrand = h.name.includes('Le Grand');
-                return `
-                    <tr class="${isLeGrand ? 'bg-amber-500/10 font-semibold' : ''}">
-                        <td class="py-2 pr-3 text-white">${h.name}</td>
-                        <td class="py-2 px-2 text-slate-400">${h.type}</td>
-                        <td class="py-2 px-2 text-right font-mono text-slate-200">${formatEur(h.excl)}</td>
-                        <td class="py-2 pl-2 text-right font-mono text-emerald-400">${formatEur(h.incl)}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function updateLeGrandPlanner() {
-            const guests = Math.max(1, Math.min(150, parseInt(document.getElementById('venue-guests')?.value) || 150));
-            const hallL = Math.max(8, Math.min(40, parseFloat(document.getElementById('venue-len-m')?.value) || 20.0));
-            const hallW = Math.max(6, Math.min(30, parseFloat(document.getElementById('venue-wid-m')?.value) || 12.5));
-            const areaM2 = (hallL * hallW).toFixed(0);
-
-            const tableKey = document.getElementById('venue-table-type')?.value || 'round10';
-            const chairKey = document.getElementById('venue-chair-type')?.value || 'royal';
-            const tSpec = TABLE_SPECS[tableKey] || TABLE_SPECS.round10;
-            const cSpec = CHAIR_SPECS[chairKey] || CHAIR_SPECS.royal;
-
-            const chairsCount = guests;
-            const tablesCount = Math.max(1, Math.ceil(guests / tSpec.seats));
-
-            const incMezzanine = !!document.getElementById('opt-mezzanine')?.checked;
-            const incSetupDay = !!document.getElementById('opt-setup-day')?.checked;
-            const incCleaning = !!document.getElementById('opt-cleaning')?.checked;
-            const incStage = !!document.getElementById('opt-stage')?.checked;
-            const incBridal = !!document.getElementById('opt-bridal-table')?.checked;
-
-            const cateringRate = parseFloat(document.getElementById('opt-catering-menu')?.value) || 0;
-            const drinksRate = parseFloat(document.getElementById('opt-drinks-menu')?.value) || 0;
-            const staffHrs = Math.max(0, parseFloat(document.getElementById('opt-staff-hrs')?.value) || 0);
-            const techHrs = Math.max(0, parseFloat(document.getElementById('opt-tech-hrs')?.value) || 0);
-
-            const incKitchen = !!document.getElementById('opt-sr-kitchen')?.checked;
-            const incVip = !!document.getElementById('opt-sr-vip')?.checked;
-            const incVestiaire = !!document.getElementById('opt-sr-vestiaire')?.checked;
-            const incSanitair = !!document.getElementById('opt-sanitair')?.checked;
-
-            const lines = [];
-            function addLine(label, excl, inclOverride = null, mult = CATERING_VAT_MULTIPLIER) {
-                if (excl === 0 && inclOverride === null) return;
-                const incl = inclOverride !== null ? inclOverride : (excl * mult);
-                lines.push({ label, excl, incl });
-            }
-
-            // Official 2026 Pricelist Base & Options
-            addLine('Zaal Le Grand (250 m²)', 5750.00, 6957.50);
-            if (incMezzanine) addLine('Mezzanine - Le Grand', 1500.00, 1815.00);
-            if (incSetupDay) addLine('Opbouw-/ afbouwdag - Le Grand', 2875.00, 3478.75);
-            if (incCleaning) addLine('Poets - Le Grand', 500.00, 605.00);
-            if (incStage) addLine('Mobiele podium', 100.00, 121.00);
-            if (incBridal) addLine('Decoratie - bruid-bruidegom tafel', 300.00, 363.00);
-
-            // Furniture (€9,50 / €11,50 per table, €1,00 / €1,21 per chair)
-            addLine(`${tablesCount}× Tafel (${tSpec.label})`, tablesCount * 9.50, tablesCount * 11.50);
-            addLine(`${chairsCount}× Stoel (${cSpec.label})`, chairsCount * 1.00, chairsCount * 1.21);
-
-            // Catering & Drinks (12% food / 21% drinks per 2026 list)
-            if (cateringRate > 0) {
-                const cExcl = guests * cateringRate;
-                const cIncl = cateringRate === 14 ? guests * 15.68 : (cateringRate === 18 ? guests * 20.16 : guests * 33.60);
-                addLine(`${guests}× Lavandi Buffet (€${cateringRate.toFixed(2).replace('.', ',')} pp)`, cExcl, cIncl);
-            }
-            if (drinksRate > 0) {
-                const dMap = { 4: 4.84, 7.53: 9.11, 15: 18.15, 25: 30.25 };
-                const dInclUnit = dMap[drinksRate] || (drinksRate * VAT_MULTIPLIER_21);
-                addLine(`${guests}× Lavandi Drinks (€${drinksRate.toFixed(2).replace('.', ',')} pp)`, guests * drinksRate, guests * dInclUnit);
-            }
-
-            // Staff & Tech
-            if (staffHrs > 0) addLine(`${staffHrs}h Personeel (Bediening/Bar)`, staffHrs * 22.00, staffHrs * 26.62);
-            if (techHrs > 0) addLine(`${techHrs}h Personeel (Technieker)`, techHrs * 70.00, techHrs * 84.70);
-
-            // Supporting Rooms & Sanitary
-            if (incKitchen) addLine('SR - Big Kitchen', 250.00, 302.50);
-            if (incVip) addLine('SR - VIP Backstage', 150.00, 181.50);
-            if (incVestiaire) addLine('SR - Vestiare', 150.00, 181.50);
-            if (incSanitair) addLine('Sanitair (7 lavabo\'s & 8 wc\'s)', 25.00, 30.25);
-
-            const totalExcl = lines.reduce((acc, r) => acc + r.excl, 0);
-            const totalIncl = lines.reduce((acc, r) => acc + r.incl, 0);
-
-            venueState.guests = guests;
-            venueState.hallL = hallL;
-            venueState.hallW = hallW;
-            venueState.tableKey = tableKey;
-            venueState.chairKey = chairKey;
-            venueState.tablesCount = tablesCount;
-            venueState.chairsCount = chairsCount;
-            venueState.totalExcl = totalExcl;
-            venueState.totalIncl = totalIncl;
-
-            document.getElementById('legrand-total-excl-pill').innerText = `Excl. VAT: ${formatEur(totalExcl)}`;
-            document.getElementById('legrand-total-incl-pill').innerText = `Incl. VAT: ${formatEur(totalIncl)}`;
-            document.getElementById('kpi-hall-area').innerText = `${areaM2} m² • ${guests} pax`;
-            document.getElementById('kpi-hall-dims').innerText = `${hallL.toFixed(1)} × ${hallW.toFixed(1)} × ${venueState.hallH.toFixed(1)} m (est.)`;
-            document.getElementById('kpi-seating-count').innerText = `${chairsCount} Chairs • ${tablesCount} Tables`;
-            document.getElementById('kpi-chair-size').innerText = `${cSpec.label.split(' ')[0]} ~${Math.round(cSpec.w * 100)}×${Math.round(cSpec.d * 100)}×${Math.round(cSpec.h * 100)} cm (est.)`;
-            document.getElementById('kpi-package-total').innerText = formatEur(totalIncl);
-            document.getElementById('kpi-package-sub').innerText = `Excl. VAT: ${formatEur(totalExcl)}`;
-
-            const itemsHtml = lines.map(r => `
-                <div class="py-2 flex items-center justify-between gap-2">
-                    <span class="text-slate-200">${r.label}</span>
-                    <div class="text-right font-mono shrink-0">
-                        <span class="text-slate-400 mr-3">${formatEur(r.excl)}</span>
-                        <span class="text-emerald-400 font-bold">${formatEur(r.incl)}</span>
-                    </div>
+          <!-- STEP 3: LE GRAND ARCHITECTURE & 2026 OPTIONS IN 3D -->
+          <div class="border-t border-neutral-200 pt-5">
+            <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step3">3. Zaaldelen &amp; 2026 Opties</label>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="toggle-mezzanine" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqMezz">Mezzanine — Le Grand</span>
                 </div>
-            `).join('');
-            document.getElementById('legrand-line-items').innerHTML = itemsHtml;
+                <span class="text-[11px] font-bold text-[#111111]">+€1.500</span>
+              </label>
 
-            document.getElementById('legrand-estimate-notes').innerHTML =
-                `<strong class="text-amber-300">Dimension & Chair Estimate Note:</strong> ` +
-                `Hall envelope is modeled at <strong>${hallL.toFixed(1)} m × ${hallW.toFixed(1)} m</strong> (<strong>${areaM2} m²</strong>) for up to <strong>150 guests</strong>. ` +
-                `<strong>Royal chairs</strong> are estimated at <strong>~48 cm W × 47 cm D × 93 cm H</strong> (seat ~46 cm) and <strong>10-person round tables</strong> at <strong>~1.80 m diameter</strong> (~0.90 m radius). ` +
-                `Exact architectural CAD drawings can be confirmed with The Max Eventcenter.`;
+              <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="toggle-setup" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqSetup">Opbouw-/afbouwdag Le Grand</span>
+                </div>
+                <span class="text-[11px] font-bold text-[#111111]">+€2.875</span>
+              </label>
 
-            venueState.quoteText = [
-                `THE MAX EVENTCENTER — ZAAL LE GRAND QUOTE`,
-                `------------------------------------------`,
-                `Hall: Zaal Le Grand (${areaM2} m², ${hallL.toFixed(1)}m × ${hallW.toFixed(1)}m est.)`,
-                `Guests: ${guests} | Tables: ${tablesCount} (${tSpec.label}) | Chairs: ${chairsCount} (${cSpec.label})`,
-                ``,
-                ...lines.map(r => `• ${r.label}: ${formatEur(r.excl)} excl. / ${formatEur(r.incl)} incl.`),
-                ``,
-                `TOTAL EXCL. VAT: ${formatEur(totalExcl)}`,
-                `TOTAL INCL. VAT: ${formatEur(totalIncl)}`
-            ].join('\n');
+              <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="toggle-cleaning" checked onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqClean">Poets — Le Grand</span>
+                </div>
+                <span class="text-[11px] font-bold text-[#111111]">+€500</span>
+              </label>
 
-            updateLeGrand3D();
-        }
+              <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="toggle-stage" onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqStage">Mobiele podium</span>
+                </div>
+                <span class="text-[11px] font-bold text-[#111111]">+€100</span>
+              </label>
 
-        function copyLeGrandQuote() {
-            navigator.clipboard?.writeText(venueState.quoteText || '');
-            const btn = document.getElementById('btn-copy-quote');
-            if (btn) {
-                btn.innerText = '✅ Copied';
-                setTimeout(() => { btn.innerText = '📋 Copy Quote'; }, 1800);
-            }
-        }
+              <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="toggle-chandeliers" checked onchange="updateEquipment()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="eqChand">2 Kroonluchters &amp; Barokwand</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+              </label>
+            </div>
+          </div>
+        </div>
 
-        function openVenueRfqModal() {
-            document.getElementById('rfq-venue-summary').value = venueState.quoteText || '';
-            document.getElementById('venueRfqModal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-        }
+        <div class="mt-6 pt-4 border-t border-neutral-200">
+          <a href="#booking" class="block w-full text-center gold-bg text-white text-xs font-bold uppercase tracking-[0.18em] py-3.5 transition" data-i18n="useSetupBtn">
+            Gebruik Deze Opstelling voor Offerte
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        function closeVenueRfqModal() {
-            document.getElementById('venueRfqModal').classList.add('hidden');
-        }
+  <!-- ARCHITECTURAL DETAILS & ESTIMATED DIMENSIONS -->
+  <section id="specs" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="specsSub">Geschatte Maten &amp; Voorzieningen</span>
+        <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="specsTitle">Kenmerken van Feestzaal Le Grand</h2>
+      </div>
 
-        function copyModalRfqText() {
-            const ta = document.getElementById('rfq-venue-summary');
-            ta.select();
-            navigator.clipboard?.writeText(ta.value);
-            const btn = document.getElementById('btn-modal-copy');
-            if (btn) {
-                btn.innerText = '✅ Copied';
-                setTimeout(() => { btn.innerText = '📋 Copy Summary'; }, 1800);
-            }
-        }
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp1Title">Zaaloppervlakte (Schatting)</div>
+          <div class="text-xl font-semibold text-[#111111]">250 m² • ±20,0 × 12,5 m</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp1Desc">Geschikt voor maximaal 150 personen met ca. 3,60 m plafondhoogte, 5 grote ramen en 2 kroonluchters.</p>
+        </div>
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp2Title">Royal Stoelen (Schatting)</div>
+          <div class="text-xl font-semibold text-[#111111]">±48 × 47 × 93 cm</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp2Desc">Wit barokframe met zwart zitkussen (zithoogte ±46 cm), gecombineerd met ronde tafels van ca. Ø180 cm.</p>
+        </div>
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp3Title">Sanitair &amp; Techniek</div>
+          <div class="text-xl font-semibold text-[#111111]" data-i18n="sp3Val">7 Lavabo's &amp; 8 WC's</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp3Desc">Directe toegang tot toiletten, buffettog voor warme/koude gerechten, WiFi, verwarming en ingebouwde beamers.</p>
+        </div>
+        <div class="bg-white border border-neutral-200 p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2" data-i18n="sp4Title">2026 Tariefbasis</div>
+          <div class="text-xl font-semibold text-[#111111]">€5.750 / €6.957,50</div>
+          <p class="text-xs text-neutral-600 mt-2 leading-relaxed" data-i18n="sp4Desc">Zaal Le Grand excl. / incl. BTW, optioneel uit te breiden met Mezzanine (+€1.500 excl.) en opbouw-/afbouwdag (+€2.875 excl.).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- BOOKING & LIVE QUOTE SECTION -->
+  <section id="booking" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- FORM -->
+      <div class="lg:col-span-7">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
+        <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="bookTitle">Boek Feestzaal Le Grand</h2>
+        <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
 
-        function sendVenueRfqEmail() {
-            const name = document.getElementById('rfq-venue-name')?.value || 'Guest / Client';
-            const dt = document.getElementById('rfq-venue-date')?.value || 'TBD';
-            const summary = document.getElementById('rfq-venue-summary')?.value || '';
-            const subj = encodeURIComponent(`Reservation Request: Zaal Le Grand (${name} — ${dt})`);
-            const body = encodeURIComponent(`Contact: ${name}\nPreferred Date: ${dt}\n\n${summary}`);
-            window.location.href = `mailto:info@themax.world?subject=${subj}&body=${body}`;
-        }
-      let venueViewer = null;
+        <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fDate">Gewenste Eventdatum *</label>
+              <input type="date" id="book-date" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fGuests">Aantal Gasten (Max 150)</label>
+              <input type="number" id="book-guests" min="1" max="150" value="150" oninput="syncGuestsFromForm(this.value)" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+          </div>
 
-        function initVenue3D() {
-            const container = document.getElementById('canvas-legrand');
-            if (!container || !window.THREE) return;
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fName">Naam / Bedrijfsnaam *</label>
+              <input type="text" id="book-name" required placeholder="Bijv. Krautz-Temax" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fEmail">E-mailadres *</label>
+              <input type="email" id="book-email" required placeholder="naam@bedrijf.be" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+            </div>
+          </div>
 
-            const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x090e1a);
+          <!-- CATERING & SUPPORTING ROOMS (2026 PRICELIST) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fCatering">Lavandi Catering (per persoon)</label>
+              <select id="opt-catering" onchange="updateQuote()" class="w-full border border-neutral-300 px-3 py-2.5 text-xs font-medium bg-white focus:outline-none focus:border-[#C19E63]">
+                <option value="0">Geen catering (€0,00)</option>
+                <option value="14">Open Buffet 1: Frietjes/Kroketten (€14,00 excl. / €15,68 incl.)</option>
+                <option value="18">Open Buffet 2/3: Bolognaise/Rijst (€18,00 excl. / €20,16 incl.)</option>
+                <option value="30">Open Buffet 4: Uitgebreid Menu (€30,00 excl. / €33,60 incl.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fDrinks">Lavandi Dranken (per persoon)</label>
+              <select id="opt-drinks" onchange="updateQuote()" class="w-full border border-neutral-300 px-3 py-2.5 text-xs font-medium bg-white focus:outline-none focus:border-[#C19E63]">
+                <option value="0">Geen drankenpakket (€0,00)</option>
+                <option value="4">Aperitief: Prosecco &amp; Fruitsap (€4,00 excl. / €4,84 incl.)</option>
+                <option value="7.53">Frisdrank 4 keuzes (€7,53 excl. / €9,11 incl.)</option>
+                <option value="15">Frisdrank + Pils, Wijn &amp; Cava (€15,00 excl. / €18,15 incl.)</option>
+                <option value="25">Rood, Wit, Rosé Wijn &amp; Prosecco (€25,00 excl. / €30,25 incl.)</option>
+              </select>
+            </div>
+          </div>
 
-            const w = container.clientWidth || 720;
-            const h = container.clientHeight || 380;
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+            <label class="flex items-center gap-2 border border-neutral-200 p-2.5 bg-[#FAF9F6] cursor-pointer">
+              <input type="checkbox" id="opt-sr-kitchen" onchange="updateQuote()" class="accent-[#C19E63] w-4 h-4">
+              <span>SR Big Kitchen (+€250)</span>
+            </label>
+            <label class="flex items-center gap-2 border border-neutral-200 p-2.5 bg-[#FAF9F6] cursor-pointer">
+              <input type="checkbox" id="opt-sr-vip" onchange="updateQuote()" class="accent-[#C19E63] w-4 h-4">
+              <span>SR VIP Backstage (+€150)</span>
+            </label>
+            <label class="flex items-center gap-2 border border-neutral-200 p-2.5 bg-[#FAF9F6] cursor-pointer">
+              <input type="checkbox" id="opt-bridal" onchange="updateQuote()" class="accent-[#C19E63] w-4 h-4">
+              <span>Bruidstafel (+€300)</span>
+            </label>
+          </div>
 
-            const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 200);
-            camera.position.set(16, 11, 18);
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fNotes">Opmerkingen voor onze opbouwploeg</label>
+            <textarea id="book-notes" rows="3" placeholder="Bijv. aankomstuur, podiumopstelling of specifieke wensen..." class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]"></textarea>
+          </div>
 
-            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
-            renderer.setSize(w, h);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-            container.appendChild(renderer.domElement);
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="btn-submit-booking" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
+              Aanvraag Versturen via Gmail
+            </button>
+            <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
+              🖨 Offerte Afdrukken
+            </button>
+          </div>
+        </form>
 
-            const controls = new THREE.OrbitControls(camera, renderer.domElement);
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.06;
-            controls.target.set(0, 1.5, 0);
+        <!-- CONFIRMATION & DIRECT GMAIL / MAILTO LINKS -->
+        <div id="booking-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
+          <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Gmail is geopend voor info@themax.world</h3>
+          <p id="conf-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a id="gmail-link" href="#" target="_blank" rel="noopener" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openGmailBtn">
+              Open Gmail Opnieuw
+            </a>
+            <a id="mailto-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
+              Standaard E-mailapp
+            </a>
+          </div>
+        </div>
+      </div>
 
-            scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-            const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.85);
-            dirLight.position.set(14, 22, 16);
-            scene.add(dirLight);
+      <!-- LIVE ITEMIZED QUOTE BOX -->
+      <div class="lg:col-span-5">
+        <div id="printable-quote" class="border-2 border-[#111111] bg-white p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#111111]" data-i18n="sumTitle">Offerte &amp; 3D Opstelling</span>
+            <span class="text-xs font-bold text-[#C19E63]">ZAAL LE GRAND</span>
+          </div>
 
-            const rootGroup = new THREE.Group();
-            scene.add(rootGroup);
+          <div class="py-4 space-y-2.5 text-xs border-b border-neutral-200">
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumRef">Ontvanger:</span>
+              <span class="font-semibold">info@themax.world</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumLayout">Gekozen opstelling:</span>
+              <span id="sum-layout" class="font-semibold uppercase">Feest / Banket</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumSeats">Stoelen &amp; tafels:</span>
+              <span id="sum-seats" class="font-semibold">150 Royal • 15 tafels</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumBaseLine">Zaal Le Grand (250 m²):</span>
+              <span id="sum-base" class="font-semibold">€5.750,00 excl.</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumFurnitureLine">Meubilair (€1/stoel • €9,50/tafel):</span>
+              <span id="sum-furniture" class="font-semibold">€292,50 excl.</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-500" data-i18n="sumExtrasLine">Opties, Catering &amp; Poets:</span>
+              <span id="sum-extras" class="font-semibold text-right">€500,00 excl.</span>
+            </div>
+          </div>
 
-            venueViewer = { scene, camera, renderer, controls, rootGroup, container };
+          <div class="pt-4 space-y-1">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs uppercase tracking-[0.15em] text-neutral-500" data-i18n="sumExclLabel">Totaal Excl. BTW</span>
+              <span id="sum-price-excl" class="text-lg font-bold text-[#111111]">€6.542,50</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-1">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.18em] block" data-i18n="sumTotal">Totaal Incl. BTW</span>
+                <span class="text-[11px] text-neutral-500" data-i18n="sumVat">Prijslijst The Max Eventcenter 2026</span>
+              </div>
+              <div id="sum-price-incl" class="text-3xl font-bold text-[#C19E63]">€7.916,43</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            window.addEventListener('resize', () => {
-                if (!venueViewer || !venueViewer.container) return;
-                const nw = venueViewer.container.clientWidth;
-                const nh = venueViewer.container.clientHeight;
-                if (nw > 0 && nh > 0) {
-                    venueViewer.camera.aspect = nw / nh;
-                    venueViewer.camera.updateProjectionMatrix();
-                    venueViewer.renderer.setSize(nw, nh);
-                }
-            });
+  <!-- FOOTER -->
+  <footer class="bg-[#111111] text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo.png.jpeg" alt="THE MAX Logo" class="w-10 h-10 object-contain border border-[#C19E63] bg-white" />
+        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Feestzaal Le Grand • info@themax.world</span>
+      </div>
+      <div class="text-xs text-neutral-400">
+        Zaal Le Grand €5.750 excl. (€6.957,50 incl.) • Mezzanine €1.500 excl. (€1.815 incl.)
+      </div>
+    </div>
+  </footer>
 
-            function animate() {
-                requestAnimationFrame(animate);
-                controls.update();
-                renderer.render(scene, camera);
-            }
-            animate();
-        }
+  <!-- THREE.JS 3D SCENE & APP LOGIC -->
+  <script>
+    // --- 2026 THE MAX EVENTCENTER PRICELIST CONSTANTS ---
+    const RATE_LEGRAND_EXCL = 5750.00;
+    const RATE_LEGRAND_INCL = 6957.50;
+    const RATE_MEZZANINE_EXCL = 1500.00;
+    const RATE_MEZZANINE_INCL = 1815.00;
+    const RATE_SETUP_EXCL = 2875.00;
+    const RATE_SETUP_INCL = 3478.75;
+    const RATE_CLEANING_EXCL = 500.00;
+    const RATE_CLEANING_INCL = 605.00;
+    const RATE_STAGE_EXCL = 100.00;
+    const RATE_STAGE_INCL = 121.00;
+    const RATE_CHAIR_EXCL = 1.00;
+    const RATE_CHAIR_INCL = 1.21;
+    const RATE_TABLE_EXCL = 9.50;
+    const RATE_TABLE_INCL = 11.50;
+    const RATE_KITCHEN_EXCL = 250.00;
+    const RATE_KITCHEN_INCL = 302.50;
+    const RATE_VIP_EXCL = 150.00;
+    const RATE_VIP_INCL = 181.50;
+    const RATE_BRIDAL_EXCL = 300.00;
+    const RATE_BRIDAL_INCL = 363.00;
 
-        function resetVenueCamera() {
-            if (!venueViewer) return;
-            const maxDim = Math.max(venueState.hallL, venueState.hallW, 8);
-            venueViewer.camera.position.set(maxDim * 0.82, maxDim * 0.56, maxDim * 0.92);
-            venueViewer.controls.target.set(0, 1.4, 0);
-            venueViewer.controls.update();
-        }
+    // --- TRANSLATIONS (NL / EN) ---
+    let currentLang = 'nl';
+    const i18n = {
+      nl: {
+        brandSub: "Eventcenter & Feestzalen",
+        navPlanner: "3D Planner",
+        navSpecs: "Zaal & Maten",
+        navBook: "Offerte",
+        ctaBookShort: "Le Grand — €5.750",
+        heroBadge: "Feestzaal Le Grand • 250 m² • Capaciteit 150",
+        heroTitle1: "Stijlvolle Feestzaal ",
+        heroTitle2: "Le Grand in 3D",
+        heroDesc: "Bekijk Zaal Le Grand (250 m², ca. 20,0 m × 12,5 m) met kroonluchters, barokwandpanelen, mezzanine, ronde tafels en Royal stoelen in een interactieve 3D-opstelling op basis van de 2026 prijslijst.",
+        rateLabel: "Zaal Le Grand (Excl. BTW)",
+        inclVatLabel: "(€6.957,50 incl.)",
+        incCap: "Capaciteit: 150 personen • 250 m²",
+        incOptMezz: "Mezzanine Le Grand: €1.500 excl. (€1.815 incl.)",
+        incOptSetup: "Opbouw-/afbouwdag: €2.875 excl. • Poets: €500 excl.",
+        plannerSub: "Interactieve 3D Visualisatie",
+        plannerTitle: "Configureer Feestzaal Le Grand in 3D",
+        cam3d: "3D Overzicht",
+        camTop: "Plattegrond (2D)",
+        camEye: "Ooghoogte POV",
+        lightDay: "☀ Daglicht",
+        lightEve: "☾ Avondlicht",
+        hudCapLabel: "Huidige Opstelling",
+        hudGuests: "personen",
+        hudTables: "tafels",
+        controlsHint: "Sleep om te draaien • Scroll om te zoomen",
+        step1: "1. Kies Zaalopstelling",
+        preBanquet: "Feest / Banket",
+        preGala: "Gala / Diner",
+        preReception: "Receptie / Staand",
+        preConference: "Seminarie / Show",
+        step2: "2. Stoelen & Tafels Aanpassen",
+        lblChairs: "Stoel - Royal (~48×47×93cm)",
+        lblTables: "Ronde Tafels (~Ø180cm)",
+        step3: "3. Zaaldelen & 2026 Opties",
+        eqMezz: "Mezzanine — Le Grand",
+        eqSetup: "Opbouw-/afbouwdag Le Grand",
+        eqClean: "Poets — Le Grand",
+        eqStage: "Mobiele podium",
+        eqChand: "2 Kroonluchters & Barokwand",
+        eqIncluded: "Inbegrepen",
+        useSetupBtn: "Gebruik Deze Opstelling voor Offerte",
+        specsSub: "Geschatte Maten & Voorzieningen",
+        specsTitle: "Kenmerken van Feestzaal Le Grand",
+        sp1Title: "Zaaloppervlakte (Schatting)",
+        sp1Desc: "Geschikt voor maximaal 150 personen met ca. 3,60 m plafondhoogte, 5 grote ramen en 2 kroonluchters.",
+        sp2Title: "Royal Stoelen (Schatting)",
+        sp2Desc: "Wit barokframe met zwart zitkussen (zithoogte ±46 cm), gecombineerd met ronde tafels van ca. Ø180 cm.",
+        sp3Title: "Sanitair & Techniek",
+        sp3Val: "7 Lavabo's & 8 WC's",
+        sp3Desc: "Directe toegang tot toiletten, buffettog voor warme/koude gerechten, WiFi, verwarming en ingebouwde beamers.",
+        sp4Title: "2026 Tariefbasis",
+        sp4Desc: "Zaal Le Grand excl. / incl. BTW, optioneel uit te breiden met Mezzanine (+€1.500 excl.) en opbouw-/afbouwdag (+€2.875 excl.).",
+        bookSub: "Direct Reserveren",
+        bookTitle: "Boek Feestzaal Le Grand",
+        bookMailHint: "Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.",
+        fDate: "Gewenste Eventdatum *",
+        fGuests: "Aantal Gasten (Max 150)",
+        fName: "Naam / Bedrijfsnaam *",
+        fEmail: "E-mailadres *",
+        fCatering: "Lavandi Catering (per persoon)",
+        fDrinks: "Lavandi Dranken (per persoon)",
+        fNotes: "Opmerkingen voor onze opbouwploeg",
+        fSubmit: "Aanvraag Versturen via Gmail",
+        fPrint: "🖨 Offerte Afdrukken",
+        confBadge: "Offerte Klaar voor Verzending",
+        confTitle: "Gmail is geopend voor info@themax.world",
+        openGmailBtn: "Open Gmail Opnieuw",
+        openMailClient: "Standaard E-mailapp",
+        sumTitle: "Offerte & 3D Opstelling",
+        sumRef: "Ontvanger:",
+        sumLayout: "Gekozen opstelling:",
+        sumSeats: "Stoelen & tafels:",
+        sumBaseLine: "Zaal Le Grand (250 m²):",
+        sumFurnitureLine: "Meubilair (€1/stoel • €9,50/tafel):",
+        sumExtrasLine: "Opties, Catering & Poets:",
+        sumExclLabel: "Totaal Excl. BTW",
+        sumTotal: "Totaal Incl. BTW",
+        sumVat: "Prijslijst The Max Eventcenter 2026"
+      },
+      en: {
+        brandSub: "Event Center & Banquet Halls",
+        navPlanner: "3D Planner",
+        navSpecs: "Hall & Sizes",
+        navBook: "Quote",
+        ctaBookShort: "Le Grand — €5,750",
+        heroBadge: "Banquet Hall Le Grand • 250 m² • Capacity 150",
+        heroTitle1: "Grand Banquet Hall ",
+        heroTitle2: "Le Grand in 3D",
+        heroDesc: "Explore Zaal Le Grand (250 m², approx. 20.0 m × 12.5 m) with chandeliers, Baroque wall panels, mezzanine gallery, round banquet tables, and Royal chairs using the official 2026 pricelist.",
+        rateLabel: "Zaal Le Grand (Excl. VAT)",
+        inclVatLabel: "(€6,957.50 incl.)",
+        incCap: "Capacity: 150 guests • 250 m²",
+        incOptMezz: "Mezzanine Le Grand: €1,500 excl. (€1,815 incl.)",
+        incOptSetup: "Setup/breakdown day: €2,875 excl. • Cleaning: €500 excl.",
+        plannerSub: "Interactive 3D Visualization",
+        plannerTitle: "Configure Zaal Le Grand in 3D",
+        cam3d: "3D Overview",
+        camTop: "Floor Plan (2D)",
+        camEye: "Eye-Level POV",
+        lightDay: "☀ Daylight",
+        lightEve: "☾ Evening Mode",
+        hudCapLabel: "Current Layout",
+        hudGuests: "guests",
+        hudTables: "tables",
+        controlsHint: "Drag to orbit • Scroll to zoom",
+        step1: "1. Choose Hall Preset",
+        preBanquet: "Banquet / Party",
+        preGala: "Gala Dinner",
+        preReception: "Standing Reception",
+        preConference: "Seminar / Show",
+        step2: "2. Adjust Chairs & Tables",
+        lblChairs: "Royal Chairs (~48×47×93cm)",
+        lblTables: "Round Tables (~Ø180cm)",
+        step3: "3. Hall Features & 2026 Add-Ons",
+        eqMezz: "Mezzanine — Le Grand",
+        eqSetup: "Setup / Breakdown Day Le Grand",
+        eqClean: "Cleaning — Le Grand",
+        eqStage: "Mobile Stage",
+        eqChand: "2 Chandeliers & Baroque Walls",
+        eqIncluded: "Included",
+        useSetupBtn: "Apply Layout to Quote",
+        specsSub: "Estimated Dimensions & Amenities",
+        specsTitle: "Zaal Le Grand Architecture",
+        sp1Title: "Hall Area (Estimate)",
+        sp1Desc: "Accommodates up to 150 guests with approx. 3.60 m ceiling height, 5 large daylight windows, and 2 chandeliers.",
+        sp2Title: "Royal Chairs (Estimate)",
+        sp2Desc: "White Baroque frame with black cushion (seat height ~46 cm), paired with ~Ø180 cm round banquet tables.",
+        sp3Title: "Restrooms & AV Tech",
+        sp3Val: "7 Sinks & 8 Toilets",
+        sp3Desc: "Direct restroom access, hot/cold buffet counter, WiFi, heating system, and built-in beamers.",
+        sp4Title: "2026 Rate Basis",
+        sp4Desc: "Zaal Le Grand excl. / incl. VAT, optionally extendable with Mezzanine (+€1,500 excl.) and setup/breakdown day (+€2,875 excl.).",
+        bookSub: "Direct Reservation",
+        bookTitle: "Book Zaal Le Grand",
+        bookMailHint: "Submitting opens Gmail directly with your complete quote and 3D layout addressed to info@themax.world.",
+        fDate: "Preferred Event Date *",
+        fGuests: "Guest Count (Max 150)",
+        fName: "Name / Organization *",
+        fEmail: "Email Address *",
+        fCatering: "Lavandi Catering (per guest)",
+        fDrinks: "Lavandi Drinks (per guest)",
+        fNotes: "Setup notes for our team",
+        fSubmit: "Send Inquiry via Gmail",
+        fPrint: "🖨 Print Quote",
+        confBadge: "Quote Ready to Send",
+        confTitle: "Gmail opened for info@themax.world",
+        openGmailBtn: "Open Gmail Again",
+        openMailClient: "Default Email App",
+        sumTitle: "Quote & 3D Setup Summary",
+        sumRef: "Recipient:",
+        sumLayout: "Selected layout:",
+        sumSeats: "Chairs & tables:",
+        sumBaseLine: "Zaal Le Grand (250 m²):",
+        sumFurnitureLine: "Furniture (€1/chair • €9.50/table):",
+        sumExtrasLine: "Add-ons, Catering & Cleaning:",
+        sumExclLabel: "Total Excl. VAT",
+        sumTotal: "Total Incl. VAT",
+        sumVat: "The Max Eventcenter 2026 Pricelist"
+      }
+    };
 
-        function clearVenueGroup(group) {
-            while (group.children.length > 0) {
-                const child = group.children[0];
-                group.remove(child);
-                child.traverse(obj => {
-                    if (obj.geometry) obj.geometry.dispose();
-                    if (obj.material) {
-                        if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
-                        else obj.material.dispose();
-                    }
-                });
-            }
-        }
+    function formatEur(val) {
+      return '€' + (Number(val) || 0).toLocaleString('nl-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
 
-        function buildChairMesh(cSpec) {
-            const chair = new THREE.Group();
-            const frameMat = new THREE.MeshLambertMaterial({ color: cSpec.color });
-            const cushionMat = new THREE.MeshLambertMaterial({ color: cSpec.cushion });
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-nl').className = lang === 'nl' ? 'px-2.5 py-1.5 bg-[#111111] text-white transition' : 'px-2.5 py-1.5 bg-white text-[#111111] transition';
+      document.getElementById('lang-en').className = lang === 'en' ? 'px-2.5 py-1.5 bg-[#111111] text-white transition' : 'px-2.5 py-1.5 bg-white text-[#111111] transition';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      const lightBtn = document.getElementById('btn-light');
+      lightBtn.textContent = isEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
+      updateSummaryText();
+    }
 
-            // 4 legs
-            const legGeo = new THREE.BoxGeometry(0.04, cSpec.seatH, 0.04);
-            const lx = cSpec.w * 0.42, lz = cSpec.d * 0.42;
-            [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]].forEach(([x, z]) => {
-                const leg = new THREE.Mesh(legGeo, frameMat);
-                leg.position.set(x, cSpec.seatH / 2, z);
-                chair.add(leg);
-            });
+    // --- THREE.JS ARCHITECTURAL HALL (ZAAL LE GRAND: 20.0m x 12.5m x 3.6m = 250 m²) ---
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xF4F2ED);
 
-            // Seat cushion
-            const seatGeo = new THREE.BoxGeometry(cSpec.w, 0.06, cSpec.d);
-            const seat = new THREE.Mesh(seatGeo, cushionMat);
-            seat.position.set(0, cSpec.seatH + 0.02, 0);
-            chair.add(seat);
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 150);
+    camera.position.set(14.5, 10.5, 16.5);
 
-            // Backrest frame
-            const backH = Math.max(0.25, cSpec.h - cSpec.seatH);
-            const backGeo = new THREE.BoxGeometry(cSpec.w * 0.92, backH, 0.05);
-            const back = new THREE.Mesh(backGeo, frameMat);
-            back.position.set(0, cSpec.seatH + backH / 2, -cSpec.d * 0.44);
-            chair.add(back);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
 
-            return chair;
-        }
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 1.3, 0);
+    controls.maxPolarAngle = Math.PI / 2 - 0.03;
+    controls.minDistance = 3.0;
+    controls.maxDistance = 32;
 
-        function updateLeGrand3D() {
-            if (!venueViewer) return;
-            clearVenueGroup(venueViewer.rootGroup);
+    // LIGHTING
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x555555, 0.8);
+    scene.add(hemiLight);
 
-            const L = venueState.hallL;
-            const W = venueState.hallW;
-            const H = venueState.hallH;
-            const tSpec = TABLE_SPECS[venueState.tableKey] || TABLE_SPECS.round10;
-            const cSpec = CHAIR_SPECS[venueState.chairKey] || CHAIR_SPECS.royal;
-            const showMezz = !!document.getElementById('show-mezzanine-3d')?.checked;
-            const showChands = !!document.getElementById('show-chandeliers-3d')?.checked;
+    const sunLight = new THREE.DirectionalLight(0xfff9ee, 0.9);
+    sunLight.position.set(-12, 16, -10);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    scene.add(sunLight);
 
-            // Floor & grid
-            const floor = new THREE.Mesh(
-                new THREE.BoxGeometry(L, 0.1, W),
-                new THREE.MeshLambertMaterial({ color: 0x334155 })
-            );
-            floor.position.set(0, -0.05, 0);
-            venueViewer.rootGroup.add(floor);
+    const warmPoints = [];
+    [-4.5, 4.5].forEach(xPos => {
+      const pt = new THREE.PointLight(0xffdfb0, 0.35, 18);
+      pt.position.set(xPos, 3.1, 0);
+      scene.add(pt);
+      warmPoints.push(pt);
+    });
 
-            const grid = new THREE.GridHelper(Math.max(L, W) * 1.3, 20, 0x475569, 0x1e293b);
-            grid.position.y = 0.01;
-            venueViewer.rootGroup.add(grid);
+    // HALL DIMENSIONS (20.0m x 12.5m = 250 m²)
+    const ROOM_W = 20.0;
+    const ROOM_D = 12.5;
+    const ROOM_H = 3.6;
 
-            // Baroque white & gold-trimmed walls
-            const wallMat = new THREE.MeshLambertMaterial({ color: 0xf1f5f9, transparent: true, opacity: 0.22 });
-            const goldMat = new THREE.MeshLambertMaterial({ color: 0xd4af37 });
+    // MATERIALS (Baroque White, Gold Trim, Light Marble/Cream Floor, Black Banquet Cloths)
+    const matFloor = new THREE.MeshStandardMaterial({ color: 0xDDD5C7, roughness: 0.65 });
+    const matWall = new THREE.MeshStandardMaterial({ color: 0xFBFBF9, roughness: 0.65 });
+    const matWindowFrame = new THREE.MeshStandardMaterial({ color: 0x1E1B18, roughness: 0.4, metalness: 0.4 });
+    const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdcebf7, transparent: true, opacity: 0.32, roughness: 0.1 });
+    const matGold = new THREE.MeshStandardMaterial({ color: 0xC19E63, roughness: 0.32, metalness: 0.72 });
+    const matClothBlack = new THREE.MeshStandardMaterial({ color: 0x1A1A1D, roughness: 0.75 });
+    const matChairWhite = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 });
+    const matCushionBlack = new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.8 });
+    const matStage = new THREE.MeshStandardMaterial({ color: 0x262629, roughness: 0.6 });
 
-            const backWall = new THREE.Mesh(new THREE.BoxGeometry(L, H, 0.2), wallMat);
-            backWall.position.set(0, H / 2, -W / 2);
-            venueViewer.rootGroup.add(backWall);
+    // FLOOR + GOLD ARCHITECTURAL GRID
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W, 0.12, ROOM_D), matFloor);
+    floor.position.y = -0.06;
+    floor.receiveShadow = true;
+    scene.add(floor);
 
-            const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, H, W), wallMat);
-            leftWall.position.set(-L / 2, H / 2, 0);
-            venueViewer.rootGroup.add(leftWall);
+    const gridHelper = new THREE.GridHelper(ROOM_W, 20, 0xC19E63, 0x999286);
+    gridHelper.position.y = 0.004;
+    gridHelper.scale.z = ROOM_D / ROOM_W;
+    gridHelper.material.opacity = 0.25;
+    gridHelper.material.transparent = true;
+    scene.add(gridHelper);
 
-            const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, H, W), wallMat);
-            rightWall.position.set(L / 2, H / 2, 0);
-            venueViewer.rootGroup.add(rightWall);
+    // BAROQUE REAR WALL (-Z) WITH GOLD PILASTERS & MOLDING FRAMES
+    const rearWall = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W + 0.3, ROOM_H, 0.2), matWall);
+    rearWall.position.set(0, ROOM_H / 2, -ROOM_D / 2 - 0.1);
+    rearWall.receiveShadow = true;
+    scene.add(rearWall);
 
-            // Gold wall panels & pilasters
-            for (let x = -L / 2 + 3; x <= L / 2 - 3; x += 4.5) {
-                const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.35, H, 0.35), goldMat);
-                pilaster.position.set(x, H / 2, -W / 2 + 0.15);
-                venueViewer.rootGroup.add(pilaster);
-            }
+    const rearGoldCrown = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W + 0.32, 0.08, 0.24), matGold);
+    rearGoldCrown.position.set(0, ROOM_H - 0.15, -ROOM_D / 2 - 0.08);
+    scene.add(rearGoldCrown);
 
-            // Daylight windows along left wall
-            const winMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.35 });
-            for (let z = -W / 2 + 2.5; z <= W / 2 - 2.5; z += 3.2) {
-                const win = new THREE.Mesh(new THREE.BoxGeometry(0.12, H * 0.62, 1.5), winMat);
-                win.position.set(-L / 2 + 0.1, H * 0.52, z);
-                venueViewer.rootGroup.add(win);
-            }
+    for (let px = -8.0; px <= 8.0; px += 4.0) {
+      const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.45, ROOM_H, 0.26), matWall);
+      pilaster.position.set(px, ROOM_H / 2, -ROOM_D / 2 + 0.02);
+      scene.add(pilaster);
 
-            // Optional Mezzanine gallery at rear
-            if (showMezz) {
-                const mezzDepth = 3.2;
-                const mezzH = 2.1;
-                const mezzDeck = new THREE.Mesh(
-                    new THREE.BoxGeometry(L - 0.6, 0.18, mezzDepth),
-                    new THREE.MeshLambertMaterial({ color: 0xcbd5e1 })
-                );
-                mezzDeck.position.set(0, mezzH, -W / 2 + mezzDepth / 2 + 0.2);
-                venueViewer.rootGroup.add(mezzDeck);
+      const goldAccent = new THREE.Mesh(new THREE.BoxGeometry(0.22, ROOM_H * 0.78, 0.28), matGold);
+      goldAccent.position.set(px, ROOM_H * 0.5, -ROOM_D / 2 + 0.025);
+      scene.add(goldAccent);
+    }
 
-                const rail = new THREE.Mesh(new THREE.BoxGeometry(L - 0.8, 0.85, 0.08), goldMat);
-                rail.position.set(0, mezzH + 0.45, -W / 2 + mezzDepth + 0.15);
-                venueViewer.rootGroup.add(rail);
-            }
+    // LEFT WINDOW WALL (-X) WITH 5 LARGE DAYLIGHT ARCHED/TALL WINDOWS
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, ROOM_H, ROOM_D), matWall);
+    leftWall.position.set(-ROOM_W / 2 - 0.1, ROOM_H / 2, 0);
+    scene.add(leftWall);
 
-            // Optional Chandeliers
-            if (showChands) {
-                [-L * 0.22, L * 0.22].forEach(cx => {
-                    const chand = new THREE.Mesh(
-                        new THREE.CylinderGeometry(0.45, 0.75, 0.65, 12),
-                        new THREE.MeshBasicMaterial({ color: 0xfef08a })
-                    );
-                    chand.position.set(cx, H - 0.5, 0);
-                    venueViewer.rootGroup.add(chand);
-                });
-            }
+    [-4.4, -2.2, 0, 2.2, 4.4].forEach(wz => {
+      const winGlass = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.4, 1.45), matGlass);
+      winGlass.position.set(-ROOM_W / 2 + 0.01, 1.65, wz);
+      scene.add(winGlass);
 
-            // Tables & Chairs grid
-            const usableL = L - 3.6;
-            const usableW = W - (showMezz ? 6.2 : 3.2);
-            const startZ = showMezz ? (-W / 2 + 4.4) : (-W / 2 + 1.8);
+      const winFrame = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.5, 1.55), matGold);
+      winFrame.position.set(-ROOM_W / 2 - 0.01, 1.65, wz);
+      scene.add(winFrame);
+    });
 
-            const cols = Math.max(1, Math.floor(usableL / 3.4));
-            const rows = Math.max(1, Math.ceil(venueState.tablesCount / cols));
-            const stepX = usableL / cols;
-            const stepZ = usableW / Math.max(1, rows);
+    // RIGHT LOW WALL (+X) & FRONT LOW WALL (+Z) FOR CLEAR CAMERA VISIBILITY
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.2, ROOM_D), matWall);
+    rightWall.position.set(ROOM_W / 2 + 0.1, 0.6, 0);
+    scene.add(rightWall);
 
-            let placedChairs = 0;
-            const clothMat = new THREE.MeshLambertMaterial({ color: tSpec.cloth });
+    const frontWall = new THREE.Mesh(new THREE.BoxGeometry(ROOM_W + 0.4, 0.9, 0.2), matWall);
+    frontWall.position.set(0, 0.45, ROOM_D / 2 + 0.1);
+    scene.add(frontWall);
+      // --- FURNITURE, MEZZANINE, CHANDELIERS & STAGE GROUPS ---
+    const furnitureGroup = new THREE.Group();
+    scene.add(furnitureGroup);
 
-            for (let t = 0; t < venueState.tablesCount; t++) {
-                const r = Math.floor(t / cols);
-                const c = t % cols;
-                const tx = -usableL / 2 + stepX * (c + 0.5);
-                const tz = startZ + stepZ * (r + 0.5);
+    const equipmentGroup = new THREE.Group();
+    scene.add(equipmentGroup);
 
-                if (tSpec.shape === 'round') {
-                    const top = new THREE.Mesh(new THREE.CylinderGeometry(tSpec.radius, tSpec.radius, 0.06, 20), clothMat);
-                    top.position.set(tx, tSpec.h, tz);
-                    venueViewer.rootGroup.add(top);
+    // Estimated Royal chair dimensions: ~0.48m W x 0.47m D x 0.93m H (seat ~0.46m)
+    function createRoyalChair(x, z, rotY = 0) {
+      const g = new THREE.Group();
 
-                    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.28, tSpec.h - 0.03, 12), goldMat);
-                    base.position.set(tx, (tSpec.h - 0.03) / 2, tz);
-                    venueViewer.rootGroup.add(base);
+      const legGeo = new THREE.BoxGeometry(0.04, 0.45, 0.04);
+      [[-0.20, -0.19], [0.20, -0.19], [-0.20, 0.19], [0.20, 0.19]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(legGeo, matChairWhite);
+        leg.position.set(lx, 0.225, lz);
+        leg.castShadow = true;
+        g.add(leg);
+      });
 
-                    const seatsAround = Math.min(tSpec.seats, venueState.chairsCount - placedChairs);
-                    for (let s = 0; s < seatsAround; s++) {
-                        const angle = (s / seatsAround) * Math.PI * 2;
-                        const dist = tSpec.radius + cSpec.d * 0.55;
-                        const ch = buildChairMesh(cSpec);
-                        ch.position.set(tx + Math.cos(angle) * dist, 0, tz + Math.sin(angle) * dist);
-                        ch.lookAt(tx, 0, tz);
-                        venueViewer.rootGroup.add(ch);
-                        placedChairs++;
-                    }
-                } else {
-                    const top = new THREE.Mesh(new THREE.BoxGeometry(tSpec.l, 0.06, tSpec.w), clothMat);
-                    top.position.set(tx, tSpec.h, tz);
-                    venueViewer.rootGroup.add(top);
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.05, 0.47), matCushionBlack);
+      seat.position.y = 0.46;
+      seat.castShadow = true;
+      seat.receiveShadow = true;
+      g.add(seat);
 
-                    const seatsAround = Math.min(tSpec.seats, venueState.chairsCount - placedChairs);
-                    const perSide = Math.ceil(seatsAround / 2);
-                    for (let s = 0; s < seatsAround; s++) {
-                        const side = s < perSide ? -1 : 1;
-                        const idx = s % perSide;
-                        const sx = tx - tSpec.l * 0.35 + (perSide > 1 ? (idx / (perSide - 1)) * (tSpec.l * 0.7) : 0);
-                        const sz = tz + side * (tSpec.w / 2 + cSpec.d * 0.55);
-                        const ch = buildChairMesh(cSpec);
-                        ch.position.set(sx, 0, sz);
-                        ch.lookAt(sx, 0, tz);
-                        venueViewer.rootGroup.add(ch);
-                        placedChairs++;
-                    }
-                }
-            }
-        }
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.49, 0.015, 0.48), matGold);
+      trim.position.y = 0.435;
+      g.add(trim);
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderHallsComparisonTable();
-            initVenue3D();
-            updateLeGrandPlanner();
-            resetVenueCamera();
+      // Medallion / Baroque white backrest (~0.93m total height)
+      const backFrame = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.45, 0.045), matChairWhite);
+      backFrame.position.set(0, 0.70, -0.21);
+      backFrame.rotation.x = -0.06;
+      backFrame.castShadow = true;
+      g.add(backFrame);
+
+      const crownCrest = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.05), matGold);
+      crownCrest.position.set(0, 0.92, -0.22);
+      g.add(crownCrest);
+
+      g.position.set(x, 0, z);
+      g.rotation.y = rotY;
+      return g;
+    }
+
+    // Estimated round 10-person table: ~1.80m diameter (radius 0.90m), height 0.75m
+    function createRoundTable(x, z, seatsCount = 10) {
+      const g = new THREE.Group();
+      const radius = 0.90;
+      const h = 0.75;
+
+      const clothTop = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.03, 0.05, 24), matClothBlack);
+      clothTop.position.y = h;
+      clothTop.castShadow = true;
+      clothTop.receiveShadow = true;
+      g.add(clothTop);
+
+      const goldCenter = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.04, 16), matGold);
+      goldCenter.position.y = h + 0.035;
+      g.add(goldCenter);
+
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.30, h - 0.02, 16), matChairWhite);
+      stem.position.y = (h - 0.02) / 2;
+      g.add(stem);
+
+      const actualSeats = Math.max(1, Math.min(10, seatsCount));
+      for (let i = 0; i < actualSeats; i++) {
+        const angle = (i / actualSeats) * Math.PI * 2;
+        const dist = radius + 0.26;
+        const ch = createRoyalChair(
+          x + Math.cos(angle) * dist,
+          z + Math.sin(angle) * dist,
+          0
+        );
+        ch.lookAt(x, 0, z);
+        furnitureGroup.add(ch);
+      }
+
+      g.position.set(x, 0, z);
+      return g;
+    }
+
+    function updateEquipment() {
+      while (equipmentGroup.children.length > 0) {
+        equipmentGroup.remove(equipmentGroup.children[0]);
+      }
+
+      const hasMezzanine = document.getElementById('toggle-mezzanine').checked;
+      const hasStage = document.getElementById('toggle-stage').checked;
+      const hasChandeliers = document.getElementById('toggle-chandeliers').checked;
+
+      // Mezzanine — Le Grand (+€1.500 excl. / +€1.815 incl.)
+      if (hasMezzanine) {
+        const mg = new THREE.Group();
+        const mezzW = 14.0;
+        const mezzD = 2.8;
+        const mezzY = 2.05;
+
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(mezzW, 0.16, mezzD), matWall);
+        deck.position.set(0, mezzY, -ROOM_D / 2 + mezzD / 2 + 0.15);
+        deck.castShadow = true;
+        mg.add(deck);
+
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(mezzW, 0.85, 0.06), matGold);
+        rail.position.set(0, mezzY + 0.5, -ROOM_D / 2 + mezzD + 0.12);
+        mg.add(rail);
+
+        [-mezzW / 2 + 0.3, mezzW / 2 - 0.3].forEach(px => {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, mezzY, 0.28), matWall);
+          post.position.set(px, mezzY / 2, -ROOM_D / 2 + mezzD + 0.05);
+          mg.add(post);
         });
-    </script>
+
+        equipmentGroup.add(mg);
+      }
+
+      // Mobiele podium (+€100 excl. / +€121 incl.)
+      if (hasStage) {
+        const stage = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.45, 2.4), matStage);
+        stage.position.set(0, 0.225, -ROOM_D / 2 + 2.2);
+        stage.castShadow = true;
+        stage.receiveShadow = true;
+        equipmentGroup.add(stage);
+
+        const trim = new THREE.Mesh(new THREE.BoxGeometry(4.24, 0.04, 2.44), matGold);
+        trim.position.set(0, 0.44, -ROOM_D / 2 + 2.2);
+        equipmentGroup.add(trim);
+      }
+
+      // 2 Grote Kroonluchters
+      if (hasChandeliers) {
+        [-4.5, 4.5].forEach(cx => {
+          const cg = new THREE.Group();
+          const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.55, 8), matGold);
+          cord.position.y = ROOM_H - 0.275;
+          cg.add(cord);
+
+          const lowerRing = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.85, 0.55, 16, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0xFFF3C4, side: THREE.DoubleSide })
+          );
+          lowerRing.position.y = ROOM_H - 0.8;
+          cg.add(lowerRing);
+
+          equipmentGroup.add(cg);
+        });
+      }
+
+      updateQuote();
+    }
+
+    // --- LAYOUT GENERATOR ---
+    let activePreset = 'banquet';
+
+    function rebuildFurniture(chairsCount, tablesCount, mode) {
+      while (furnitureGroup.children.length > 0) {
+        furnitureGroup.remove(furnitureGroup.children[0]);
+      }
+
+      const hasMezzanine = document.getElementById('toggle-mezzanine')?.checked;
+      const minZ = -ROOM_D / 2 + (hasMezzanine ? 4.4 : 2.3);
+      const maxZ = ROOM_D / 2 - 2.2;
+      const minX = -ROOM_W / 2 + 2.3;
+      const maxX = ROOM_W / 2 - 2.3;
+
+      const cols = Math.max(1, Math.min(5, Math.ceil(Math.sqrt(Math.max(1, tablesCount) * 1.4))));
+      const rows = Math.max(1, Math.ceil(tablesCount / cols));
+      const stepX = (maxX - minX) / Math.max(1, cols);
+      const stepZ = (maxZ - minZ) / Math.max(1, rows);
+
+      let remainingChairs = chairsCount;
+
+      for (let t = 0; t < tablesCount; t++) {
+        const r = Math.floor(t / cols);
+        const c = t % cols;
+        const tx = minX + stepX * (c + 0.5);
+        const tz = minZ + stepZ * (r + 0.5);
+
+        const seatsForThisTable = remainingChairs > 0
+          ? Math.min(10, Math.ceil(remainingChairs / (tablesCount - t)))
+          : 0;
+        remainingChairs = Math.max(0, remainingChairs - seatsForThisTable);
+
+        createRoundTable(tx, tz, seatsForThisTable);
+      }
+
+      // Any extra chairs if tables = 0 or chairs > tables * 10
+      for (let extra = 0; extra < remainingChairs; extra++) {
+        const ex = minX + ((extra * 0.75) % (maxX - minX));
+        const ez = maxZ - 0.5 - Math.floor((extra * 0.75) / (maxX - minX)) * 0.75;
+        furnitureGroup.add(createRoyalChair(ex, ez, Math.PI));
+      }
+
+      document.getElementById('hud-guests').textContent = chairsCount;
+      document.getElementById('hud-tables').textContent = tablesCount;
+      document.getElementById('hud-sqm-pp').textContent = (250 / Math.max(chairsCount, 1)).toFixed(1);
+      document.getElementById('val-chairs').textContent = chairsCount;
+      document.getElementById('val-tables').textContent = tablesCount;
+      if (document.getElementById('book-guests')) {
+        document.getElementById('book-guests').value = chairsCount;
+      }
+      updateSummaryText();
+    }
+
+    function applyPreset(preset) {
+      activePreset = preset;
+      document.querySelectorAll('.btn-gold-tab').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('preset-' + preset);
+      if (btn) btn.classList.add('active');
+
+      const configs = {
+        banquet:    { chairs: 150, tables: 15 },
+        gala:       { chairs: 120, tables: 15 },
+        reception:  { chairs: 60,  tables: 12 },
+        conference: { chairs: 150, tables: 4  }
+      };
+      const cfg = configs[preset] || configs.banquet;
+      document.getElementById('slider-chairs').value = cfg.chairs;
+      document.getElementById('slider-tables').value = cfg.tables;
+      rebuildFurniture(cfg.chairs, cfg.tables, preset);
+    }
+
+    function customAdjust() {
+      const c = parseInt(document.getElementById('slider-chairs').value, 10);
+      const t = parseInt(document.getElementById('slider-tables').value, 10);
+      rebuildFurniture(c, t, activePreset);
+    }
+
+    function syncGuestsFromForm(val) {
+      const g = Math.max(1, Math.min(150, parseInt(val, 10) || 1));
+      document.getElementById('slider-chairs').value = g;
+      const t = Math.min(20, Math.max(0, Math.ceil(g / 10)));
+      document.getElementById('slider-tables').value = t;
+      rebuildFurniture(g, t, activePreset);
+    }
+
+    // --- CAMERA & LIGHTING CONTROLS ---
+    function setCameraView(view) {
+      ['perspective', 'top', 'eye'].forEach(v => {
+        document.getElementById('cam-' + v).classList.remove('active');
+      });
+      document.getElementById('cam-' + view).classList.add('active');
+
+      if (view === 'perspective') {
+        camera.position.set(14.5, 10.5, 16.5);
+        controls.target.set(0, 1.3, 0);
+      } else if (view === 'top') {
+        camera.position.set(0, 22.0, 0.01);
+        controls.target.set(0, 0, 0);
+      } else if (view === 'eye') {
+        camera.position.set(7.8, 1.75, 4.8);
+        controls.target.set(-2.0, 1.2, -1.5);
+      }
+      controls.update();
+    }
+
+    let isEvening = false;
+    function toggleLighting() {
+      isEvening = !isEvening;
+      const btn = document.getElementById('btn-light');
+      if (isEvening) {
+        scene.background = new THREE.Color(0x1C1B1A);
+        hemiLight.intensity = 0.3;
+        sunLight.intensity = 0.15;
+        warmPoints.forEach(p => p.intensity = 0.95);
+        btn.textContent = i18n[currentLang].lightEve;
+      } else {
+        scene.background = new THREE.Color(0xF4F2ED);
+        hemiLight.intensity = 0.8;
+        sunLight.intensity = 0.9;
+        warmPoints.forEach(p => p.intensity = 0.35);
+        btn.textContent = i18n[currentLang].lightDay;
+      }
+    }
+
+    // --- 2026 PRICELIST CALCULATION & GMAIL COMPOSER LAUNCH ---
+    function calculatePricing() {
+      const chairs = parseInt(document.getElementById('slider-chairs').value || '150', 10);
+      const tables = parseInt(document.getElementById('slider-tables').value || '15', 10);
+      const guests = Math.max(1, parseInt(document.getElementById('book-guests')?.value || String(chairs), 10));
+
+      const hasMezzanine = document.getElementById('toggle-mezzanine').checked;
+      const hasSetup = document.getElementById('toggle-setup').checked;
+      const hasCleaning = document.getElementById('toggle-cleaning').checked;
+      const hasStage = document.getElementById('toggle-stage').checked;
+
+      const hasKitchen = document.getElementById('opt-sr-kitchen').checked;
+      const hasVip = document.getElementById('opt-sr-vip').checked;
+      const hasBridal = document.getElementById('opt-bridal').checked;
+
+      const cateringRate = parseFloat(document.getElementById('opt-catering')?.value || '0');
+      const drinksRate = parseFloat(document.getElementById('opt-drinks')?.value || '0');
+
+      const baseExcl = RATE_LEGRAND_EXCL;
+      const baseIncl = RATE_LEGRAND_INCL;
+
+      const furnitureExcl = (chairs * RATE_CHAIR_EXCL) + (tables * RATE_TABLE_EXCL);
+      const furnitureIncl = (chairs * RATE_CHAIR_INCL) + (tables * RATE_TABLE_INCL);
+
+      let extrasExcl = 0;
+      let extrasIncl = 0;
+      const selectedItems = [];
+
+      if (hasMezzanine) {
+        extrasExcl += RATE_MEZZANINE_EXCL;
+        extrasIncl += RATE_MEZZANINE_INCL;
+        selectedItems.push('Mezzanine Le Grand (€1.500 excl. / €1.815 incl.)');
+      }
+      if (hasSetup) {
+        extrasExcl += RATE_SETUP_EXCL;
+        extrasIncl += RATE_SETUP_INCL;
+        selectedItems.push('Opbouw-/afbouwdag Le Grand (€2.875 excl. / €3.478,75 incl.)');
+      }
+      if (hasCleaning) {
+        extrasExcl += RATE_CLEANING_EXCL;
+        extrasIncl += RATE_CLEANING_INCL;
+        selectedItems.push('Poets Le Grand (€500 excl. / €605 incl.)');
+      }
+      if (hasStage) {
+        extrasExcl += RATE_STAGE_EXCL;
+        extrasIncl += RATE_STAGE_INCL;
+        selectedItems.push('Mobiele podium (€100 excl. / €121 incl.)');
+      }
+      if (hasKitchen) {
+        extrasExcl += RATE_KITCHEN_EXCL;
+        extrasIncl += RATE_KITCHEN_INCL;
+        selectedItems.push('SR Big Kitchen (€250 excl. / €302,50 incl.)');
+      }
+      if (hasVip) {
+        extrasExcl += RATE_VIP_EXCL;
+        extrasIncl += RATE_VIP_INCL;
+        selectedItems.push('SR VIP Backstage (€150 excl. / €181,50 incl.)');
+      }
+      if (hasBridal) {
+        extrasExcl += RATE_BRIDAL_EXCL;
+        extrasIncl += RATE_BRIDAL_INCL;
+        selectedItems.push('Bruidstafel (€300 excl. / €363 incl.)');
+      }
+      if (cateringRate > 0) {
+        const cInclUnit = cateringRate === 14 ? 15.68 : (cateringRate === 18 ? 20.16 : 33.60);
+        extrasExcl += guests * cateringRate;
+        extrasIncl += guests * cInclUnit;
+        selectedItems.push(`Lavandi Buffet (${guests}p × €${cateringRate.toFixed(2).replace('.', ',')})`);
+      }
+      if (drinksRate > 0) {
+        const dMap = { 4: 4.84, 7.53: 9.11, 15: 18.15, 25: 30.25 };
+        const dInclUnit = dMap[drinksRate] || (drinksRate * 1.21);
+        extrasExcl += guests * drinksRate;
+        extrasIncl += guests * dInclUnit;
+        selectedItems.push(`Lavandi Dranken (${guests}p × €${drinksRate.toFixed(2).replace('.', ',')})`);
+      }
+
+      const grandExcl = baseExcl + furnitureExcl + extrasExcl;
+      const grandIncl = baseIncl + furnitureIncl + extrasIncl;
+
+      return { chairs, tables, guests, baseExcl, baseIncl, furnitureExcl, furnitureIncl, extrasExcl, extrasIncl, grandExcl, grandIncl, selectedItems };
+    }
+
+    function updateSummaryText() {
+      const chairs = document.getElementById('slider-chairs').value;
+      const tables = document.getElementById('slider-tables').value;
+      const layoutNames = {
+        banquet: currentLang === 'nl' ? 'Feest / Banket' : 'Banquet / Party',
+        gala: currentLang === 'nl' ? 'Gala / Diner' : 'Gala Dinner',
+        reception: currentLang === 'nl' ? 'Receptie / Staand' : 'Standing Reception',
+        conference: currentLang === 'nl' ? 'Seminarie / Show' : 'Seminar / Show'
+      };
+      document.getElementById('sum-layout').textContent = layoutNames[activePreset] || activePreset;
+      document.getElementById('sum-seats').textContent = currentLang === 'nl'
+        ? `${chairs} Royal • ${tables} tafels`
+        : `${chairs} Royal • ${tables} tables`;
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const { baseExcl, furnitureExcl, extrasExcl, grandExcl, grandIncl } = calculatePricing();
+      document.getElementById('sum-base').textContent = `${formatEur(baseExcl)} excl.`;
+      document.getElementById('sum-furniture').textContent = `${formatEur(furnitureExcl)} excl.`;
+      document.getElementById('sum-extras').textContent = `${formatEur(extrasExcl)} excl.`;
+      document.getElementById('sum-price-excl').textContent = formatEur(grandExcl);
+      document.getElementById('sum-price-incl').textContent = formatEur(grandIncl);
+    }
+
+    function printQuote() {
+      window.print();
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const date = document.getElementById('book-date').value;
+      const name = document.getElementById('book-name').value.trim();
+      const email = document.getElementById('book-email').value.trim();
+      const notes = document.getElementById('book-notes').value.trim();
+      const { chairs, tables, guests, baseExcl, furnitureExcl, extrasExcl, grandExcl, grandIncl, selectedItems } = calculatePricing();
+
+      const subject = `THE MAX Offerte Zaal Le Grand (${formatEur(grandIncl)} incl.) — ${name} — ${date}`;
+      const bodyLines = [
+        `Hallo THE MAX Team (info@themax.world),`,
+        ``,
+        `Nieuwe offerte- & reservatieaanvraag voor Feestzaal Le Grand (250 m², ca. 20,0m × 12,5m):`,
+        `--------------------------------------------------`,
+        `Naam / Bedrijf: ${name}`,
+        `E-mail: ${email}`,
+        `Eventdatum: ${date}`,
+        `Gasten: ${guests}`,
+        `3D Opstelling: ${activePreset.toUpperCase()}`,
+        `Meubilair: ${chairs}× Stoel Royal (~48×47×93cm) • ${tables}× Ronde Tafel (~Ø180cm)`,
+        `Opties & Catering: ${selectedItems.join(', ') || 'Geen extra opties'}`,
+        ``,
+        `PRIJSOVERZICHT (2026):`,
+        `- Zaal Le Grand (250 m²): ${formatEur(baseExcl)} excl. (€6.957,50 incl.)`,
+        `- Meubilair: ${formatEur(furnitureExcl)} excl.`,
+        `- Opties, Catering & Poets: ${formatEur(extrasExcl)} excl.`,
+        `- TOTAAL EXCL. BTW: ${formatEur(grandExcl)}`,
+        `- TOTAAL INCL. BTW: ${formatEur(grandIncl)}`,
+        ``,
+        `Opmerkingen: ${notes || '-'}`,
+        `--------------------------------------------------`
+      ].join('\n');
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@themax.world&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+
+      document.getElementById('gmail-link').href = gmailUrl;
+      document.getElementById('mailto-link').href = mailtoUrl;
+
+      const confirmBox = document.getElementById('booking-confirm');
+      const details = document.getElementById('conf-details');
+      confirmBox.classList.remove('hidden');
+
+      details.textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, ${guests} gasten, totaal ${formatEur(grandExcl)} excl. / ${formatEur(grandIncl)} incl. BTW) staat klaar in Gmail voor info@themax.world.`
+        : `Quote for ${name} (${date}, ${guests} guests, total ${formatEur(grandExcl)} excl. / ${formatEur(grandIncl)} incl. VAT) is prepared in Gmail for info@themax.world.`;
+
+      window.open(gmailUrl, '_blank', 'noopener');
+    }
+
+    // INIT DEFAULT DATE & SCENE
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('book-date').valueAsDate = tomorrow;
+
+    applyPreset('banquet');
+    updateEquipment();
+
+    // RESIZE & RENDER LOOP
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
 </body>
 </html>
