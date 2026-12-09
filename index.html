@@ -1636,7 +1636,7 @@
       updateLeGrandSummaryText();
     }
 
-    // SHARED MATERIALS & GEOMETRIES
+    // SHARED MATERIALS
     const matWall = new THREE.MeshStandardMaterial({ color: 0xFBFBF9, roughness: 0.7 });
     const matWindowFrame = new THREE.MeshStandardMaterial({ color: 0x1E1B18, roughness: 0.4, metalness: 0.4 });
     const matGlass = new THREE.MeshPhysicalMaterial({ color: 0xdcebf7, transparent: true, opacity: 0.28, roughness: 0.1 });
@@ -1757,8 +1757,6 @@
       const g = new THREE.Group();
       const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.8), matTableTop);
       top.position.y = 0.74;
-      top.castShadow = true;
-      top.receiveShadow = true;
       g.add(top);
 
       const goldEdge = new THREE.Mesh(new THREE.BoxGeometry(1.61, 0.012, 0.81), matGold);
@@ -1769,7 +1767,6 @@
       [[-0.74, -0.34], [0.74, -0.34], [-0.74, 0.34], [0.74, 0.34]].forEach(([lx, lz]) => {
         const leg = new THREE.Mesh(legGeo, matBlackMetal);
         leg.position.set(lx, 0.355, lz);
-        leg.castShadow = true;
         g.add(leg);
       });
       g.position.set(x, 0, z);
@@ -1777,12 +1774,10 @@
       return g;
     }
 
-    // Full Ergonomic Mesh Chair with 5-star base, casters, arms, mesh back & headrest
     function createOfficeChair(x, z, rotY = 0) {
       const g = new THREE.Group();
       const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.36, 12), matBlackMetal);
       hub.position.y = 0.24;
-      hub.castShadow = true;
       g.add(hub);
 
       const legGeo = new THREE.BoxGeometry(0.032, 0.028, 0.28);
@@ -1801,7 +1796,6 @@
 
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.055, 0.46), matBlackMetal);
       seat.position.y = 0.46;
-      seat.castShadow = true;
       g.add(seat);
 
       const armPostGeo = new THREE.BoxGeometry(0.035, 0.18, 0.04);
@@ -1824,7 +1818,6 @@
       const back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.42, 0.035), matMeshBack);
       back.position.set(0, 0.74, -0.24);
       back.rotation.x = -0.12;
-      back.castShadow = true;
       g.add(back);
 
       const neck = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.03), matBlackMetal);
@@ -1834,7 +1827,6 @@
       const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 0.035), matMeshBack);
       headrest.position.set(0, 1.06, -0.275);
       headrest.rotation.x = -0.08;
-      headrest.castShadow = true;
       g.add(headrest);
 
       g.position.set(x, 0, z);
@@ -2168,11 +2160,11 @@
       g.position.set(x, 0, z);
       rFurnitureGroup.add(g);
 
-      const actualSeats = Math.max(1, Math.min(10, seatsCount));
+      const actualSeats = Math.max(0, Math.min(10, seatsCount));
       for (let i = 0; i < actualSeats; i++) {
         const angle = (i / actualSeats) * Math.PI * 2;
-        const cx = x + Math.cos(angle) * 1.12;
-        const cz = z + Math.sin(angle) * 1.12;
+        const cx = THREE.MathUtils.clamp(x + Math.cos(angle) * 1.12, -R_ROOM_W / 2 + 0.45, R_ROOM_W / 2 - 0.45);
+        const cz = THREE.MathUtils.clamp(z + Math.sin(angle) * 1.12, -R_ROOM_D / 2 + 0.45, R_ROOM_D / 2 - 0.45);
         rFurnitureGroup.add(createRoyalChairMesh(cx, cz, x, z));
       }
     }
@@ -2208,8 +2200,8 @@
       for (let t = 0; t < tablesCount; t++) {
         const r = Math.floor(t / cols);
         const c = t % cols;
-        const tx = -7.2 + ((c + 0.5) * 14.4) / cols;
-        const tz = -3.0 + ((r + 0.5) * 6.8) / rows;
+        const tx = -7.0 + ((c + 0.5) * 14.0) / cols;
+        const tz = -2.8 + ((r + 0.5) * 6.2) / rows;
         const s = rem > 0 ? Math.min(10, Math.ceil(rem / (tablesCount - t))) : 0;
         rem = Math.max(0, rem - s);
         createRoyalRoundTable(tx, tz, s);
@@ -2341,7 +2333,7 @@
     }
 
     // =====================================================================
-    // 3D ENGINE 3: FEESTZAAL LE GRAND (1.700 m² • TABLES + CHAIRS + STAGE)
+    // 3D ENGINE 3: FEESTZAAL LE GRAND (STRICTLY INSIDE FLOOR & WITH CHAIRS)
     // =====================================================================
     const lgContainer = document.getElementById('canvas-container-zaal-legrand');
     const lgScene = new THREE.Scene();
@@ -2375,13 +2367,16 @@
     lgFloor.position.y = -0.075;
     lgScene.add(lgFloor);
 
+    const lgBorder = new THREE.Mesh(new THREE.BoxGeometry(LG_W + 0.3, 0.18, LG_D + 0.3), matGold);
+    lgBorder.position.y = -0.11;
+    lgScene.add(lgBorder);
+
     const lgGrid = new THREE.GridHelper(LG_W, 22, 0xC19E63, 0x8A857C);
     lgGrid.position.y = 0.005;
     lgGrid.scale.z = LG_D / LG_W;
     lgScene.add(lgGrid);
 
-    // Side trusses along walls (keeping the central floor & seating clear)
-    [-LG_W / 2 + 2.5, LG_W / 2 - 2.5].forEach(sideX => {
+    [-LG_W / 2 + 2.0, LG_W / 2 - 2.0].forEach(sideX => {
       const sideTruss = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, LG_D - 4), matDuct);
       sideTruss.position.set(sideX, LG_H - 0.5, 0);
       lgScene.add(sideTruss);
@@ -2394,10 +2389,17 @@
 
     const lgChairSeatGeo = new THREE.BoxGeometry(0.46, 0.05, 0.44);
     const lgChairBackGeo = new THREE.BoxGeometry(0.42, 0.44, 0.04);
-    const lgTableTopGeo = new THREE.CylinderGeometry(0.95, 0.98, 0.05, 18);
+    const lgChairLegGeo = new THREE.BoxGeometry(0.04, 0.44, 0.04);
+    const lgTableTopGeo = new THREE.CylinderGeometry(0.88, 0.90, 0.05, 18);
     const lgTableBaseGeo = new THREE.CylinderGeometry(0.14, 0.28, 0.72, 12);
 
+    const LG_SAFE_X = LG_W / 2 - 2.6;     // ±19.4m inside 44m floor
+    const LG_SAFE_Z_MIN = -LG_D / 2 + 8.8; // -7.2m clear of stage
+    const LG_SAFE_Z_MAX = LG_D / 2 - 3.4;  // +12.6m inside 32m floor
+
     function createLeGrandChair(x, z, lookX, lookZ) {
+      const cx = THREE.MathUtils.clamp(x, -LG_SAFE_X, LG_SAFE_X);
+      const cz = THREE.MathUtils.clamp(z, LG_SAFE_Z_MIN, LG_SAFE_Z_MAX);
       const g = new THREE.Group();
       const seat = new THREE.Mesh(lgChairSeatGeo, matGold);
       seat.position.y = 0.45;
@@ -2405,12 +2407,19 @@
       const back = new THREE.Mesh(lgChairBackGeo, matBlackMetal);
       back.position.set(0, 0.68, -0.20);
       g.add(back);
-      g.position.set(x, 0, z);
+      [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(lgChairLegGeo, matBlackMetal);
+        leg.position.set(lx, 0.22, lz);
+        g.add(leg);
+      });
+      g.position.set(cx, 0, cz);
       g.lookAt(lookX, 0, lookZ);
       return g;
     }
 
     function createLeGrandRoundTable(x, z, seatsAround = 10) {
+      const tx = THREE.MathUtils.clamp(x, -LG_SAFE_X + 1.2, LG_SAFE_X - 1.2);
+      const tz = THREE.MathUtils.clamp(z, LG_SAFE_Z_MIN + 1.2, LG_SAFE_Z_MAX - 1.2);
       const g = new THREE.Group();
       const top = new THREE.Mesh(lgTableTopGeo, matTableTop);
       top.position.y = 0.74;
@@ -2418,29 +2427,28 @@
       const base = new THREE.Mesh(lgTableBaseGeo, matBlackMetal);
       base.position.y = 0.36;
       g.add(base);
-      g.position.set(x, 0, z);
+      g.position.set(tx, 0, tz);
       lgFurnitureGroup.add(g);
 
       const nSeats = Math.max(0, Math.min(10, seatsAround));
       for (let i = 0; i < nSeats; i++) {
         const angle = (i / nSeats) * Math.PI * 2;
-        const cx = x + Math.cos(angle) * 1.24;
-        const cz = z + Math.sin(angle) * 1.24;
-        lgFurnitureGroup.add(createLeGrandChair(cx, cz, x, z));
+        const cx = tx + Math.cos(angle) * 1.12;
+        const cz = tz + Math.sin(angle) * 1.12;
+        lgFurnitureGroup.add(createLeGrandChair(cx, cz, tx, tz));
       }
     }
 
     function updateLeGrandEquipment() {
       while (lgEquipmentGroup.children.length > 0) lgEquipmentGroup.remove(lgEquipmentGroup.children[0]);
 
-      // 54 m² Podium (9m W x 6m D x 1m H) + IHOS Dilos line array FOH at front/back edge
       if (document.getElementById('toggle-lg-stage').checked) {
         const stage = new THREE.Mesh(new THREE.BoxGeometry(9.0, 1.0, 6.0), matBlackMetal);
-        stage.position.set(0, 0.5, -LG_D / 2 + 4.2);
+        stage.position.set(0, 0.5, -LG_D / 2 + 4.0);
         lgEquipmentGroup.add(stage);
 
         const goldTrim = new THREE.Mesh(new THREE.BoxGeometry(9.06, 0.06, 6.06), matGold);
-        goldTrim.position.set(0, 1.01, -LG_D / 2 + 4.2);
+        goldTrim.position.set(0, 1.01, -LG_D / 2 + 4.0);
         lgEquipmentGroup.add(goldTrim);
 
         [-5.8, 5.8].forEach(sx => {
@@ -2450,28 +2458,26 @@
         });
       }
 
-      // Divin Bar + Shelving + Black Drapes along perimeter
       if (document.getElementById('toggle-lg-bar').checked) {
-        const barCounter = new THREE.Mesh(new THREE.BoxGeometry(8.5, 1.15, 1.4), matWood);
-        barCounter.position.set(LG_W / 2 - 2.6, 0.575, 4.5);
+        const barCounter = new THREE.Mesh(new THREE.BoxGeometry(8.0, 1.15, 1.3), matWood);
+        barCounter.position.set(LG_W / 2 - 2.5, 0.575, 3.0);
         lgEquipmentGroup.add(barCounter);
 
-        const barTop = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.06, 1.5), matGold);
-        barTop.position.set(LG_W / 2 - 2.6, 1.17, 4.5);
+        const barTop = new THREE.Mesh(new THREE.BoxGeometry(8.1, 0.06, 1.4), matGold);
+        barTop.position.set(LG_W / 2 - 2.5, 1.17, 3.0);
         lgEquipmentGroup.add(barTop);
 
-        const drape = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.2, 12.0), matBlackMetal);
-        drape.position.set(-LG_W / 2 + 1.2, 2.1, -4.0);
+        const drape = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.2, 11.0), matBlackMetal);
+        drape.position.set(-LG_W / 2 + 1.1, 2.1, -3.5);
         lgEquipmentGroup.add(drape);
       }
 
-      // Mezzanine — Le Grand (+€1.500 excl. / +€1.815 incl.)
       if (document.getElementById('toggle-lg-mezzanine').checked) {
-        const mezz = new THREE.Mesh(new THREE.BoxGeometry(18.0, 0.25, 4.2), matWall);
-        mezz.position.set(0, 3.8, LG_D / 2 - 2.4);
+        const mezz = new THREE.Mesh(new THREE.BoxGeometry(18.0, 0.25, 3.6), matWall);
+        mezz.position.set(0, 3.8, LG_D / 2 - 2.1);
         lgEquipmentGroup.add(mezz);
         const rail = new THREE.Mesh(new THREE.BoxGeometry(18.0, 1.0, 0.08), matGold);
-        rail.position.set(0, 4.4, LG_D / 2 - 0.35);
+        rail.position.set(0, 4.4, LG_D / 2 - 0.4);
         lgEquipmentGroup.add(rail);
       }
 
@@ -2482,30 +2488,35 @@
     function rebuildLeGrandFurniture(guestsCount, tablesCount, mode) {
       while (lgFurnitureGroup.children.length > 0) lgFurnitureGroup.remove(lgFurnitureGroup.children[0]);
 
-      // Render round tables with chairs around them
-      const visualTables = Math.min(36, tablesCount);
-      const cols = 6;
+      const visualTables = Math.min(35, tablesCount);
+      const cols = 7;
       const rows = Math.max(1, Math.ceil(visualTables / cols));
+      const spanX = 28.0;
+      const spanZ = 14.4;
       let remChairs = guestsCount;
 
       for (let t = 0; t < visualTables; t++) {
         const r = Math.floor(t / cols);
         const c = t % cols;
-        const tx = -13.5 + c * 5.4;
-        const tz = -4.5 + r * 4.4;
+        const tx = -spanX / 2 + ((c + 0.5) * spanX) / cols;
+        const tz = -5.2 + ((r + 0.5) * spanZ) / Math.max(1, rows);
         const seatsAround = remChairs > 0 ? Math.min(10, Math.ceil(remChairs / Math.max(1, visualTables - t))) : 0;
         remChairs = Math.max(0, remChairs - seatsAround);
         createLeGrandRoundTable(tx, tz, seatsAround);
       }
 
-      // Render additional 3D event/concert chairs in neat rows when tables are 0 or extra seats remain
-      const rowChairsToDraw = tablesCount === 0 ? Math.min(240, Math.ceil(guestsCount / 6)) : Math.min(120, Math.ceil(remChairs / 10));
-      for (let i = 0; i < rowChairsToDraw; i++) {
-        const r = Math.floor(i / 20);
-        const c = i % 20;
-        const cx = -15.2 + c * 1.6;
-        const cz = -5.5 + r * 1.45;
-        lgFurnitureGroup.add(createLeGrandChair(cx, cz, cx, -16));
+      // Clean concert/event chair rows strictly inside safe floor bounds when tables are 0
+      if (tablesCount === 0 && guestsCount > 0) {
+        const rowCols = 16;
+        const rowCount = 7;
+        const maxRowChairs = Math.min(rowCols * rowCount, Math.ceil(guestsCount / 8));
+        for (let i = 0; i < maxRowChairs; i++) {
+          const r = Math.floor(i / rowCols);
+          const c = i % rowCols;
+          const cx = -13.5 + c * 1.8;
+          const cz = -5.4 + r * 2.1;
+          lgFurnitureGroup.add(createLeGrandChair(cx, cz, cx, -LG_D / 2 + 4.0));
+        }
       }
 
       document.getElementById('hud-lg-guests').textContent = guestsCount;
