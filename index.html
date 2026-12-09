@@ -139,8 +139,9 @@
   <!-- CLICKABLE SPACE SELECTOR BANNER -->
   <section class="border-b border-neutral-200 bg-white no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="text-xs uppercase tracking-[0.18em] font-semibold text-neutral-500" data-i18n="selectSpacePrompt">
-        Klik op een naam om de aparte sectie te openen:
+      <div class="text-xs uppercase tracking-[0.18em] font-semibold text-neutral-500">
+        <span data-i18n="selectSpacePrompt">Klik op een naam om de aparte sectie te openen:</span>
+        <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="ml-2 text-[#C19E63] hover:text-[#111111] underline underline-offset-4 transition" data-i18n="moreInfoLink">Meer info op themax.world →</a>
       </div>
       <div class="flex flex-wrap gap-3">
         <button type="button" onclick="selectSpaceSection('office-b')" id="banner-btn-office-b" class="space-name-btn active px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer">
@@ -501,6 +502,11 @@
           <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed" data-i18n="royalDesc">
             Unieke feestzaal met 150 zitplaatsen en 250 m² oppervlakte in Franse barokstijl met oosterse invloeden, directe toegang tot toiletten (7 lavabo's, spiegels &amp; 8 wc's), buffettoog voor warme en koude gerechten, ingebouwde beamers, verwarmingsinstallatie, 2 grote kroonluchters en daglicht vanuit de 5 grote ramen.
           </p>
+          <div class="mt-5">
+            <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-[#111111] bg-white hover:bg-[#111111] hover:text-white text-[#111111] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-2.5 transition" data-i18n="royalMoreInfoBtn">
+              Meer info op themax.world ↗
+            </a>
+          </div>
         </div>
 
         <!-- PRICE CARD — ZAAL ROYAL (2026 PRICELIST) -->
@@ -845,8 +851,11 @@
         <img src="logo.png.jpeg" alt="THE MAX Logo" class="w-10 h-10 object-contain border border-[#C19E63] bg-white" />
         <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Office Unit B &amp; Zaal Royal • info@themax.world</span>
       </div>
-      <div class="text-xs text-neutral-400">
-        Office Unit B €100/dag • Zaal Royal Enkel €830 excl. / All-in €1.650 excl.
+      <div class="text-xs text-neutral-400 flex flex-wrap items-center gap-3">
+        <span>Office Unit B €100/dag • Zaal Royal Enkel €830 excl. / All-in €1.650 excl.</span>
+        <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="text-[#C19E63] hover:text-white underline underline-offset-4 transition" data-i18n="footerMoreInfo">
+          https://www.themax.world/
+        </a>
       </div>
     </div>
   </footer>
@@ -879,6 +888,8 @@
       nl: {
         brandSub: "Flex Space & Feestzalen",
         selectSpacePrompt: "Klik op een naam om de aparte sectie te openen:",
+        moreInfoLink: "Meer info op themax.world →",
+        royalMoreInfoBtn: "Meer info op themax.world ↗",
         ctaBookShort: "Boek Nu — €100",
         ctaRoyalShort: "Zaal Royal — €830",
         heroBadge: "Office Unit B • 38.5 m² • Direct Beschikbaar",
@@ -995,6 +1006,8 @@
       en: {
         brandSub: "Flex Space & Banquet Halls",
         selectSpacePrompt: "Click a room name to open its separate section:",
+        moreInfoLink: "More info at themax.world →",
+        royalMoreInfoBtn: "More info at themax.world ↗",
         ctaBookShort: "Book Now — €100",
         ctaRoyalShort: "Zaal Royal — €830",
         heroBadge: "Office Unit B • 38.5 m² • Available Now",
@@ -1751,6 +1764,7 @@
         `- Add-ons (4K Screen +€50 / Whiteboard +€15): €${extrasTotal}`,
         `- TOTAL QUOTE: €${grandTotal}`,
         ``,
+        `More info: https://www.themax.world/`,
         `Notes: ${notes || '-'}`,
         `--------------------------------------------------`
       ].join('\n');
@@ -2232,6 +2246,7 @@
         `- TOTAAL EXCL. BTW: ${formatEur(grandExcl)}`,
         `- TOTAAL INCL. BTW: ${formatEur(grandIncl)}`,
         ``,
+        `Meer info: https://www.themax.world/`,
         `Opmerkingen: ${notes || '-'}`,
         `--------------------------------------------------`
       ].join('\n');
