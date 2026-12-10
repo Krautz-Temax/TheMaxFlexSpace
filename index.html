@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE MAX — Office Unit B, Zaal Royal &amp; Feestzaal Le Grand | 3D Venue Planner</title>
+  <title>THE MAX — Office Unit B, Zaal Royal, Feestzaal Le Grand &amp; Lavandi | 3D Venue Planner</title>
   <link rel="icon" href="logo.png.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,15 +114,18 @@
       </a>
 
       <!-- CLICKABLE SPACE SECTION SWITCHER -->
-      <nav class="flex flex-wrap items-center gap-2 no-print" aria-label="Space Sections">
-        <button type="button" onclick="selectSpaceSection('office-b')" id="nav-btn-office-b" class="space-name-btn active px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+      <nav class="flex flex-wrap items-center gap-1.5 no-print" aria-label="Space Sections">
+        <button type="button" onclick="selectSpaceSection('office-b')" id="nav-btn-office-b" class="space-name-btn active px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
           Office Unit B
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="nav-btn-zaal-royal" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="nav-btn-zaal-royal" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
           Zaal Royal
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="nav-btn-zaal-legrand" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="nav-btn-zaal-legrand" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
           Feestzaal Le Grand
+        </button>
+        <button type="button" onclick="selectSpaceSection('lavandi')" id="nav-btn-lavandi" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
+          Lavandi &amp; Orangerie
         </button>
       </nav>
 
@@ -146,15 +150,18 @@
         <span data-i18n="selectSpacePrompt">Klik op een naam om de aparte sectie te openen:</span>
         <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="ml-2 text-[#C19E63] hover:text-[#111111] underline underline-offset-4 transition" data-i18n="moreInfoLink">Meer info op themax.world →</a>
       </div>
-      <div class="flex flex-wrap gap-2.5">
-        <button type="button" onclick="selectSpaceSection('office-b')" id="banner-btn-office-b" class="space-name-btn active px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] cursor-pointer">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="selectSpaceSection('office-b')" id="banner-btn-office-b" class="space-name-btn active px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
           Office Unit B • 38,5 m² • €100
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="banner-btn-zaal-royal" class="space-name-btn px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="banner-btn-zaal-royal" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
           Zaal Royal • 250 m² • €830
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="banner-btn-zaal-legrand" class="space-name-btn px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] cursor-pointer">
-          Feestzaal Le Grand • 1.840 m² • €5.750
+        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="banner-btn-zaal-legrand" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+          Le Grand • 1.840 m² • €5.750
+        </button>
+        <button type="button" onclick="selectSpaceSection('lavandi')" id="banner-btn-lavandi" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+          Lavandi + Wintertuin + Orangerie • ~423 m² • €1.000
         </button>
       </div>
     </div>
@@ -164,7 +171,6 @@
   <!-- SECTION A: OFFICE UNIT B (7.40m x 5.20m = 38.5 m²)                    -->
   <!-- ===================================================================== -->
   <div id="section-office-b" class="space-section">
-    <!-- HERO BANNER — OFFICE UNIT B -->
     <section class="border-b border-neutral-200 bg-[#FAF9F6]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8">
@@ -181,7 +187,6 @@
           </p>
         </div>
 
-        <!-- PRICE CARD — OFFICE UNIT B -->
         <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
           <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
             <div>
@@ -213,7 +218,6 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE 3D PLANNER SECTION — OFFICE UNIT B -->
     <section id="planner-office-b" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
@@ -343,7 +347,6 @@
       </div>
     </section>
 
-    <!-- ARCHITECTURAL DETAILS & SPECIFICATIONS — OFFICE UNIT B -->
     <section id="specs-office-b" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
@@ -376,7 +379,6 @@
       </div>
     </section>
 
-    <!-- BOOKING & LIVE QUOTE SECTION — OFFICE UNIT B -->
     <section id="booking-office-b" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div class="lg:col-span-7">
@@ -1157,15 +1159,341 @@
     </section>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- SECTION D: LAVANDI + WINTERTUIN + ORANGERIE (~423 m² TOTAAL)          -->
+  <!-- ===================================================================== -->
+  <div id="section-lavandi" class="space-section hidden">
+    <section class="border-b border-neutral-200 bg-[#FAF9F6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 border border-[#C19E63] bg-white px-3 py-1 mb-4">
+            <span class="w-2 h-2 bg-[#C19E63]"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="lavBadge">Lavandi (17,15×10,20m) • Wintertuin (21,75×4,75m) • Orangerie (14,55×9,95m)</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
+            <span data-i18n="lavTitle1">Lavandi, Wintertuin &amp; </span>
+            <span class="font-bold text-[#C19E63] block sm:inline" data-i18n="lavTitle2">Orangerie Terras</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed" data-i18n="lavDesc">
+            Volledig geïntegreerde brasserie- en eventzone: Lavandi Brasserie (17,15 m × 10,20 m = ~175 m²) met L-vormige Bar &amp; Keuken (3,55 m diep), glazen Wintertuin (21,75 m × 4,75 m = ~103 m²) en het Orangerie Terras (14,55 m × 9,95 m = ~145 m²) met buitenbar en directe toegang tot Inkom &amp; Vestiaire.
+          </p>
+          <div class="mt-5">
+            <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-[#111111] bg-white hover:bg-[#111111] hover:text-white text-[#111111] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-2.5 transition" data-i18n="royalMoreInfoBtn">
+              Meer info op themax.world ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
+          <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 block" data-i18n="lavRateLabel">Zaal - Terras Lavandi - All-in</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-3xl sm:text-4xl font-bold text-[#111111]">€1.000</span>
+                <span class="text-xs font-semibold text-[#C19E63]">(€1.210,00 incl.)</span>
+              </div>
+            </div>
+            <div class="w-10 h-10 border-2 border-[#C19E63] flex items-center justify-center text-[#C19E63] font-bold text-xs">
+              MAX
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2 text-xs text-neutral-700">
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#C19E63] font-bold">✓</span>
+              <span class="font-semibold text-[#111111]" data-i18n="lavCapLine">Totale oppervlakte: ~423 m² • Max 220 personen</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#C19E63] font-bold">✓</span>
+              <span data-i18n="lavBuffetLine">Lavandi Open Buffet 1–4: €14,00 – €30,00 p.p. excl.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#C19E63] font-bold">✓</span>
+              <span data-i18n="lavFurnLine">Stoel Rustiek/Bar €1,00 excl. • Tafel 6p/8p/sta-tafel €9,50 excl.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner-lavandi" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="plannerSub">Interactieve 3D Visualisatie</span>
+          <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="lavPlannerTitle">Configureer Lavandi, Wintertuin &amp; Orangerie in 3D</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs no-print">
+          <button type="button" onclick="setLavandiCameraView('perspective')" id="cam-lav-perspective" class="btn-outline-black active px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="cam3d">3D Overzicht</button>
+          <button type="button" onclick="setLavandiCameraView('top')" id="cam-lav-top" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camTop">Plattegrond (2D)</button>
+          <button type="button" onclick="setLavandiCameraView('eye')" id="cam-lav-eye" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camEye">Ooghoogte POV</button>
+          <button type="button" onclick="toggleLavandiLighting()" id="btn-lav-light" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="lightDay">☀ Daglicht</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 relative">
+          <div id="canvas-container-lavandi" class="webgl-canvas-box">
+            <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-[#C19E63] px-4 py-3 shadow-sm pointer-events-none">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500" data-i18n="hudCapLabel">Huidige Capaciteit</div>
+              <div class="flex items-baseline gap-4 mt-1">
+                <div>
+                  <span id="hud-lav-guests" class="text-2xl font-bold text-[#111111]">140</span>
+                  <span class="text-xs text-neutral-600 ml-1" data-i18n="hudGuests">personen</span>
+                </div>
+                <div class="h-4 w-[1px] bg-neutral-300"></div>
+                <div>
+                  <span id="hud-lav-tables" class="text-lg font-semibold text-[#C19E63]">22</span>
+                  <span class="text-xs text-neutral-600 ml-1" data-i18n="hudTables">tafels</span>
+                </div>
+                <div class="h-4 w-[1px] bg-neutral-300"></div>
+                <div class="text-xs text-neutral-600">
+                  <span id="hud-lav-sqm-pp">3.0</span> m² / p.p.
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute bottom-4 left-4 z-10 bg-[#111111]/90 text-white px-3.5 py-2 text-[11px] tracking-wider uppercase pointer-events-none">
+              Lavandi 17.15×10.20m • Wintertuin 21.75×4.75m • Orangerie 14.55×9.95m
+            </div>
+
+            <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none no-print" data-i18n="controlsHint">
+              Sleep om te draaien • Scroll om te zoomen
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-[#FAF9F6] border border-neutral-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-5">
+              <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-2.5" data-i18n="step1">1. Kies Brasserie &amp; Terras Opstelling</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="applyLavandiPreset('brasserie')" id="preset-lav-brasserie" class="btn-gold-tab active py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preLavBrass">Lavandi + Wintertuin</div>
+                  <div class="text-[10px] opacity-80">140 stoelen • 22 tafels</div>
+                </button>
+                <button type="button" onclick="applyLavandiPreset('terras')" id="preset-lav-terras" class="btn-gold-tab py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preLavTerras">Orangerie &amp; Receptie</div>
+                  <div class="text-[10px] opacity-80">180 gasten • 24 tafels</div>
+                </button>
+                <button type="button" onclick="applyLavandiPreset('buffet')" id="preset-lav-buffet" class="btn-gold-tab py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preLavBuffet">Open Buffet Diner</div>
+                  <div class="text-[10px] opacity-80">120 stoelen • 18 tafels</div>
+                </button>
+                <button type="button" onclick="applyLavandiPreset('full')" id="preset-lav-full" class="btn-gold-tab py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preLavFull">Volledig Complex</div>
+                  <div class="text-[10px] opacity-80">220 gasten • 28 tafels</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-5 border-t border-neutral-200 pt-4">
+              <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-2.5" data-i18n="step2">2. Stoelen &amp; Tafels Aanpassen</label>
+
+              <div class="mb-3">
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium" data-i18n="lblLavChairs">Stoelen (Rustiek zwart / Bar)</span>
+                  <span id="val-lav-chairs" class="font-bold text-[#C19E63]">140</span>
+                </div>
+                <input type="range" id="slider-lav-chairs" min="20" max="220" step="10" value="140" oninput="customLavandiAdjust()" class="w-full cursor-pointer">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium" data-i18n="lblLavTables">Tafels (6p / 8p / Sta-tafels)</span>
+                  <span id="val-lav-tables" class="font-bold text-[#C19E63]">22</span>
+                </div>
+                <input type="range" id="slider-lav-tables" min="4" max="28" step="2" value="22" oninput="customLavandiAdjust()" class="w-full cursor-pointer">
+              </div>
+            </div>
+
+            <div class="border-t border-neutral-200 pt-4">
+              <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-2.5" data-i18n="step3">3. Zones &amp; Lavandi Catering (2026)</label>
+              <div class="space-y-2 text-xs">
+                <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="toggle-lav-orangerie" checked onchange="updateLavandiEquipment()" class="accent-[#C19E63] w-4 h-4">
+                    <span class="font-medium" data-i18n="eqLavOrangerie">Orangerie Terras &amp; Buitenbar</span>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+                </label>
+
+                <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="toggle-lav-vestiaire" onchange="updateLavandiEquipment()" class="accent-[#C19E63] w-4 h-4">
+                    <span class="font-medium" data-i18n="eqLavVest">SR - Vestiaire</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#111111]">+€150</span>
+                </label>
+
+                <div class="p-2 bg-white border border-neutral-200">
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1" data-i18n="eqLavCatering">Lavandi Catering Formule (p.p. excl.)</label>
+                  <select id="select-lav-catering" onchange="updateLavandiQuote()" class="w-full border border-neutral-300 px-2 py-1.5 text-xs focus:outline-none focus:border-[#C19E63]">
+                    <option value="0">Geen catering (enkel zaal &amp; terras)</option>
+                    <option value="4">Aperitief: prosecco &amp; fruitsap (+€4,00 p.p.)</option>
+                    <option value="14">Open buffet 1: frietjes / kroketten (+€14,00 p.p.)</option>
+                    <option value="18">Open buffet 2/3: spaghetti / rijst (+€18,00 p.p.)</option>
+                    <option value="30">Open buffet 4: uitgebreid buffet (+€30,00 p.p.)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-neutral-200">
+            <a href="#booking-lavandi" class="block w-full text-center gold-bg text-white text-xs font-bold uppercase tracking-[0.18em] py-3.5 transition" data-i18n="useSetupBtn">
+              Gebruik Deze Opstelling voor Boeking
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs-lavandi" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="lavSpecsSub">Bouwplan Lavandi + Wintertuin + Orangerie</span>
+          <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="lavSpecsTitle">Afmetingen &amp; Zones</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">Lavandi Brasserie</div>
+            <div class="text-xl font-semibold text-[#111111]">17,15 × 10,20 m (~175 m²)</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Hoofdzaal met L-vormige Bar &amp; Keuken (3,55 m diep), directe toegang tot Inkom, sanitair en Vestiaire.</p>
+          </div>
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">Wintertuin Brasserie</div>
+            <div class="text-xl font-semibold text-[#111111]">21,75 × 4,75 m (~103 m²)</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Lichtrijke glazen brasserie-galerij langs de voorgevel met directe doorgang naar Lavandi en het terras.</p>
+          </div>
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">Orangerie Terras</div>
+            <div class="text-xl font-semibold text-[#111111]">14,55 × 9,95 m (~145 m²)</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Overdekt/open buitenterras met eigen dubbele buitenbar (5,15 m breed) en receptiezone.</p>
+          </div>
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">2026 Tarief Lavandi</div>
+            <div class="text-xl font-semibold text-[#111111]">€1.000 / €1.210,00</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Zaal - Terras Lavandi - All-in (€1.000,00 excl. / €1.210,00 incl.) + Lavandi buffet &amp; drankformules op maat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking-lavandi" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
+          <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="lavBookTitle">Boek Lavandi, Wintertuin &amp; Orangerie</h2>
+          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent uw e-mailapp direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
+
+          <form id="booking-form-lavandi" onsubmit="submitLavandiBooking(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fDate">Gewenste Eventdatum *</label>
+                <input type="date" id="book-lav-date" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fLavGuests">Aantal Gasten (Max 220)</label>
+                <input type="number" id="book-lav-guests" min="1" max="220" value="140" oninput="syncLavandiGuestsFromForm(this.value)" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fName">Naam / Bedrijfsnaam *</label>
+                <input type="text" id="book-lav-name" required placeholder="Bijv. Krautz-Temax" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fEmail">E-mailadres *</label>
+                <input type="email" id="book-lav-email" required placeholder="naam@bedrijf.be" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fNotes">Opmerkingen voor onze opbouwploeg</label>
+              <textarea id="book-lav-notes" rows="3" placeholder="Bijv. buffetkeuze, receptie in Orangerie of diner in Wintertuin..." class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
+                Aanvraag Versturen via E-mail
+              </button>
+              <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
+                🖨 Offerte Afdrukken
+              </button>
+            </div>
+          </form>
+
+          <div id="booking-lav-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
+            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw e-mailapp is geopend voor info@themax.world</h3>
+            <p id="conf-lav-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a id="mailto-lav-link" href="#" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openMailClient">
+                Open E-mail Opnieuw
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div id="printable-quote-lav" class="border-2 border-[#111111] bg-white p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#111111]" data-i18n="sumTitle">Offerte &amp; 3D Opstelling</span>
+              <span class="text-xs font-bold text-[#C19E63]">LAVANDI &amp; ORANGERIE</span>
+            </div>
+
+            <div class="py-4 space-y-2.5 text-xs border-b border-neutral-200">
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="sumRef">Ontvanger:</span>
+                <span class="font-semibold">info@themax.world</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="sumLayout">Gekozen opstelling:</span>
+                <span id="sum-lav-layout" class="font-semibold uppercase">Lavandi + Wintertuin</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="sumSeats">Stoelen &amp; tafels:</span>
+                <span id="sum-lav-seats" class="font-semibold">140 stoelen • 22 tafels</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="lavBaseLine">Zaal - Terras Lavandi - All-in:</span>
+                <span id="sum-lav-base" class="font-semibold">€1.000,00 excl.</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="lavExtrasLine">Meubilair, Vestiaire &amp; Catering:</span>
+                <span id="sum-lav-extras" class="font-semibold text-right">€349,00 excl.</span>
+              </div>
+            </div>
+
+            <div class="pt-4 space-y-1">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs uppercase tracking-[0.15em] text-neutral-500" data-i18n="sumExclLabel">Totaal Excl. BTW</span>
+                <span id="sum-lav-price-excl" class="text-lg font-bold text-[#111111]">€1.349,00</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-1">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-[0.18em] block" data-i18n="lgSumTotal">Totaal Incl. BTW</span>
+                  <span class="text-[11px] text-neutral-500" data-i18n="lgSumVat">Prijslijst The Max Eventcenter 2026</span>
+                </div>
+                <div id="sum-lav-price-incl" class="text-3xl font-bold text-[#C19E63]">€1.632,29</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- FOOTER -->
   <footer class="bg-[#111111] text-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <img src="logo.png.jpeg" alt="THE MAX Logo" class="w-10 h-10 object-contain border border-[#C19E63] bg-white" />
-        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Office Unit B, Zaal Royal &amp; Feestzaal Le Grand • info@themax.world</span>
+        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Unit B, Royal, Le Grand &amp; Lavandi • info@themax.world</span>
       </div>
       <div class="text-xs text-neutral-400 flex flex-wrap items-center gap-3">
-        <span>Unit B €100/dag • Royal €830/€1.650 excl. • Le Grand €5.750 excl.</span>
+        <span>Unit B €100 • Royal €830 • Le Grand €5.750 • Lavandi €1.000 excl.</span>
         <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="text-[#C19E63] hover:text-white underline underline-offset-4 transition">
           https://www.themax.world/
         </a>
@@ -1173,9 +1501,9 @@
     </div>
   </footer>
 
-  <!-- THREE.JS 3D SCENES & APP LOGIC (OFFICE UNIT B + ZAAL ROYAL + FEESTZAAL LE GRAND) -->
+  <!-- THREE.JS 3D SCENES & APP LOGIC -->
   <script>
-    // --- PRICING CONSTANTS ---
+    // --- PRICING CONSTANTS (PRIJSLIJST 2026) ---
     const RATE_BASE_DAY = 100;
     const RATE_SCREEN = 50;
     const RATE_WHITEBOARD = 15;
@@ -1202,6 +1530,11 @@
     const RATE_LEGRAND_CLEAN_EXCL = 500.00;
     const RATE_LEGRAND_CLEAN_INCL = 605.00;
 
+    const RATE_LAVANDI_EXCL = 1000.00;
+    const RATE_LAVANDI_INCL = 1210.00;
+    const RATE_LAVANDI_VEST_EXCL = 150.00;
+    const RATE_LAVANDI_VEST_INCL = 181.50;
+
     // --- TRANSLATIONS (NL / EN) ---
     let currentLang = 'nl';
     let activeSpace = 'office-b';
@@ -1217,6 +1550,7 @@
         ctaBookShort: "Boek Nu — €100",
         ctaRoyalShort: "Zaal Royal — €830",
         ctaLeGrandShort: "Le Grand — €5.750",
+        ctaLavandiShort: "Lavandi — €1.000",
         heroBadge: "Office Unit B • 38.5 m² • Direct Beschikbaar",
         heroTitle1: "Professionele Vergader- & ",
         heroTitle2: "Werkruimte op Maat",
@@ -1271,6 +1605,7 @@
         fDays: "Aantal Dagen (€100 / dag)",
         fRoyalGuests: "Aantal Gasten (Max 150)",
         fLgGuests: "Aantal Gasten (Max 1.500)",
+        fLavGuests: "Aantal Gasten (Max 220)",
         fName: "Naam / Bedrijfsnaam *",
         fEmail: "E-mailadres *",
         fNotes: "Opmerkingen voor onze opbouwploeg",
@@ -1364,7 +1699,31 @@
         lgBaseLine: "Zaal Le Grand (1.840 m²):",
         lgExtrasLine: "Opties & Poets:",
         lgSumTotal: "Totaal Incl. BTW",
-        lgSumVat: "Prijslijst The Max Eventcenter 2026"
+        lgSumVat: "Prijslijst The Max Eventcenter 2026",
+
+        lavBadge: "Lavandi (17,15×10,20m) • Wintertuin (21,75×4,75m) • Orangerie (14,55×9,95m)",
+        lavTitle1: "Lavandi, Wintertuin & ",
+        lavTitle2: "Orangerie Terras",
+        lavDesc: "Volledig geïntegreerde brasserie- en eventzone: Lavandi Brasserie (17,15 m × 10,20 m = ~175 m²) met L-vormige Bar & Keuken (3,55 m diep), glazen Wintertuin (21,75 m × 4,75 m = ~103 m²) en het Orangerie Terras (14,55 m × 9,95 m = ~145 m²) met buitenbar en directe toegang tot Inkom & Vestiaire.",
+        lavRateLabel: "Zaal - Terras Lavandi - All-in",
+        lavCapLine: "Totale oppervlakte: ~423 m² • Max 220 personen",
+        lavBuffetLine: "Lavandi Open Buffet 1–4: €14,00 – €30,00 p.p. excl.",
+        lavFurnLine: "Stoel Rustiek/Bar €1,00 excl. • Tafel 6p/8p/sta-tafel €9,50 excl.",
+        lavPlannerTitle: "Configureer Lavandi, Wintertuin & Orangerie in 3D",
+        preLavBrass: "Lavandi + Wintertuin",
+        preLavTerras: "Orangerie & Receptie",
+        preLavBuffet: "Open Buffet Diner",
+        preLavFull: "Volledig Complex",
+        lblLavChairs: "Stoelen (Rustiek zwart / Bar)",
+        lblLavTables: "Tafels (6p / 8p / Sta-tafels)",
+        eqLavOrangerie: "Orangerie Terras & Buitenbar",
+        eqLavVest: "SR - Vestiaire",
+        eqLavCatering: "Lavandi Catering Formule (p.p. excl.)",
+        lavSpecsSub: "Bouwplan Lavandi + Wintertuin + Orangerie",
+        lavSpecsTitle: "Afmetingen & Zones",
+        lavBookTitle: "Boek Lavandi, Wintertuin & Orangerie",
+        lavBaseLine: "Zaal - Terras Lavandi - All-in:",
+        lavExtrasLine: "Meubilair, Vestiaire & Catering:"
       },
       en: {
         brandSub: "Flex Space & Banquet Halls",
@@ -1375,6 +1734,7 @@
         ctaBookShort: "Book Now — €100",
         ctaRoyalShort: "Zaal Royal — €830",
         ctaLeGrandShort: "Le Grand — €5,750",
+        ctaLavandiShort: "Lavandi — €1,000",
         heroBadge: "Office Unit B • 38.5 m² • Available Now",
         heroTitle1: "Tailored Executive Meeting & ",
         heroTitle2: "Workspace",
@@ -1429,6 +1789,7 @@
         fDays: "Number of Days (€100 / day)",
         fRoyalGuests: "Guest Count (Max 150)",
         fLgGuests: "Guest Count (Max 1,500)",
+        fLavGuests: "Guest Count (Max 220)",
         fName: "Name / Company *",
         fEmail: "Email Address *",
         fNotes: "Setup notes for our team",
@@ -1522,7 +1883,31 @@
         lgBaseLine: "Zaal Le Grand (1,840 m²):",
         lgExtrasLine: "Add-ons & Cleaning:",
         lgSumTotal: "Total Incl. VAT",
-        lgSumVat: "The Max Eventcenter 2026 Pricelist"
+        lgSumVat: "The Max Eventcenter 2026 Pricelist",
+
+        lavBadge: "Lavandi (17.15×10.20m) • Wintertuin (21.75×4.75m) • Orangerie (14.55×9.95m)",
+        lavTitle1: "Lavandi, Wintertuin & ",
+        lavTitle2: "Orangerie Terrace",
+        lavDesc: "Integrated brasserie & event complex: Lavandi Brasserie (17.15 m × 10.20 m = ~175 m²) with L-shaped Bar & Kitchen (3.55 m deep), glass Wintertuin (21.75 m × 4.75 m = ~103 m²), and Orangerie Terrace (14.55 m × 9.95 m = ~145 m²) with outdoor bar and direct Entrance & Cloakroom access.",
+        lavRateLabel: "Zaal - Terras Lavandi - All-in",
+        lavCapLine: "Total floor area: ~423 m² • Max 220 guests",
+        lavBuffetLine: "Lavandi Open Buffet 1–4: €14.00 – €30.00 p.p. excl.",
+        lavFurnLine: "Rustic/Bar Chair €1.00 excl. • 6p/8p/High Table €9.50 excl.",
+        lavPlannerTitle: "Configure Lavandi, Wintertuin & Orangerie in 3D",
+        preLavBrass: "Lavandi + Wintertuin",
+        preLavTerras: "Orangerie & Reception",
+        preLavBuffet: "Open Buffet Dinner",
+        preLavFull: "Full Complex",
+        lblLavChairs: "Chairs (Rustic Black / Bar)",
+        lblLavTables: "Tables (6p / 8p / High-Tops)",
+        eqLavOrangerie: "Orangerie Terrace & Outdoor Bar",
+        eqLavVest: "SR - Cloakroom (Vestiaire)",
+        eqLavCatering: "Lavandi Catering Package (p.p. excl.)",
+        lavSpecsSub: "Architectural Plan Lavandi + Wintertuin + Orangerie",
+        lavSpecsTitle: "Dimensions & Zones",
+        lavBookTitle: "Book Lavandi, Wintertuin & Orangerie",
+        lavBaseLine: "Zaal - Terras Lavandi - All-in:",
+        lavExtrasLine: "Furniture, Cloakroom & Catering:"
       }
     };
 
@@ -1552,19 +1937,28 @@
         lgCamera.updateProjectionMatrix();
         lgRenderer.setSize(w, h);
         lgRenderer.render(lgScene, lgCamera);
+      } else if (activeSpace === 'lavandi' && lavContainer && lavRenderer && lavCamera) {
+        const w = lavContainer.clientWidth || 720;
+        const h = lavContainer.clientHeight || 540;
+        lavCamera.aspect = w / h;
+        lavCamera.updateProjectionMatrix();
+        lavRenderer.setSize(w, h);
+        lavRenderer.render(lavScene, lavCamera);
       }
     }
 
     function selectSpaceSection(spaceKey) {
       if (spaceKey === 'zaal-royal') activeSpace = 'zaal-royal';
       else if (spaceKey === 'zaal-legrand') activeSpace = 'zaal-legrand';
+      else if (spaceKey === 'lavandi') activeSpace = 'lavandi';
       else activeSpace = 'office-b';
 
       document.getElementById('section-office-b').classList.toggle('hidden', activeSpace !== 'office-b');
       document.getElementById('section-zaal-royal').classList.toggle('hidden', activeSpace !== 'zaal-royal');
       document.getElementById('section-zaal-legrand').classList.toggle('hidden', activeSpace !== 'zaal-legrand');
+      document.getElementById('section-lavandi').classList.toggle('hidden', activeSpace !== 'lavandi');
 
-      ['office-b', 'zaal-royal', 'zaal-legrand'].forEach(k => {
+      ['office-b', 'zaal-royal', 'zaal-legrand', 'lavandi'].forEach(k => {
         const navBtn = document.getElementById('nav-btn-' + k);
         const banBtn = document.getElementById('banner-btn-' + k);
         if (navBtn) navBtn.classList.toggle('active', activeSpace === k);
@@ -1579,9 +1973,12 @@
         } else if (activeSpace === 'zaal-royal') {
           cta.href = '#booking-zaal-royal';
           cta.innerHTML = `<span data-i18n="ctaRoyalShort">${i18n[currentLang].ctaRoyalShort}</span>`;
-        } else {
+        } else if (activeSpace === 'zaal-legrand') {
           cta.href = '#booking-zaal-legrand';
           cta.innerHTML = `<span data-i18n="ctaLeGrandShort">${i18n[currentLang].ctaLeGrandShort}</span>`;
+        } else {
+          cta.href = '#booking-lavandi';
+          cta.innerHTML = `<span data-i18n="ctaLavandiShort">${i18n[currentLang].ctaLavandiShort}</span>`;
         }
       }
 
@@ -1600,14 +1997,17 @@
       if (cta) {
         if (activeSpace === 'office-b') cta.innerHTML = `<span data-i18n="ctaBookShort">${i18n[lang].ctaBookShort}</span>`;
         else if (activeSpace === 'zaal-royal') cta.innerHTML = `<span data-i18n="ctaRoyalShort">${i18n[lang].ctaRoyalShort}</span>`;
-        else cta.innerHTML = `<span data-i18n="ctaLeGrandShort">${i18n[lang].ctaLeGrandShort}</span>`;
+        else if (activeSpace === 'zaal-legrand') cta.innerHTML = `<span data-i18n="ctaLeGrandShort">${i18n[lang].ctaLeGrandShort}</span>`;
+        else cta.innerHTML = `<span data-i18n="ctaLavandiShort">${i18n[lang].ctaLavandiShort}</span>`;
       }
       document.getElementById('btn-b-light').textContent = bIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       document.getElementById('btn-r-light').textContent = rIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       document.getElementById('btn-lg-light').textContent = lgIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
+      document.getElementById('btn-lav-light').textContent = lavIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       updateOfficeSummaryText();
       updateRoyalSummaryText();
       updateLeGrandSummaryText();
+      updateLavandiSummaryText();
     }
 
     // SHARED MATERIALS
@@ -2109,7 +2509,6 @@
     const matRChairWhite = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 });
     const matRCushionBlack = new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.8 });
 
-    // Compact table & chair footprint so tables with 10 chairs never overlap (chair ring radius = 0.94m)
     const rChairSeatGeo = new THREE.BoxGeometry(0.42, 0.05, 0.40);
     const rChairBackGeo = new THREE.BoxGeometry(0.38, 0.40, 0.036);
     const rChairLegGeo = new THREE.BoxGeometry(0.036, 0.40, 0.036);
@@ -2187,7 +2586,6 @@
     function rebuildRoyalFurniture(chairsCount, tablesCount, mode) {
       while (rFurnitureGroup.children.length > 0) rFurnitureGroup.remove(rFurnitureGroup.children[0]);
 
-      // 6 columns x 3 rows = 18 spaced slots (min center-to-center spacing >= 3.2m X and >= 3.1m Z, larger than 2.3m chair diameter)
       const xSlots = [-9.2, -5.5, -1.85, 1.85, 5.5, 9.2];
       const zSlots = [-3.1, 0.0, 2.65];
       const slots = [];
@@ -2686,6 +3084,282 @@
       window.location.href = mailtoUrl;
     }
 
+    // =====================================================================
+    // 3D ENGINE 4: LAVANDI (17.15x10.20m) + WINTERTUIN (21.75x4.75m) + ORANGERIE (14.55x9.95m)
+    // =====================================================================
+    const lavContainer = document.getElementById('canvas-container-lavandi');
+    const lavScene = new THREE.Scene();
+    lavScene.background = new THREE.Color(0xF4F2ED);
+
+    const lavInitW = lavContainer.clientWidth || 720;
+    const lavInitH = lavContainer.clientHeight || 540;
+    const lavCamera = new THREE.PerspectiveCamera(45, lavInitW / lavInitH, 0.1, 220);
+    lavCamera.position.set(18, 18, 22);
+
+    const lavRenderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    lavRenderer.setSize(lavInitW, lavInitH);
+    lavRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    lavContainer.appendChild(lavRenderer.domElement);
+
+    const lavControls = new THREE.OrbitControls(lavCamera, lavRenderer.domElement);
+    lavControls.enableDamping = true;
+    lavControls.target.set(2.0, 0.8, 0.5);
+
+    const lavHemiLight = new THREE.HemisphereLight(0xffffff, 0x555555, 0.85);
+    lavScene.add(lavHemiLight);
+    const lavSunLight = new THREE.DirectionalLight(0xfff9ee, 0.9);
+    lavSunLight.position.set(16, 24, 14);
+    lavScene.add(lavSunLight);
+
+    // Architectural zones from LAVANDI + WINTERTUIN + ORANGERIE.pdf
+    const LAV_W = 17.15;
+    const LAV_D = 10.20;
+    const WIN_W = 21.75;
+    const WIN_D = 4.75;
+    const ORA_W = 14.55;
+    const ORA_D = 9.95;
+
+    // 1) Lavandi Brasserie floor (17.15m x 10.20m)
+    const lavFloor = new THREE.Mesh(new THREE.BoxGeometry(LAV_W, 0.14, LAV_D), new THREE.MeshStandardMaterial({ color: 0x8D7B68, roughness: 0.6 }));
+    lavFloor.position.set(-4.5, -0.07, -2.4);
+    lavScene.add(lavFloor);
+
+    // L-shaped Bar & Keuken block along left side of Lavandi (3.55m deep)
+    const lavKitchen = new THREE.Mesh(new THREE.BoxGeometry(3.55, 1.15, LAV_D - 0.8), matWall);
+    lavKitchen.position.set(-4.5 - LAV_W / 2 + 1.85, 0.575, -2.4);
+    lavScene.add(lavKitchen);
+
+    const lavBarL = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.08, 5.8), matWood);
+    lavBarL.position.set(-4.5 - LAV_W / 2 + 4.3, 0.54, -2.2);
+    lavScene.add(lavBarL);
+
+    const lavBarTop = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.05, 5.9), matGold);
+    lavBarTop.position.set(-4.5 - LAV_W / 2 + 4.3, 1.09, -2.2);
+    lavScene.add(lavBarTop);
+
+    // 2) Wintertuin Brasserie glass conservatory (21.75m x 4.75m)
+    const winFloor = new THREE.Mesh(new THREE.BoxGeometry(WIN_W, 0.14, WIN_D), new THREE.MeshStandardMaterial({ color: 0xDDD6C8, roughness: 0.5 }));
+    winFloor.position.set(-2.2, -0.07, 5.2);
+    lavScene.add(winFloor);
+
+    const winFrontGlass = new THREE.Mesh(new THREE.BoxGeometry(WIN_W, 2.8, 0.08), matGlass);
+    winFrontGlass.position.set(-2.2, 1.4, 5.2 + WIN_D / 2);
+    lavScene.add(winFrontGlass);
+
+    // 3) Orangerie Terras (14.55m x 9.95m) on the right
+    const oraFloor = new THREE.Mesh(new THREE.BoxGeometry(ORA_W, 0.14, ORA_D), new THREE.MeshStandardMaterial({ color: 0xB8B4AC, roughness: 0.75 }));
+    oraFloor.position.set(13.6, -0.07, 0.2);
+    lavScene.add(oraFloor);
+
+    const oraBorder = new THREE.Mesh(new THREE.BoxGeometry(ORA_W + 0.2, 0.16, ORA_D + 0.2), matGold);
+    oraBorder.position.set(13.6, -0.09, 0.2);
+    lavScene.add(oraBorder);
+
+    const lavFurnitureGroup = new THREE.Group();
+    lavScene.add(lavFurnitureGroup);
+    const lavEquipmentGroup = new THREE.Group();
+    lavScene.add(lavEquipmentGroup);
+
+    const lavRectTableGeo = new THREE.BoxGeometry(1.5, 0.05, 0.85);
+    const lavRoundTableGeo = new THREE.CylinderGeometry(0.68, 0.70, 0.05, 16);
+    const lavChairSeatGeo = new THREE.BoxGeometry(0.40, 0.045, 0.38);
+    const lavChairBackGeo = new THREE.BoxGeometry(0.38, 0.38, 0.036);
+
+    function createLavandiChair(x, z, lookX, lookZ) {
+      const g = new THREE.Group();
+      const seat = new THREE.Mesh(lavChairSeatGeo, matBlackMetal);
+      seat.position.y = 0.44;
+      g.add(seat);
+      const back = new THREE.Mesh(lavChairBackGeo, matBlackMetal);
+      back.position.set(0, 0.64, -0.17);
+      g.add(back);
+      g.position.set(x, 0, z);
+      g.lookAt(lookX, 0, lookZ);
+      return g;
+    }
+
+    function createLavandiDiningGroup(x, z, isRound = false, seats = 6) {
+      const g = new THREE.Group();
+      const top = new THREE.Mesh(isRound ? lavRoundTableGeo : lavRectTableGeo, matTableTop);
+      top.position.y = 0.74;
+      g.add(top);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.22, 0.72, 10), matBlackMetal);
+      base.position.y = 0.36;
+      g.add(base);
+      g.position.set(x, 0, z);
+      lavFurnitureGroup.add(g);
+
+      const n = Math.min(8, Math.max(2, seats));
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2;
+        const rx = isRound ? 0.88 : 1.02;
+        const rz = isRound ? 0.88 : 0.72;
+        lavFurnitureGroup.add(createLavandiChair(x + Math.cos(ang) * rx, z + Math.sin(ang) * rz, x, z));
+      }
+    }
+
+    function updateLavandiEquipment() {
+      while (lavEquipmentGroup.children.length > 0) lavEquipmentGroup.remove(lavEquipmentGroup.children[0]);
+      if (document.getElementById('toggle-lav-orangerie').checked) {
+        const oraBar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.05, 5.15), matWood);
+        oraBar.position.set(7.6, 0.525, 0.2);
+        lavEquipmentGroup.add(oraBar);
+        const oraBarTop = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 5.25), matGold);
+        oraBarTop.position.set(7.6, 1.06, 0.2);
+        lavEquipmentGroup.add(oraBarTop);
+      }
+      if (document.getElementById('toggle-lav-vestiaire').checked) {
+        const vest = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.2, 3.2), matWall);
+        vest.position.set(-10.5, 1.1, -9.2);
+        lavEquipmentGroup.add(vest);
+      }
+      updateLavandiQuote();
+    }
+
+    let lavActivePreset = 'brasserie';
+    function rebuildLavandiFurniture(guestsCount, tablesCount, mode) {
+      while (lavFurnitureGroup.children.length > 0) lavFurnitureGroup.remove(lavFurnitureGroup.children[0]);
+
+      const slots = [
+        // Lavandi Brasserie main floor (x: -7.5 to +2.8, z: -6.2 to +1.5)
+        [-6.8, -5.6, false], [-3.8, -5.6, false], [-0.8, -5.6, false], [2.2, -5.6, false],
+        [-6.8, -2.6, false], [-3.8, -2.6, false], [-0.8, -2.6, false], [2.2, -2.6, false],
+        [-6.8, 0.4, false],  [-3.8, 0.4, false],  [-0.8, 0.4, false],  [2.2, 0.4, false],
+        // Wintertuin Brasserie (x: -10.5 to +6.5, z: +4.2 to +6.2)
+        [-10.2, 5.2, false], [-7.0, 5.2, false], [-3.8, 5.2, false], [-0.6, 5.2, false], [2.6, 5.2, false], [5.8, 5.2, false],
+        // Orangerie Terras (x: +10.2 to +18.8, z: -3.2 to +3.6)
+        [10.8, -3.0, true], [14.2, -3.0, true], [17.6, -3.0, true],
+        [10.8, 0.2, true],  [14.2, 0.2, true],  [17.6, 0.2, true],
+        [10.8, 3.4, true],  [14.2, 3.4, true],  [17.6, 3.4, true], [12.5, 1.8, true]
+      ];
+
+      const actualTables = Math.min(tablesCount, slots.length);
+      let rem = guestsCount;
+      for (let t = 0; t < actualTables; t++) {
+        const [tx, tz, isRound] = slots[t];
+        const s = rem > 0 ? Math.min(8, Math.ceil(rem / (actualTables - t))) : 0;
+        rem = Math.max(0, rem - s);
+        createLavandiDiningGroup(tx, tz, isRound, s);
+      }
+
+      document.getElementById('hud-lav-guests').textContent = guestsCount;
+      document.getElementById('hud-lav-tables').textContent = actualTables;
+      document.getElementById('hud-lav-sqm-pp').textContent = (423 / Math.max(guestsCount, 1)).toFixed(1);
+      document.getElementById('val-lav-chairs').textContent = guestsCount;
+      document.getElementById('val-lav-tables').textContent = actualTables;
+      if (document.getElementById('book-lav-guests')) document.getElementById('book-lav-guests').value = guestsCount;
+      updateLavandiSummaryText();
+    }
+
+    function applyLavandiPreset(preset) {
+      lavActivePreset = preset;
+      ['brasserie', 'terras', 'buffet', 'full'].forEach(p => {
+        const btn = document.getElementById('preset-lav-' + p);
+        if (btn) btn.classList.toggle('active', p === preset);
+      });
+      const configs = {
+        brasserie: { chairs: 140, tables: 22 },
+        terras:    { chairs: 180, tables: 24 },
+        buffet:    { chairs: 120, tables: 18 },
+        full:      { chairs: 220, tables: 28 }
+      };
+      const cfg = configs[preset] || configs.brasserie;
+      document.getElementById('slider-lav-chairs').value = cfg.chairs;
+      document.getElementById('slider-lav-tables').value = cfg.tables;
+      rebuildLavandiFurniture(cfg.chairs, cfg.tables, preset);
+    }
+
+    function customLavandiAdjust() {
+      rebuildLavandiFurniture(parseInt(document.getElementById('slider-lav-chairs').value, 10), parseInt(document.getElementById('slider-lav-tables').value, 10), lavActivePreset);
+    }
+
+    function syncLavandiGuestsFromForm(val) {
+      const g = Math.max(1, Math.min(220, parseInt(val, 10) || 1));
+      const t = Math.min(28, Math.max(4, Math.ceil(g / 7)));
+      document.getElementById('slider-lav-chairs').value = g;
+      document.getElementById('slider-lav-tables').value = t;
+      rebuildLavandiFurniture(g, t, lavActivePreset);
+    }
+
+    function setLavandiCameraView(view) {
+      ['perspective', 'top', 'eye'].forEach(v => document.getElementById('cam-lav-' + v).classList.remove('active'));
+      document.getElementById('cam-lav-' + view).classList.add('active');
+      if (view === 'perspective') { lavCamera.position.set(18, 18, 22); lavControls.target.set(2.0, 0.8, 0.5); }
+      else if (view === 'top') { lavCamera.position.set(2.0, 34.0, 0.51); lavControls.target.set(2.0, 0, 0.5); }
+      else { lavCamera.position.set(14.5, 1.75, 4.5); lavControls.target.set(-2.0, 1.1, -1.5); }
+      lavControls.update();
+    }
+
+    let lavIsEvening = false;
+    function toggleLavandiLighting() {
+      lavIsEvening = !lavIsEvening;
+      lavScene.background = new THREE.Color(lavIsEvening ? 0x161514 : 0xF4F2ED);
+      lavHemiLight.intensity = lavIsEvening ? 0.3 : 0.85;
+      lavSunLight.intensity = lavIsEvening ? 0.15 : 0.9;
+      document.getElementById('btn-lav-light').textContent = lavIsEvening ? i18n[currentLang].lightEve : i18n[currentLang].lightDay;
+    }
+
+    function calculateLavandiPricing() {
+      const chairs = parseInt(document.getElementById('slider-lav-chairs').value || '140', 10);
+      const tables = parseInt(document.getElementById('slider-lav-tables').value || '22', 10);
+      const guests = Math.max(1, parseInt(document.getElementById('book-lav-guests')?.value || String(chairs), 10));
+      const hasVest = document.getElementById('toggle-lav-vestiaire').checked;
+      const cateringPerGuest = parseFloat(document.getElementById('select-lav-catering').value || '0');
+
+      const baseExcl = RATE_LAVANDI_EXCL;
+      const baseIncl = RATE_LAVANDI_INCL;
+      const furnExcl = (chairs * RATE_ROYAL_CHAIR_EXCL) + (tables * RATE_ROYAL_TABLE_EXCL);
+      const furnIncl = (chairs * RATE_ROYAL_CHAIR_INCL) + (tables * RATE_ROYAL_TABLE_INCL);
+      const vestExcl = hasVest ? RATE_LAVANDI_VEST_EXCL : 0;
+      const vestIncl = hasVest ? RATE_LAVANDI_VEST_INCL : 0;
+      const catExcl = guests * cateringPerGuest;
+      const catIncl = catExcl * 1.12;
+
+      const extrasExcl = furnExcl + vestExcl + catExcl;
+      const extrasIncl = furnIncl + vestIncl + catIncl;
+      return { chairs, tables, guests, baseExcl, baseIncl, extrasExcl, extrasIncl, grandExcl: baseExcl + extrasExcl, grandIncl: baseIncl + extrasIncl };
+    }
+
+    function updateLavandiSummaryText() {
+      const chairs = document.getElementById('slider-lav-chairs').value;
+      const tables = document.getElementById('slider-lav-tables').value;
+      document.getElementById('sum-lav-layout').textContent = lavActivePreset.toUpperCase();
+      document.getElementById('sum-lav-seats').textContent = `${chairs} stoelen • ${tables} tafels`;
+      updateLavandiQuote();
+    }
+
+    function updateLavandiQuote() {
+      const { baseExcl, extrasExcl, grandExcl, grandIncl } = calculateLavandiPricing();
+      document.getElementById('sum-lav-base').textContent = `${formatEur(baseExcl)} excl.`;
+      document.getElementById('sum-lav-extras').textContent = `${formatEur(extrasExcl)} excl.`;
+      document.getElementById('sum-lav-price-excl').textContent = formatEur(grandExcl);
+      document.getElementById('sum-lav-price-incl').textContent = formatEur(grandIncl);
+    }
+
+    function submitLavandiBooking(e) {
+      e.preventDefault();
+      const date = document.getElementById('book-lav-date').value;
+      const name = document.getElementById('book-lav-name').value.trim();
+      const email = document.getElementById('book-lav-email').value.trim();
+      const notes = document.getElementById('book-lav-notes').value.trim();
+      const { chairs, tables, guests, grandExcl, grandIncl } = calculateLavandiPricing();
+      const subject = `THE MAX Offerte Lavandi, Wintertuin & Orangerie (${formatEur(grandIncl)} incl.) — ${name} — ${date}`;
+      const bodyLines = [
+        `Hallo THE MAX Team (info@themax.world),`,
+        `Aanvraag voor Lavandi (17,15×10,20m) + Wintertuin (21,75×4,75m) + Orangerie (14,55×9,95m): ${name} (${email}), Datum: ${date}, Gasten: ${guests}, Stoelen: ${chairs}, Tafels: ${tables}.`,
+        `Totaal: ${formatEur(grandExcl)} excl. / ${formatEur(grandIncl)} incl. BTW.`,
+        `Meer info: https://www.themax.world/`,
+        `Opmerkingen: ${notes || '-'}`
+      ].join('\n');
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      document.getElementById('mailto-lav-link').href = mailtoUrl;
+      document.getElementById('booking-lav-confirm').classList.remove('hidden');
+      document.getElementById('conf-lav-details').textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, ${formatEur(grandIncl)} incl. BTW) staat klaar om per e-mail te versturen naar info@themax.world.`
+        : `Quote for ${name} (${date}, ${formatEur(grandIncl)} incl. VAT) is ready to send via email to info@themax.world.`;
+      window.location.href = mailtoUrl;
+    }
+
     function printQuote() {
       window.print();
     }
@@ -2696,6 +3370,7 @@
     document.getElementById('book-b-date').valueAsDate = tomorrow;
     document.getElementById('book-r-date').valueAsDate = tomorrow;
     document.getElementById('book-lg-date').valueAsDate = tomorrow;
+    document.getElementById('book-lav-date').valueAsDate = tomorrow;
 
     applyOfficePreset('boardroom');
     updateOfficeEquipment();
@@ -2707,6 +3382,9 @@
     applyLeGrandPreset('seated');
     updateLeGrandEquipment();
 
+    applyLavandiPreset('brasserie');
+    updateLavandiEquipment();
+
     window.addEventListener('resize', resizeActive3DViewer);
 
     function animate() {
@@ -2717,9 +3395,12 @@
       } else if (activeSpace === 'zaal-royal') {
         rControls.update();
         rRenderer.render(rScene, rCamera);
-      } else {
+      } else if (activeSpace === 'zaal-legrand') {
         lgControls.update();
         lgRenderer.render(lgScene, lgCamera);
+      } else {
+        lavControls.update();
+        lavRenderer.render(lavScene, lavCamera);
       }
     }
     animate();
