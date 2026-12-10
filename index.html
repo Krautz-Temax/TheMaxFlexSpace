@@ -159,8 +159,9 @@
       </div>
     </div>
   </section>
+
   <!-- ===================================================================== -->
-  <!-- SECTION A: OFFICE UNIT B (KEPT INTACT)                                -->
+  <!-- SECTION A: OFFICE UNIT B                                              -->
   <!-- ===================================================================== -->
   <div id="section-office-b" class="space-section">
     <!-- HERO BANNER — OFFICE UNIT B -->
@@ -228,10 +229,8 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 3D VIEWPORT -->
         <div class="lg:col-span-8 relative">
           <div id="canvas-container-office-b" class="webgl-canvas-box">
-            <!-- LIVE HUD OVERLAY -->
             <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-[#C19E63] px-4 py-3 shadow-sm pointer-events-none">
               <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500" data-i18n="hudCapLabel">Huidige Capaciteit</div>
               <div class="flex items-baseline gap-4 mt-1">
@@ -251,22 +250,18 @@
               </div>
             </div>
 
-            <!-- DIMENSIONS BADGE -->
             <div class="absolute bottom-4 left-4 z-10 bg-[#111111]/90 text-white px-3.5 py-2 text-[11px] tracking-wider uppercase pointer-events-none">
               7.40m × 5.20m (38.5 m²) • H: 3.40m
             </div>
 
-            <!-- CONTROLS HINT -->
             <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none no-print" data-i18n="controlsHint">
               Sleep om te draaien • Scroll om te zoomen
             </div>
           </div>
         </div>
 
-        <!-- 3D CONFIGURATION SIDEBAR -->
         <div class="lg:col-span-4 bg-[#FAF9F6] border border-neutral-200 p-6 flex flex-col justify-between">
           <div>
-            <!-- STEP 1: PRESETS -->
             <div class="mb-6">
               <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step1">1. Kies Opstelling</label>
               <div class="grid grid-cols-2 gap-2 text-xs">
@@ -289,7 +284,6 @@
               </div>
             </div>
 
-            <!-- STEP 2: FINE-TUNE COUNTS -->
             <div class="mb-6 border-t border-neutral-200 pt-5">
               <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step2">2. Aantal Stoelen &amp; Tafels Aanpassen</label>
 
@@ -310,7 +304,6 @@
               </div>
             </div>
 
-            <!-- STEP 3: ROOM EQUIPMENT IN 3D -->
             <div class="border-t border-neutral-200 pt-5">
               <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-3" data-i18n="step3">3. Uitrusting &amp; Opties in 3D</label>
               <div class="space-y-2.5 text-xs">
@@ -386,11 +379,10 @@
     <!-- BOOKING & LIVE QUOTE SECTION — OFFICE UNIT B -->
     <section id="booking-office-b" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- FORM -->
         <div class="lg:col-span-7">
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
           <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="bookTitle">Boek Office Unit B</h2>
-          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
+          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent uw e-mailapp direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
 
           <form id="booking-form-office-b" onsubmit="submitOfficeBooking(event)" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -422,7 +414,7 @@
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
-                Aanvraag Versturen via Gmail
+                Aanvraag Versturen via E-mail
               </button>
               <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
                 🖨 Offerte Afdrukken
@@ -430,23 +422,18 @@
             </div>
           </form>
 
-          <!-- CONFIRMATION & DIRECT GMAIL / MAILTO LINKS -->
           <div id="booking-b-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
-            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Gmail is geopend voor info@themax.world</h3>
+            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw e-mailapp is geopend voor info@themax.world</h3>
             <p id="conf-b-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
             <div class="mt-4 flex flex-wrap gap-2.5">
-              <a id="gmail-b-link" href="#" target="_blank" rel="noopener" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openGmailBtn">
-                Open Gmail Opnieuw
-              </a>
-              <a id="mailto-b-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
-                Standaard E-mailapp
+              <a id="mailto-b-link" href="#" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openMailClient">
+                Open E-mail Opnieuw
               </a>
             </div>
           </div>
         </div>
 
-        <!-- LIVE ITEMIZED QUOTE BOX — OFFICE UNIT B -->
         <div class="lg:col-span-5">
           <div id="printable-quote-b" class="border-2 border-[#111111] bg-white p-6 sm:p-8">
             <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
@@ -489,11 +476,11 @@
       </div>
     </section>
   </div>
+
   <!-- ===================================================================== -->
-  <!-- SECTION B: ZAAL ROYAL (SEPARATE SECTION — CLICK "ZAAL ROYAL" TO VIEW)  -->
+  <!-- SECTION B: ZAAL ROYAL                                                 -->
   <!-- ===================================================================== -->
   <div id="section-zaal-royal" class="space-section hidden">
-    <!-- HERO BANNER — ZAAL ROYAL -->
     <section class="border-b border-neutral-200 bg-[#FAF9F6]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8">
@@ -515,7 +502,6 @@
           </div>
         </div>
 
-        <!-- PRICE CARD — ZAAL ROYAL (2026 PRICELIST) -->
         <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
           <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
             <div>
@@ -547,7 +533,6 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE 3D PLANNER SECTION — ZAAL ROYAL -->
     <section id="planner-zaal-royal" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
@@ -563,7 +548,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 3D VIEWPORT — ZAAL ROYAL -->
         <div class="lg:col-span-8 relative">
           <div id="canvas-container-zaal-royal" class="webgl-canvas-box">
             <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-[#C19E63] px-4 py-3 shadow-sm pointer-events-none">
@@ -595,7 +579,6 @@
           </div>
         </div>
 
-        <!-- 3D CONFIGURATION SIDEBAR — ZAAL ROYAL -->
         <div class="lg:col-span-4 bg-[#FAF9F6] border border-neutral-200 p-6 flex flex-col justify-between">
           <div>
             <div class="mb-5">
@@ -693,7 +676,6 @@
       </div>
     </section>
 
-    <!-- ARCHITECTURAL DETAILS & SPECIFICATIONS — ZAAL ROYAL -->
     <section id="specs-zaal-royal" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
@@ -726,13 +708,12 @@
       </div>
     </section>
 
-    <!-- BOOKING & LIVE QUOTE SECTION — ZAAL ROYAL -->
     <section id="booking-zaal-royal" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div class="lg:col-span-7">
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
           <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="royalBookTitle">Boek Feestzaal Royal</h2>
-          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
+          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent uw e-mailapp direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
 
           <form id="booking-form-zaal-royal" onsubmit="submitRoyalBooking(event)" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -764,7 +745,7 @@
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
-                Aanvraag Versturen via Gmail
+                Aanvraag Versturen via E-mail
               </button>
               <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
                 🖨 Offerte Afdrukken
@@ -774,14 +755,11 @@
 
           <div id="booking-r-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
-            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Gmail is geopend voor info@themax.world</h3>
+            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw e-mailapp is geopend voor info@themax.world</h3>
             <p id="conf-r-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
             <div class="mt-4 flex flex-wrap gap-2.5">
-              <a id="gmail-r-link" href="#" target="_blank" rel="noopener" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openGmailBtn">
-                Open Gmail Opnieuw
-              </a>
-              <a id="mailto-r-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
-                Standaard E-mailapp
+              <a id="mailto-r-link" href="#" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openMailClient">
+                Open E-mail Opnieuw
               </a>
             </div>
           </div>
@@ -841,7 +819,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SECTION C: FEESTZAAL LE GRAND (SEPARATE SECTION — CLICK TO VIEW)     -->
+  <!-- SECTION C: FEESTZAAL LE GRAND                                         -->
   <!-- ===================================================================== -->
   <div id="section-zaal-legrand" class="space-section hidden">
     <section class="border-b border-neutral-200 bg-[#FAF9F6]">
@@ -1078,7 +1056,7 @@
         <div class="lg:col-span-7">
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
           <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="lgBookTitle">Boek Feestzaal Le Grand</h2>
-          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
+          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent uw e-mailapp direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
 
           <form id="booking-form-zaal-legrand" onsubmit="submitLeGrandBooking(event)" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1110,7 +1088,7 @@
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
-                Aanvraag Versturen via Gmail
+                Aanvraag Versturen via E-mail
               </button>
               <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
                 🖨 Offerte Afdrukken
@@ -1120,14 +1098,11 @@
 
           <div id="booking-lg-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
             <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
-            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Gmail is geopend voor info@themax.world</h3>
+            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw e-mailapp is geopend voor info@themax.world</h3>
             <p id="conf-lg-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
             <div class="mt-4 flex flex-wrap gap-2.5">
-              <a id="gmail-lg-link" href="#" target="_blank" rel="noopener" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openGmailBtn">
-                Open Gmail Opnieuw
-              </a>
-              <a id="mailto-lg-link" href="#" class="inline-block border border-[#111111] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white transition" data-i18n="openMailClient">
-                Standaard E-mailapp
+              <a id="mailto-lg-link" href="#" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openMailClient">
+                Open E-mail Opnieuw
               </a>
             </div>
           </div>
@@ -1197,6 +1172,7 @@
       </div>
     </div>
   </footer>
+
   <!-- THREE.JS 3D SCENES & APP LOGIC (OFFICE UNIT B + ZAAL ROYAL + FEESTZAAL LE GRAND) -->
   <script>
     // --- PRICING CONSTANTS ---
@@ -1290,7 +1266,7 @@
         sp4Desc: "Voeg eenvoudig een whiteboard (+€15) of 65\" 4K presentatiescherm (+€50) toe aan uw offerte.",
         bookSub: "Direct Reserveren",
         bookTitle: "Boek Office Unit B",
-        bookMailHint: "Bij het verzenden opent Gmail direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.",
+        bookMailHint: "Bij het verzenden opent uw e-mailapp direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.",
         fDate: "Gewenste Startdatum *",
         fDays: "Aantal Dagen (€100 / dag)",
         fRoyalGuests: "Aantal Gasten (Max 150)",
@@ -1298,12 +1274,11 @@
         fName: "Naam / Bedrijfsnaam *",
         fEmail: "E-mailadres *",
         fNotes: "Opmerkingen voor onze opbouwploeg",
-        fSubmit: "Aanvraag Versturen via Gmail",
+        fSubmit: "Aanvraag Versturen via E-mail",
         fPrint: "🖨 Offerte Afdrukken",
         confBadge: "Offerte Klaar voor Verzending",
-        confTitle: "Gmail is geopend voor info@themax.world",
-        openGmailBtn: "Open Gmail Opnieuw",
-        openMailClient: "Standaard E-mailapp",
+        confTitle: "Uw e-mailapp is geopend voor info@themax.world",
+        openMailClient: "Open E-mail Opnieuw",
         sumTitle: "Offerte & 3D Opstelling",
         sumRef: "Ontvanger:",
         sumLayout: "Gekozen opstelling:",
@@ -1449,7 +1424,7 @@
         sp4Desc: "Add a standing whiteboard (+€15) or 65\" 4K presentation screen (+€50) to your quote.",
         bookSub: "Direct Reservation",
         bookTitle: "Book Office Unit B",
-        bookMailHint: "Submitting opens Gmail directly with your complete quote and 3D layout addressed to info@themax.world.",
+        bookMailHint: "Submitting opens your email app directly with your complete quote and 3D layout addressed to info@themax.world.",
         fDate: "Preferred Start Date *",
         fDays: "Number of Days (€100 / day)",
         fRoyalGuests: "Guest Count (Max 150)",
@@ -1457,12 +1432,11 @@
         fName: "Name / Company *",
         fEmail: "Email Address *",
         fNotes: "Setup notes for our team",
-        fSubmit: "Send Inquiry via Gmail",
+        fSubmit: "Send Inquiry via Email",
         fPrint: "🖨 Print Quote",
         confBadge: "Quote Ready to Send",
-        confTitle: "Gmail opened for info@themax.world",
-        openGmailBtn: "Open Gmail Again",
-        openMailClient: "Default Email App",
+        confTitle: "Your email app opened for info@themax.world",
+        openMailClient: "Open Email Again",
         sumTitle: "Quote & 3D Setup Summary",
         sumRef: "Recipient:",
         sumLayout: "Selected layout:",
@@ -1648,7 +1622,7 @@
     const matMeshBack = new THREE.MeshStandardMaterial({ color: 0x26282C, roughness: 0.75, metalness: 0.15 });
 
     // =====================================================================
-    // 3D ENGINE 1: OFFICE UNIT B (7.4m x 5.2m x 3.4m) — DETAILED MESH CHAIRS
+    // 3D ENGINE 1: OFFICE UNIT B (7.4m x 5.2m x 3.4m)
     // =====================================================================
     const bContainer = document.getElementById('canvas-container-office-b');
     const bScene = new THREE.Scene();
@@ -2048,16 +2022,17 @@
         `Meer info: https://www.themax.world/`,
         `Opmerkingen: ${notes || '-'}`
       ].join('\n');
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@themax.world&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-      document.getElementById('gmail-b-link').href = gmailUrl;
-      document.getElementById('mailto-b-link').href = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      document.getElementById('mailto-b-link').href = mailtoUrl;
       document.getElementById('booking-b-confirm').classList.remove('hidden');
-      document.getElementById('conf-b-details').textContent = `Offerte voor ${name} (${date}, €${grandTotal}) staat klaar voor info@themax.world.`;
-      window.open(gmailUrl, '_blank', 'noopener');
+      document.getElementById('conf-b-details').textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, €${grandTotal}) staat klaar om per e-mail te versturen naar info@themax.world.`
+        : `Quote for ${name} (${date}, €${grandTotal}) is ready to send via email to info@themax.world.`;
+      window.location.href = mailtoUrl;
     }
 
     // =====================================================================
-    // 3D ENGINE 2: ZAAL ROYAL (150 PAX • 250 m² • ROYAL CHAIRS AROUND TABLES)
+    // 3D ENGINE 2: ZAAL ROYAL (150 PAX • 250 m²)
     // =====================================================================
     const rContainer = document.getElementById('canvas-container-zaal-royal');
     const rScene = new THREE.Scene();
@@ -2324,16 +2299,17 @@
         `Meer info: https://www.themax.world/`,
         `Opmerkingen: ${notes || '-'}`
       ].join('\n');
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@themax.world&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-      document.getElementById('gmail-r-link').href = gmailUrl;
-      document.getElementById('mailto-r-link').href = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      document.getElementById('mailto-r-link').href = mailtoUrl;
       document.getElementById('booking-r-confirm').classList.remove('hidden');
-      document.getElementById('conf-r-details').textContent = `Offerte voor ${name} (${date}, ${formatEur(grandIncl)} incl. BTW) staat klaar voor info@themax.world.`;
-      window.open(gmailUrl, '_blank', 'noopener');
+      document.getElementById('conf-r-details').textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, ${formatEur(grandIncl)} incl. BTW) staat klaar om per e-mail te versturen naar info@themax.world.`
+        : `Quote for ${name} (${date}, ${formatEur(grandIncl)} incl. VAT) is ready to send via email to info@themax.world.`;
+      window.location.href = mailtoUrl;
     }
 
     // =====================================================================
-    // 3D ENGINE 3: FEESTZAAL LE GRAND (50m x 34m = 1.700 m², PILLARS & CHAIRS)
+    // 3D ENGINE 3: FEESTZAAL LE GRAND (1.700 m², PILLARS & CHAIRS)
     // =====================================================================
     const lgContainer = document.getElementById('canvas-container-zaal-legrand');
     const lgScene = new THREE.Scene();
@@ -2359,7 +2335,6 @@
     lgSunLight.position.set(-22, 32, -20);
     lgScene.add(lgSunLight);
 
-    // True Le Grand proportions (50.0m length x 34.0m width = 1,700 m², scaled 0.88x for crisp viewport framing)
     const LG_W = 30.0;
     const LG_D = 44.0;
     const LG_NAVE_H = 8.8;
@@ -2379,7 +2354,6 @@
     lgGrid.scale.x = LG_W / LG_D;
     lgScene.add(lgGrid);
 
-    // Basilica structural steel H-beam columns (pillars) along both sides of the central nave
     const pillarZPositions = [-16.5, -10.5, -4.5, 1.5, 7.5, 13.5, 19.0];
     const pillarGeo = new THREE.BoxGeometry(0.46, LG_NAVE_H, 0.46);
     const naveBeamGeo = new THREE.BoxGeometry(0.36, 0.38, LG_D - 2.0);
@@ -2426,7 +2400,6 @@
     const lgTableTopGeo = new THREE.CylinderGeometry(0.82, 0.85, 0.05, 18);
     const lgTableBaseGeo = new THREE.CylinderGeometry(0.14, 0.26, 0.72, 12);
 
-    // Safe floor & pillar clearance bounds (never touching pillars at x = ±9.6m or floor edges)
     const LG_MIN_Z = -13.2;
     const LG_MAX_Z = 16.5;
 
@@ -2482,7 +2455,6 @@
     function updateLeGrandEquipment() {
       while (lgEquipmentGroup.children.length > 0) lgEquipmentGroup.remove(lgEquipmentGroup.children[0]);
 
-      // 54 m² Podium (9m W x 6m D x 1m H) + IHOS Dilos line array FOH
       if (document.getElementById('toggle-lg-stage').checked) {
         const stage = new THREE.Mesh(new THREE.BoxGeometry(9.0, 1.0, 6.0), matBlackMetal);
         stage.position.set(0, 0.5, -LG_D / 2 + 4.2);
@@ -2499,7 +2471,6 @@
         });
       }
 
-      // Divin Bar + Shelving + Black Drapes along perimeter
       if (document.getElementById('toggle-lg-bar').checked) {
         const barCounter = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.15, 7.5), matWood);
         barCounter.position.set(LG_W / 2 - 1.4, 0.575, 4.5);
@@ -2514,7 +2485,6 @@
         lgEquipmentGroup.add(drape);
       }
 
-      // Mezzanine — Le Grand (+€1.500 excl. / +€1.815 incl.)
       if (document.getElementById('toggle-lg-mezzanine').checked) {
         const mezz = new THREE.Mesh(new THREE.BoxGeometry(LG_W - 1.0, 0.25, 4.2), matWall);
         mezz.position.set(0, LG_AISLE_H, LG_D / 2 - 2.4);
@@ -2531,7 +2501,6 @@
     function rebuildLeGrandFurniture(guestsCount, tablesCount, mode) {
       while (lgFurnitureGroup.children.length > 0) lgFurnitureGroup.remove(lgFurnitureGroup.children[0]);
 
-      // Column-aligned bays across central nave (-6.4, -2.2, +2.2, +6.4) & side aisles (-12.3, +12.3)
       const laneX = [-12.3, -6.2, -2.1, 2.1, 6.2, 12.3];
       const zRows = [-11.0, -7.2, -3.4, 0.4, 4.2, 8.0, 11.8, 15.2];
       const slots = [];
@@ -2551,7 +2520,6 @@
         createLeGrandRoundTable(tx, tz, seatsAround);
       }
 
-      // Clean concert/event chair rows strictly inside safe nave & aisle lanes when tables are 0
       if (tablesCount === 0 && guestsCount > 0) {
         const rowX = [-12.6, -7.4, -5.2, -3.0, -1.0, 1.0, 3.0, 5.2, 7.4, 12.6];
         const rowZ = [-11.2, -9.2, -7.2, -5.2, -3.2, -1.2, 0.8, 2.8, 4.8, 6.8, 8.8, 10.8, 12.8];
@@ -2669,12 +2637,13 @@
         `Meer info: https://www.themax.world/zaal/feestzaal-legrand/`,
         `Opmerkingen: ${notes || '-'}`
       ].join('\n');
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=info@themax.world&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-      document.getElementById('gmail-lg-link').href = gmailUrl;
-      document.getElementById('mailto-lg-link').href = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      document.getElementById('mailto-lg-link').href = mailtoUrl;
       document.getElementById('booking-lg-confirm').classList.remove('hidden');
-      document.getElementById('conf-lg-details').textContent = `Offerte voor ${name} (${date}, ${formatEur(grandIncl)} incl. BTW) staat klaar voor info@themax.world.`;
-      window.open(gmailUrl, '_blank', 'noopener');
+      document.getElementById('conf-lg-details').textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, ${formatEur(grandIncl)} incl. BTW) staat klaar om per e-mail te versturen naar info@themax.world.`
+        : `Quote for ${name} (${date}, ${formatEur(grandIncl)} incl. VAT) is ready to send via email to info@themax.world.`;
+      window.location.href = mailtoUrl;
     }
 
     function printQuote() {
