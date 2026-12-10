@@ -159,6 +159,7 @@
       </div>
     </div>
   </section>
+
   <!-- ===================================================================== -->
   <!-- SECTION A: OFFICE UNIT B (7.40m x 5.20m = 38.5 m²)                    -->
   <!-- ===================================================================== -->
@@ -475,6 +476,7 @@
       </div>
     </section>
   </div>
+
   <!-- ===================================================================== -->
   <!-- SECTION B: ZAAL ROYAL (23.75m x 10.50m = 250 m²)                      -->
   <!-- ===================================================================== -->
@@ -484,7 +486,7 @@
         <div class="lg:col-span-8">
           <div class="inline-flex items-center gap-2 border border-[#C19E63] bg-white px-3 py-1 mb-4">
             <span class="w-2 h-2 bg-[#C19E63]"></span>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="royalBadge">Feestzaal Royal • 150 Personen • 250 m² • Franse Barokstijl</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="royalBadge">Feestzaal Royal • 150 Personen • 250 m² (23,75 × 10,50 m)</span>
           </div>
           <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
             <span data-i18n="royalTitle1">Feestzaal Royal — </span>
@@ -677,7 +679,7 @@
     <section id="specs-zaal-royal" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="royalSpecsSub">Franse Barokstijl met Oosterse Invloeden</span>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="royalSpecsSub">Schaal 1/50 • 23,75 m × 10,50 m (250 m²)</span>
           <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="royalSpecsTitle">Kenmerken van Feestzaal Royal</h2>
         </div>
 
@@ -825,7 +827,7 @@
         <div class="lg:col-span-8">
           <div class="inline-flex items-center gap-2 border border-[#C19E63] bg-white px-3 py-1 mb-4">
             <span class="w-2 h-2 bg-[#C19E63]"></span>
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="lgBadge">Feestzaal Le Grand • 1.840 m² • Mezzanine 790 m² • Inkomhal 110 m²</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="lgBadge">Feestzaal Le Grand • 1.840 m² (52,40 × 35,10 m) • Mezzanine 790 m²</span>
           </div>
           <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
             <span data-i18n="lgTitle1">Feestzaal Le Grand — </span>
@@ -1020,7 +1022,7 @@
     <section id="specs-zaal-legrand" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="lgSpecsSub">Mijnsite Heusden-Zolder • 52,40 × 35,10 m (1.840 m²)</span>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="lgSpecsSub">Schaal 1/100 • 52,40 × 35,10 m (1.840 m²)</span>
           <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="lgSpecsTitle">Kenmerken van Feestzaal Le Grand</h2>
         </div>
 
@@ -1170,6 +1172,7 @@
       </div>
     </div>
   </footer>
+
   <!-- THREE.JS 3D SCENES & APP LOGIC (OFFICE UNIT B + ZAAL ROYAL + FEESTZAAL LE GRAND) -->
   <script>
     // --- PRICING CONSTANTS ---
@@ -2029,7 +2032,7 @@
     }
 
     // =====================================================================
-    // 3D ENGINE 2: ZAAL ROYAL (23.75m x 10.50m = 250 m², SCHAAL 1/50)
+    // 3D ENGINE 2: ZAAL ROYAL (23.75m x 10.50m = 250 m², NON-OVERLAPPING)
     // =====================================================================
     const rContainer = document.getElementById('canvas-container-zaal-royal');
     const rScene = new THREE.Scene();
@@ -2061,7 +2064,6 @@
       return pt;
     });
 
-    // Plan dimensions: 23.75m wide (X) x 10.50m deep (Z) = 250 m²
     const R_ROOM_W = 23.75;
     const R_ROOM_D = 10.50;
     const R_ROOM_H = 3.6;
@@ -2089,7 +2091,6 @@
       rScene.add(winGlass);
     });
 
-    // Two plan counters (5.45m and 5.30m wide, 0.60m deep, 4.30m gap, 1.90m from front/bottom wall)
     const rBenchZ = R_ROOM_D / 2 - 1.90 - 0.30;
     const leftBench = new THREE.Mesh(new THREE.BoxGeometry(5.45, 0.78, 0.60), matWood);
     leftBench.position.set(-4.725, 0.39, rBenchZ);
@@ -2108,26 +2109,34 @@
     const matRChairWhite = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.4 });
     const matRCushionBlack = new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.8 });
 
-    const rChairSeatGeo = new THREE.BoxGeometry(0.46, 0.05, 0.44);
-    const rChairBackGeo = new THREE.BoxGeometry(0.42, 0.44, 0.04);
-    const rChairLegGeo = new THREE.BoxGeometry(0.04, 0.44, 0.04);
-    const rTableClothGeo = new THREE.CylinderGeometry(0.82, 0.85, 0.05, 20);
-    const rTableGoldGeo = new THREE.CylinderGeometry(0.18, 0.22, 0.03, 14);
+    // Compact table & chair footprint so tables with 10 chairs never overlap (chair ring radius = 0.94m)
+    const rChairSeatGeo = new THREE.BoxGeometry(0.42, 0.05, 0.40);
+    const rChairBackGeo = new THREE.BoxGeometry(0.38, 0.40, 0.036);
+    const rChairLegGeo = new THREE.BoxGeometry(0.036, 0.40, 0.036);
+    const rTableClothGeo = new THREE.CylinderGeometry(0.72, 0.75, 0.05, 20);
+    const rTableGoldGeo = new THREE.CylinderGeometry(0.16, 0.20, 0.03, 14);
+
+    const R_MIN_X = -R_ROOM_W / 2 + 1.25;
+    const R_MAX_X = R_ROOM_W / 2 - 1.25;
+    const R_MIN_Z = -R_ROOM_D / 2 + 1.25;
+    const R_MAX_Z = rBenchZ - 1.25;
 
     function createRoyalChairMesh(x, z, lookAtX, lookAtZ) {
+      const cx = THREE.MathUtils.clamp(x, -R_ROOM_W / 2 + 0.35, R_ROOM_W / 2 - 0.35);
+      const cz = THREE.MathUtils.clamp(z, -R_ROOM_D / 2 + 0.35, rBenchZ - 0.55);
       const g = new THREE.Group();
       const seat = new THREE.Mesh(rChairSeatGeo, matRCushionBlack);
-      seat.position.y = 0.45;
+      seat.position.y = 0.44;
       g.add(seat);
       const back = new THREE.Mesh(rChairBackGeo, matRChairWhite);
-      back.position.set(0, 0.68, -0.20);
+      back.position.set(0, 0.65, -0.18);
       g.add(back);
-      [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].forEach(([lx, lz]) => {
+      [[-0.16, -0.16], [0.16, -0.16], [-0.16, 0.16], [0.16, 0.16]].forEach(([lx, lz]) => {
         const leg = new THREE.Mesh(rChairLegGeo, matRChairWhite);
-        leg.position.set(lx, 0.22, lz);
+        leg.position.set(lx, 0.20, lz);
         g.add(leg);
       });
-      g.position.set(x, 0, z);
+      g.position.set(cx, 0, cz);
       g.lookAt(lookAtX, 0, lookAtZ);
       return g;
     }
@@ -2146,8 +2155,8 @@
       const actualSeats = Math.max(0, Math.min(10, seatsCount));
       for (let i = 0; i < actualSeats; i++) {
         const angle = (i / actualSeats) * Math.PI * 2;
-        const cx = THREE.MathUtils.clamp(x + Math.cos(angle) * 1.06, -R_ROOM_W / 2 + 0.45, R_ROOM_W / 2 - 0.45);
-        const cz = THREE.MathUtils.clamp(z + Math.sin(angle) * 1.06, -R_ROOM_D / 2 + 0.45, rBenchZ - 0.65);
+        const cx = x + Math.cos(angle) * 0.94;
+        const cz = z + Math.sin(angle) * 0.94;
         rFurnitureGroup.add(createRoyalChairMesh(cx, cz, x, z));
       }
     }
@@ -2177,29 +2186,38 @@
     let rActivePreset = 'banquet';
     function rebuildRoyalFurniture(chairsCount, tablesCount, mode) {
       while (rFurnitureGroup.children.length > 0) rFurnitureGroup.remove(rFurnitureGroup.children[0]);
-      const cols = Math.max(1, Math.min(6, Math.ceil(Math.sqrt(Math.max(1, tablesCount) * 1.6))));
-      const rows = Math.max(1, Math.ceil(tablesCount / cols));
+
+      // 6 columns x 3 rows = 18 spaced slots (min center-to-center spacing >= 3.2m X and >= 3.1m Z, larger than 2.3m chair diameter)
+      const xSlots = [-9.2, -5.5, -1.85, 1.85, 5.5, 9.2];
+      const zSlots = [-3.1, 0.0, 2.65];
+      const slots = [];
+      zSlots.forEach(z => {
+        xSlots.forEach(x => {
+          if (x >= R_MIN_X && x <= R_MAX_X && z >= R_MIN_Z && z <= R_MAX_Z) {
+            slots.push([x, z]);
+          }
+        });
+      });
+
+      const actualTables = Math.min(tablesCount, slots.length);
       let rem = chairsCount;
-      for (let t = 0; t < tablesCount; t++) {
-        const r = Math.floor(t / cols);
-        const c = t % cols;
-        const tx = -9.2 + ((c + 0.5) * 18.4) / cols;
-        const tz = -2.8 + ((r + 0.5) * 4.4) / rows;
-        const s = rem > 0 ? Math.min(10, Math.ceil(rem / (tablesCount - t))) : 0;
+      for (let t = 0; t < actualTables; t++) {
+        const [tx, tz] = slots[t];
+        const s = rem > 0 ? Math.min(10, Math.ceil(rem / (actualTables - t))) : 0;
         rem = Math.max(0, rem - s);
         createRoyalRoundTable(tx, tz, s);
       }
       for (let extra = 0; extra < rem; extra++) {
-        const ex = -9.0 + ((extra * 0.7) % 18.0);
-        const ez = 2.6;
+        const ex = -9.0 + ((extra * 0.65) % 18.0);
+        const ez = 2.75;
         rFurnitureGroup.add(createRoyalChairMesh(ex, ez, ex, -4));
       }
 
       document.getElementById('hud-r-guests').textContent = chairsCount;
-      document.getElementById('hud-r-tables').textContent = tablesCount;
+      document.getElementById('hud-r-tables').textContent = actualTables;
       document.getElementById('hud-r-sqm-pp').textContent = (250 / Math.max(chairsCount, 1)).toFixed(1);
       document.getElementById('val-r-chairs').textContent = chairsCount;
-      document.getElementById('val-r-tables').textContent = tablesCount;
+      document.getElementById('val-r-tables').textContent = actualTables;
       if (document.getElementById('book-r-guests')) document.getElementById('book-r-guests').value = chairsCount;
       updateRoyalSummaryText();
     }
@@ -2317,7 +2335,7 @@
     }
 
     // =====================================================================
-    // 3D ENGINE 3: FEESTZAAL LE GRAND (52.40m x 35.10m = 1.840 m², SCHAAL 1/100)
+    // 3D ENGINE 3: FEESTZAAL LE GRAND (52.40m x 35.10m = 1.840 m²)
     // =====================================================================
     const lgContainer = document.getElementById('canvas-container-zaal-legrand');
     const lgScene = new THREE.Scene();
@@ -2343,10 +2361,9 @@
     lgSunLight.position.set(-22, 32, -20);
     lgScene.add(lgSunLight);
 
-    // Plan scale: 52.40m length (Z) x 35.10m width (X) = 1,839.24 m² (~1,840 m²), scaled 0.72x for 3D scene
     const LG_SCALE = 0.72;
-    const LG_W = 35.10 * LG_SCALE; // ~25.27m
-    const LG_D = 52.40 * LG_SCALE; // ~37.73m
+    const LG_W = 35.10 * LG_SCALE;
+    const LG_D = 52.40 * LG_SCALE;
     const LG_NAVE_H = 8.4;
     const LG_AISLE_H = 4.4;
     const LG_PILLAR_X = 7.6;
@@ -2364,7 +2381,6 @@
     lgGrid.scale.x = LG_W / LG_D;
     lgScene.add(lgGrid);
 
-    // Basilica structural steel columns/pillars along both sides of the central nave
     const pillarZPositions = [-13.5, -8.5, -3.5, 1.5, 6.5, 11.5, 15.0];
     const pillarGeo = new THREE.BoxGeometry(0.42, LG_NAVE_H, 0.42);
     const naveBeamGeo = new THREE.BoxGeometry(0.32, 0.34, LG_D - 2.4);
@@ -2411,7 +2427,6 @@
     const lgTableTopGeo = new THREE.CylinderGeometry(0.76, 0.78, 0.05, 18);
     const lgTableBaseGeo = new THREE.CylinderGeometry(0.12, 0.24, 0.72, 12);
 
-    // Plan bounds: stage is at X = 4.00m + 3.00m (center of 6.00m width), Z = -LG_D/2 + 11.45m*SCALE + 4.5m*SCALE
     const stageCenterZ = -LG_D / 2 + (11.45 + 4.5) * LG_SCALE;
     const LG_MIN_Z = stageCenterZ + 4.5 * LG_SCALE + 0.9;
     const LG_MAX_Z = LG_D / 2 - 4.80 * LG_SCALE - 1.1;
@@ -2468,7 +2483,6 @@
     function updateLeGrandEquipment() {
       while (lgEquipmentGroup.children.length > 0) lgEquipmentGroup.remove(lgEquipmentGroup.children[0]);
 
-      // Podium: 6.00m wide (X) x 9.00m deep (Z) = 54 m² per plan, placed at 4.00m from left, 11.45m from top
       if (document.getElementById('toggle-lg-stage').checked) {
         const stW = 6.0 * LG_SCALE;
         const stD = 9.0 * LG_SCALE;
@@ -2490,7 +2504,6 @@
         });
       }
 
-      // Lower 4.80m deep Bar & Keuken zone + upper Inkomhal (110 m²)
       if (document.getElementById('toggle-lg-bar').checked) {
         const lowerDepth = 4.80 * LG_SCALE;
         const barCounter = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.05, 1.1), matWood);
@@ -2506,7 +2519,6 @@
         lgEquipmentGroup.add(drape);
       }
 
-      // Mezzanine +1: 47.40m x 22.10m = 790.0 m² per plan
       if (document.getElementById('toggle-lg-mezzanine').checked) {
         const mezzW = 22.10 * LG_SCALE;
         const mezzD = 47.40 * LG_SCALE;
