@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE MAX — Office Unit B, Zaal Royal, Feestzaal Le Grand &amp; Lavandi | 3D Venue Planner</title>
+  <title>THE MAX — Office Unit B, Zaal Royal, Feestzaal Le Grand, Lavandi &amp; Auditorium | 3D Venue Planner</title>
   <link rel="icon" href="logo.png.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,17 +114,20 @@
 
       <!-- CLICKABLE SPACE SECTION SWITCHER -->
       <nav class="flex flex-wrap items-center gap-1.5 no-print" aria-label="Space Sections">
-        <button type="button" onclick="selectSpaceSection('office-b')" id="nav-btn-office-b" class="space-name-btn active px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('office-b')" id="nav-btn-office-b" class="space-name-btn active px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] cursor-pointer">
           Office Unit B
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="nav-btn-zaal-royal" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="nav-btn-zaal-royal" class="space-name-btn px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] cursor-pointer">
           Zaal Royal
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="nav-btn-zaal-legrand" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
-          Feestzaal Le Grand
+        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="nav-btn-zaal-legrand" class="space-name-btn px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+          Le Grand
         </button>
-        <button type="button" onclick="selectSpaceSection('lavandi')" id="nav-btn-lavandi" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
-          Lavandi &amp; Orangerie
+        <button type="button" onclick="selectSpaceSection('lavandi')" id="nav-btn-lavandi" class="space-name-btn px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+          Lavandi
+        </button>
+        <button type="button" onclick="selectSpaceSection('auditorium')" id="nav-btn-auditorium" class="space-name-btn px-2.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+          Auditorium
         </button>
       </nav>
 
@@ -150,22 +153,25 @@
         <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="ml-2 text-[#C19E63] hover:text-[#111111] underline underline-offset-4 transition" data-i18n="moreInfoLink">Meer info op themax.world →</a>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="selectSpaceSection('office-b')" id="banner-btn-office-b" class="space-name-btn active px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('office-b')" id="banner-btn-office-b" class="space-name-btn active px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
           Office Unit B • 38,5 m² • €100
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="banner-btn-zaal-royal" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('zaal-royal')" id="banner-btn-zaal-royal" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
           Zaal Royal • 250 m² • €830
         </button>
-        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="banner-btn-zaal-legrand" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
+        <button type="button" onclick="selectSpaceSection('zaal-legrand')" id="banner-btn-zaal-legrand" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
           Le Grand • 1.840 m² • €5.750
         </button>
-        <button type="button" onclick="selectSpaceSection('lavandi')" id="banner-btn-lavandi" class="space-name-btn px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer">
-          Lavandi + Wintertuin + Orangerie • €1.000
+        <button type="button" onclick="selectSpaceSection('lavandi')" id="banner-btn-lavandi" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
+          Lavandi • €1.000
+        </button>
+        <button type="button" onclick="selectSpaceSection('auditorium')" id="banner-btn-auditorium" class="space-name-btn px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer">
+          Auditorium • 176 Pax • 260 m² • €930
         </button>
       </div>
     </div>
   </section>
-<!-- ===================================================================== -->
+  <!-- ===================================================================== -->
   <!-- SECTION A: OFFICE UNIT B (7.40m x 5.20m = 38.5 m²)                    -->
   <!-- ===================================================================== -->
   <div id="section-office-b" class="space-section">
@@ -348,6 +354,7 @@
       </div>
     </section>
 
+    <!-- ARCHITECTURAL DETAILS & SPECIFICATIONS — OFFICE UNIT B -->
     <section id="specs-office-b" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-8">
@@ -380,6 +387,7 @@
       </div>
     </section>
 
+    <!-- BOOKING & LIVE QUOTE SECTION — OFFICE UNIT B -->
     <section id="booking-office-b" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div class="lg:col-span-7">
@@ -1485,15 +1493,338 @@
     </section>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- SECTION E: AUDITORIUM (176 PAX • 260 m² • €930,00 EXCL. ALL-IN)       -->
+  <!-- ===================================================================== -->
+  <div id="section-auditorium" class="space-section hidden">
+    <section class="border-b border-neutral-200 bg-[#FAF9F6]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 border border-[#C19E63] bg-white px-3 py-1 mb-4">
+            <span class="w-2 h-2 bg-[#C19E63]"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]" data-i18n="audBadge">Auditorium • Capaciteit 176 • Grootte 260 m² • Schrijftafeltjes &amp; Projectie</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extralight tracking-tight text-[#111111] uppercase leading-tight">
+            <span data-i18n="audTitle1">Auditorium — </span>
+            <span class="font-bold text-[#C19E63] block sm:inline" data-i18n="audTitle2">Presentaties, Seminaries &amp; Lezingen</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed" data-i18n="audDesc">
+            Professioneel auditorium met 176 zitplaatsen en 260 m² oppervlakte, uitgerust met oplopende rijen, opklapbare schrijftafeltjes, verhoogd podium met breed projectiescherm en spreekgestoelte, houten lattenwanden, geluidsinstallatie, microfoons, projectoren, WiFi en technische regiekamer achter glas.
+          </p>
+          <div class="mt-5">
+            <a href="https://www.themax.world/zaal/auditorium/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-[#111111] bg-white hover:bg-[#111111] hover:text-white text-[#111111] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-2.5 transition" data-i18n="audMoreInfoBtn">
+              Meer info op themax.world/zaal/auditorium ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white border-2 border-[#C19E63] p-6 shadow-sm">
+          <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 block" data-i18n="audRateLabel">Zaal - Auditorium - All-in</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-3xl sm:text-4xl font-bold text-[#111111]">€930</span>
+                <span class="text-xs font-semibold text-[#C19E63]">(€1.125,30 incl.)</span>
+              </div>
+            </div>
+            <div class="w-10 h-10 border-2 border-[#C19E63] flex items-center justify-center text-[#C19E63] font-bold text-xs">
+              MAX
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2 text-xs text-neutral-700">
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#C19E63] font-bold">✓</span>
+              <span class="font-semibold text-[#111111]" data-i18n="audCapLine">Capaciteit: 176 zitplaatsen • Grootte: 260 m²</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#C19E63] font-bold">✓</span>
+              <span data-i18n="audTechLine">Podium, breed projectiescherm, AV-regie &amp; WiFi</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#C19E63] font-bold">✓</span>
+              <span data-i18n="audOptLine">Opties: Mobiele podium €100 excl. • Technieker €70/u excl.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner-auditorium" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="plannerSub">Interactieve 3D Visualisatie</span>
+          <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="audPlannerTitle">Configureer het Auditorium in 3D</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs no-print">
+          <button type="button" onclick="setAuditoriumCameraView('perspective')" id="cam-aud-perspective" class="btn-outline-black active px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="cam3d">3D Overzicht</button>
+          <button type="button" onclick="setAuditoriumCameraView('top')" id="cam-aud-top" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camTop">Plattegrond (2D)</button>
+          <button type="button" onclick="setAuditoriumCameraView('eye')" id="cam-aud-eye" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="camEye">Ooghoogte POV</button>
+          <button type="button" onclick="toggleAuditoriumLighting()" id="btn-aud-light" class="btn-outline-black px-3.5 py-2 uppercase tracking-wider font-medium" data-i18n="lightDay">☀ Daglicht</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 relative">
+          <div id="canvas-container-auditorium" class="webgl-canvas-box">
+            <div class="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur border border-[#C19E63] px-4 py-3 shadow-sm pointer-events-none">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500" data-i18n="hudCapLabel">Huidige Capaciteit</div>
+              <div class="flex items-baseline gap-4 mt-1">
+                <div>
+                  <span id="hud-aud-guests" class="text-2xl font-bold text-[#111111]">176</span>
+                  <span class="text-xs text-neutral-600 ml-1" data-i18n="hudGuests">personen</span>
+                </div>
+                <div class="h-4 w-[1px] bg-neutral-300"></div>
+                <div>
+                  <span id="hud-aud-desks" class="text-lg font-semibold text-[#C19E63]">176</span>
+                  <span class="text-xs text-neutral-600 ml-1" data-i18n="hudDesks">schrijftafeltjes</span>
+                </div>
+                <div class="h-4 w-[1px] bg-neutral-300"></div>
+                <div class="text-xs text-neutral-600">
+                  <span id="hud-aud-sqm-pp">1.5</span> m² / p.p.
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute bottom-4 left-4 z-10 bg-[#111111]/90 text-white px-3.5 py-2 text-[11px] tracking-wider uppercase pointer-events-none">
+              Auditorium • Capaciteit 176 • Grootte 260 m² • Scherm &amp; Podium
+            </div>
+
+            <div class="absolute bottom-4 right-4 z-10 bg-white/90 border border-neutral-300 px-3 py-1.5 text-[10px] uppercase tracking-wider text-neutral-600 pointer-events-none no-print" data-i18n="controlsHint">
+              Sleep om te draaien • Scroll om te zoomen
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-[#FAF9F6] border border-neutral-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-5">
+              <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-2.5" data-i18n="step1">1. Kies Zaalopstelling</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="applyAuditoriumPreset('full')" id="preset-aud-full" class="btn-gold-tab active py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preAudFull">Volledig Auditorium</div>
+                  <div class="text-[10px] opacity-80">176 plaatsen • Schrijftafels</div>
+                </button>
+                <button type="button" onclick="applyAuditoriumPreset('seminary')" id="preset-aud-seminary" class="btn-gold-tab py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preAudSem">Seminarie / Workshop</div>
+                  <div class="text-[10px] opacity-80">120 plaatsen • Schrijftafels</div>
+                </button>
+                <button type="button" onclick="applyAuditoriumPreset('keynote')" id="preset-aud-keynote" class="btn-gold-tab py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preAudKey">Keynote / Congres</div>
+                  <div class="text-[10px] opacity-80">176 plaatsen • Podium &amp; AV</div>
+                </button>
+                <button type="button" onclick="applyAuditoriumPreset('panel')" id="preset-aud-panel" class="btn-gold-tab py-2.5 px-3 text-left">
+                  <div class="font-semibold" data-i18n="preAudPanel">Panel / Debat</div>
+                  <div class="text-[10px] opacity-80">96 plaatsen • Podium</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-5 border-t border-neutral-200 pt-4">
+              <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-2.5" data-i18n="step2">2. Aantal Zitplaatsen Aanpassen</label>
+
+              <div class="mb-3">
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium" data-i18n="lblAudSeats">Auditorium Stoelen (Max 176)</span>
+                  <span id="val-aud-chairs" class="font-bold text-[#C19E63]">176</span>
+                </div>
+                <input type="range" id="slider-aud-chairs" min="16" max="176" step="8" value="176" oninput="customAuditoriumAdjust()" class="w-full cursor-pointer">
+              </div>
+
+              <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63] text-xs">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="toggle-aud-tablets" checked onchange="customAuditoriumAdjust()" class="accent-[#C19E63] w-4 h-4">
+                  <span class="font-medium" data-i18n="lblAudTablets">Opklapbare Schrijftafeltjes</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+              </label>
+            </div>
+
+            <div class="border-t border-neutral-200 pt-4">
+              <label class="block text-xs font-bold uppercase tracking-[0.18em] text-[#111111] mb-2.5" data-i18n="step3">3. Voorzieningen &amp; 2026 Opties</label>
+              <div class="space-y-2 text-xs">
+                <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="toggle-aud-stage" checked onchange="updateAuditoriumEquipment()" class="accent-[#C19E63] w-4 h-4">
+                    <span class="font-medium" data-i18n="eqAudStage">Podium, Projectiescherm &amp; Regie</span>
+                  </div>
+                  <span class="text-[10px] font-bold uppercase text-[#C19E63]" data-i18n="eqIncluded">Inbegrepen</span>
+                </label>
+
+                <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="toggle-aud-mobile-stage" onchange="updateAuditoriumEquipment(); updateAuditoriumQuote();" class="accent-[#C19E63] w-4 h-4">
+                    <span class="font-medium" data-i18n="eqAudMobile">Mobiele podium (uitbreiding)</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#111111]">+€100</span>
+                </label>
+
+                <label class="flex items-center justify-between p-2 bg-white border border-neutral-200 cursor-pointer hover:border-[#C19E63]">
+                  <div class="flex items-center gap-2">
+                    <input type="checkbox" id="toggle-aud-tech" onchange="updateAuditoriumQuote();" class="accent-[#C19E63] w-4 h-4">
+                    <span class="font-medium" data-i18n="eqAudTech">Personeel - Technieker</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#111111]">+€70</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-neutral-200">
+            <a href="#booking-auditorium" class="block w-full text-center gold-bg text-white text-xs font-bold uppercase tracking-[0.18em] py-3.5 transition" data-i18n="useSetupBtn">
+              Gebruik Deze Opstelling voor Boeking
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs-auditorium" class="border-t border-b border-neutral-200 bg-[#FAF9F6] py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="audSpecsSub">Capaciteit 176 • Grootte 260 m²</span>
+          <h2 class="text-2xl font-light uppercase tracking-wide text-[#111111] mt-1" data-i18n="audSpecsTitle">Kenmerken van het Auditorium</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">Capaciteit &amp; Grootte</div>
+            <div class="text-xl font-semibold text-[#111111]">176 Pax • 260 m²</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Oplopende rijen met 176 comfortabele zetels en opklapbare schrijftafeltjes op een vloeroppervlakte van 260 m².</p>
+          </div>
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">Podium &amp; Projectie</div>
+            <div class="text-xl font-semibold text-[#111111]">Breed Scherm &amp; Podium</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Verhoogd podium met traptoegang, breed projectiescherm, spreekgestoelte en sta-tafel.</p>
+          </div>
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">Audio, Licht &amp; Regie</div>
+            <div class="text-xl font-semibold text-[#111111]">Regiekamer &amp; AV</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Plafondprojectoren, luidsprekers, microfoons, WiFi en aparte technische regiekamer met zicht op de zaal.</p>
+          </div>
+          <div class="bg-white border border-neutral-200 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#C19E63] mb-2">2026 Tarief Auditorium</div>
+            <div class="text-xl font-semibold text-[#111111]">€930 / €1.125,30</div>
+            <p class="text-xs text-neutral-600 mt-2 leading-relaxed">Zaal - Auditorium - All-in: €930,00 excl. BTW (€1.125,30 incl. BTW) volgens prijslijst 2026.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking-auditorium" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="bookSub">Direct Reserveren</span>
+          <h2 class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-[#111111] mt-1 mb-2" data-i18n="audBookTitle">Boek het Auditorium</h2>
+          <p class="text-xs text-neutral-500 mb-6" data-i18n="bookMailHint">Bij het verzenden opent uw e-mailapp direct met uw volledige offerte en 3D-opstelling gericht aan info@themax.world.</p>
+
+          <form id="booking-form-auditorium" onsubmit="submitAuditoriumBooking(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fDate">Gewenste Eventdatum *</label>
+                <input type="date" id="book-aud-date" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fAudGuests">Aantal Gasten (Max 176)</label>
+                <input type="number" id="book-aud-guests" min="1" max="176" value="176" oninput="syncAuditoriumGuestsFromForm(this.value)" required class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fName">Naam / Bedrijfsnaam *</label>
+                <input type="text" id="book-aud-name" required placeholder="Bijv. Krautz-Temax" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fEmail">E-mailadres *</label>
+                <input type="email" id="book-aud-email" required placeholder="naam@bedrijf.be" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" data-i18n="fNotes">Opmerkingen voor onze opbouwploeg</label>
+              <textarea id="book-aud-notes" rows="3" placeholder="Bijv. presentatieformaat, microfoons, regieondersteuning of pauzecatering..." class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#C19E63]"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="gold-bg text-white text-xs font-bold uppercase tracking-[0.2em] px-8 py-4 transition" data-i18n="fSubmit">
+                Aanvraag Versturen via E-mail
+              </button>
+              <button type="button" onclick="printQuote()" class="btn-outline-black text-xs font-bold uppercase tracking-[0.18em] px-6 py-4" data-i18n="fPrint">
+                🖨 Offerte Afdrukken
+              </button>
+            </div>
+          </form>
+
+          <div id="booking-aud-confirm" class="hidden mt-6 border-2 border-[#C19E63] bg-[#FAF9F6] p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#C19E63]" data-i18n="confBadge">Offerte Klaar voor Verzending</div>
+            <h3 class="text-lg font-semibold text-[#111111] mt-1" data-i18n="confTitle">Uw e-mailapp is geopend voor info@themax.world</h3>
+            <p id="conf-aud-details" class="text-xs text-neutral-700 mt-2 leading-relaxed"></p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a id="mailto-aud-link" href="#" class="inline-block gold-bg text-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider transition" data-i18n="openMailClient">
+                Open E-mail Opnieuw
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div id="printable-quote-aud" class="border-2 border-[#111111] bg-white p-6 sm:p-8">
+            <div class="flex items-center justify-between border-b border-neutral-200 pb-4">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#111111]" data-i18n="sumTitle">Offerte &amp; 3D Opstelling</span>
+              <span class="text-xs font-bold text-[#C19E63]">AUDITORIUM</span>
+            </div>
+
+            <div class="py-4 space-y-2.5 text-xs border-b border-neutral-200">
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="sumRef">Ontvanger:</span>
+                <span class="font-semibold">info@themax.world</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="sumLayout">Gekozen opstelling:</span>
+                <span id="sum-aud-layout" class="font-semibold uppercase">Volledig Auditorium</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="sumSeats">Zitplaatsen &amp; tafeltjes:</span>
+                <span id="sum-aud-seats" class="font-semibold">176 stoelen • 176 tafeltjes</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="audBaseLine">Zaal - Auditorium - All-in:</span>
+                <span id="sum-aud-base" class="font-semibold">€930,00 excl.</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500" data-i18n="lgExtrasLine">Opties:</span>
+                <span id="sum-aud-extras" class="font-semibold text-right">€0,00 excl.</span>
+              </div>
+            </div>
+
+            <div class="pt-4 space-y-1">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs uppercase tracking-[0.15em] text-neutral-500" data-i18n="sumExclLabel">Totaal Excl. BTW</span>
+                <span id="sum-aud-price-excl" class="text-lg font-bold text-[#111111]">€930,00</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-1">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-[0.18em] block" data-i18n="lgSumTotal">Totaal Incl. BTW</span>
+                  <span class="text-[11px] text-neutral-500" data-i18n="lgSumVat">Prijslijst The Max Eventcenter 2026</span>
+                </div>
+                <div id="sum-aud-price-incl" class="text-3xl font-bold text-[#C19E63]">€1.125,30</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- FOOTER -->
   <footer class="bg-[#111111] text-white py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <img src="logo.png.jpeg" alt="THE MAX Logo" class="w-10 h-10 object-contain border border-[#C19E63] bg-white" />
-        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Unit B, Royal, Le Grand &amp; Lavandi • info@themax.world</span>
+        <span class="text-xs tracking-[0.2em] uppercase text-neutral-400">THE MAX — Unit B, Royal, Le Grand, Lavandi &amp; Auditorium • info@themax.world</span>
       </div>
       <div class="text-xs text-neutral-400 flex flex-wrap items-center gap-3">
-        <span>Unit B €100 • Royal €830 • Le Grand €5.750 • Lavandi €1.000 excl.</span>
+        <span>Unit B €100 • Royal €830 • Le Grand €5.750 • Lavandi €1.000 • Auditorium €930 excl.</span>
         <a href="https://www.themax.world/" target="_blank" rel="noopener noreferrer" class="text-[#C19E63] hover:text-white underline underline-offset-4 transition">
           https://www.themax.world/
         </a>
@@ -1534,6 +1865,13 @@
     const RATE_LAVANDI_VEST_EXCL = 150.00;
     const RATE_LAVANDI_VEST_INCL = 181.50;
 
+    const RATE_AUDITORIUM_EXCL = 930.00;
+    const RATE_AUDITORIUM_INCL = 1125.30;
+    const RATE_AUDITORIUM_MOBILE_STAGE_EXCL = 100.00;
+    const RATE_AUDITORIUM_MOBILE_STAGE_INCL = 121.00;
+    const RATE_AUDITORIUM_TECH_EXCL = 70.00;
+    const RATE_AUDITORIUM_TECH_INCL = 84.70;
+
     // --- TRANSLATIONS (NL / EN) ---
     let currentLang = 'nl';
     let activeSpace = 'office-b';
@@ -1546,10 +1884,12 @@
         moreInfoLink: "Meer info op themax.world →",
         royalMoreInfoBtn: "Meer info op themax.world ↗",
         lgMoreInfoBtn: "Meer info op themax.world/zaal/feestzaal-legrand ↗",
+        audMoreInfoBtn: "Meer info op themax.world/zaal/auditorium ↗",
         ctaBookShort: "Boek Nu — €100",
         ctaRoyalShort: "Zaal Royal — €830",
         ctaLeGrandShort: "Le Grand — €5.750",
         ctaLavandiShort: "Lavandi — €1.000",
+        ctaAudShort: "Auditorium — €930",
         heroBadge: "Office Unit B • 38.5 m² • Direct Beschikbaar",
         heroTitle1: "Professionele Vergader- & ",
         heroTitle2: "Werkruimte op Maat",
@@ -1569,6 +1909,7 @@
         hudCapLabel: "Huidige Capaciteit",
         hudGuests: "personen",
         hudTables: "tafels",
+        hudDesks: "schrijftafeltjes",
         controlsHint: "Sleep om te draaien • Scroll om te zoomen",
         step1: "1. Kies Opstelling",
         preBoard: "Boardroom",
@@ -1605,6 +1946,7 @@
         fRoyalGuests: "Aantal Gasten (Max 150)",
         fLgGuests: "Aantal Gasten (Max 1.500)",
         fLavGuests: "Aantal Gasten (Max 220)",
+        fAudGuests: "Aantal Gasten (Max 176)",
         fName: "Naam / Bedrijfsnaam *",
         fEmail: "E-mailadres *",
         fNotes: "Opmerkingen voor onze opbouwploeg",
@@ -1722,7 +2064,30 @@
         lavSpecsTitle: "Afmetingen & Zones",
         lavBookTitle: "Boek Lavandi, Wintertuin & Orangerie",
         lavBaseLine: "Zaal - Terras Lavandi - All-in:",
-        lavExtrasLine: "Meubilair, Vestiaire & Catering:"
+        lavExtrasLine: "Meubilair, Vestiaire & Catering:",
+
+        audBadge: "Auditorium • Capaciteit 176 • Grootte 260 m² • Schrijftafeltjes & Projectie",
+        audTitle1: "Auditorium — ",
+        audTitle2: "Presentaties, Seminaries & Lezingen",
+        audDesc: "Professioneel auditorium met 176 zitplaatsen en 260 m² oppervlakte, uitgerust met oplopende rijen, opklapbare schrijftafeltjes, verhoogd podium met breed projectiescherm en spreekgestoelte, houten lattenwanden, geluidsinstallatie, microfoons, projectoren, WiFi en technische regiekamer achter glas.",
+        audRateLabel: "Zaal - Auditorium - All-in",
+        audCapLine: "Capaciteit: 176 zitplaatsen • Grootte: 260 m²",
+        audTechLine: "Podium, breed projectiescherm, AV-regie & WiFi",
+        audOptLine: "Opties: Mobiele podium €100 excl. • Technieker €70/u excl.",
+        audPlannerTitle: "Configureer het Auditorium in 3D",
+        preAudFull: "Volledig Auditorium",
+        preAudSem: "Seminarie / Workshop",
+        preAudKey: "Keynote / Congres",
+        preAudPanel: "Panel / Debat",
+        lblAudSeats: "Auditorium Stoelen (Max 176)",
+        lblAudTablets: "Opklapbare Schrijftafeltjes",
+        eqAudStage: "Podium, Projectiescherm & Regie",
+        eqAudMobile: "Mobiele podium (uitbreiding)",
+        eqAudTech: "Personeel - Technieker",
+        audSpecsSub: "Capaciteit 176 • Grootte 260 m²",
+        audSpecsTitle: "Kenmerken van het Auditorium",
+        audBookTitle: "Boek het Auditorium",
+        audBaseLine: "Zaal - Auditorium - All-in:"
       },
       en: {
         brandSub: "Flex Space & Banquet Halls",
@@ -1730,10 +2095,12 @@
         moreInfoLink: "More info at themax.world →",
         royalMoreInfoBtn: "More info at themax.world ↗",
         lgMoreInfoBtn: "More info at themax.world/zaal/feestzaal-legrand ↗",
+        audMoreInfoBtn: "More info at themax.world/zaal/auditorium ↗",
         ctaBookShort: "Book Now — €100",
         ctaRoyalShort: "Zaal Royal — €830",
         ctaLeGrandShort: "Le Grand — €5,750",
         ctaLavandiShort: "Lavandi — €1,000",
+        ctaAudShort: "Auditorium — €930",
         heroBadge: "Office Unit B • 38.5 m² • Available Now",
         heroTitle1: "Tailored Executive Meeting & ",
         heroTitle2: "Workspace",
@@ -1753,6 +2120,7 @@
         hudCapLabel: "Current Capacity",
         hudGuests: "guests",
         hudTables: "tables",
+        hudDesks: "writing tablets",
         controlsHint: "Drag to orbit • Scroll to zoom",
         step1: "1. Choose Layout Preset",
         preBoard: "Boardroom",
@@ -1789,6 +2157,7 @@
         fRoyalGuests: "Guest Count (Max 150)",
         fLgGuests: "Guest Count (Max 1,500)",
         fLavGuests: "Guest Count (Max 220)",
+        fAudGuests: "Guest Count (Max 176)",
         fName: "Name / Company *",
         fEmail: "Email Address *",
         fNotes: "Setup notes for our team",
@@ -1906,7 +2275,30 @@
         lavSpecsTitle: "Dimensions & Zones",
         lavBookTitle: "Book Lavandi, Wintertuin & Orangerie",
         lavBaseLine: "Zaal - Terras Lavandi - All-in:",
-        lavExtrasLine: "Furniture, Cloakroom & Catering:"
+        lavExtrasLine: "Furniture, Cloakroom & Catering:",
+
+        audBadge: "Auditorium • Capacity 176 • Area 260 m² • Writing Tablets & Projection",
+        audTitle1: "Auditorium — ",
+        audTitle2: "Presentations, Seminars & Lectures",
+        audDesc: "Professional 176-seat auditorium spanning 260 m², featuring tiered seating rows with fold-out writing tablets, raised stage with wide projection screen and lectern, acoustic wood-slatted walls, sound system, microphones, overhead projectors, WiFi, and glass-fronted AV control booth.",
+        audRateLabel: "Zaal - Auditorium - All-in",
+        audCapLine: "Capacity: 176 seats • Area: 260 m²",
+        audTechLine: "Stage, wide projection screen, AV booth & WiFi",
+        audOptLine: "Options: Mobile stage €100 excl. • Technician €70/hr excl.",
+        audPlannerTitle: "Configure the Auditorium in 3D",
+        preAudFull: "Full Auditorium",
+        preAudSem: "Seminar / Workshop",
+        preAudKey: "Keynote / Congress",
+        preAudPanel: "Panel / Debate",
+        lblAudSeats: "Auditorium Seats (Max 176)",
+        lblAudTablets: "Fold-out Writing Tablets",
+        eqAudStage: "Stage, Projection Screen & Control Room",
+        eqAudMobile: "Mobile stage (extension)",
+        eqAudTech: "Staff - Technician",
+        audSpecsSub: "Capacity 176 • Area 260 m²",
+        audSpecsTitle: "Auditorium Features",
+        audBookTitle: "Book the Auditorium",
+        audBaseLine: "Zaal - Auditorium - All-in:"
       }
     };
 
@@ -1943,6 +2335,13 @@
         lavCamera.updateProjectionMatrix();
         lavRenderer.setSize(w, h);
         lavRenderer.render(lavScene, lavCamera);
+      } else if (activeSpace === 'auditorium' && audContainer && audRenderer && audCamera) {
+        const w = audContainer.clientWidth || 720;
+        const h = audContainer.clientHeight || 540;
+        audCamera.aspect = w / h;
+        audCamera.updateProjectionMatrix();
+        audRenderer.setSize(w, h);
+        audRenderer.render(audScene, audCamera);
       }
     }
 
@@ -1950,14 +2349,16 @@
       if (spaceKey === 'zaal-royal') activeSpace = 'zaal-royal';
       else if (spaceKey === 'zaal-legrand') activeSpace = 'zaal-legrand';
       else if (spaceKey === 'lavandi') activeSpace = 'lavandi';
+      else if (spaceKey === 'auditorium') activeSpace = 'auditorium';
       else activeSpace = 'office-b';
 
       document.getElementById('section-office-b').classList.toggle('hidden', activeSpace !== 'office-b');
       document.getElementById('section-zaal-royal').classList.toggle('hidden', activeSpace !== 'zaal-royal');
       document.getElementById('section-zaal-legrand').classList.toggle('hidden', activeSpace !== 'zaal-legrand');
       document.getElementById('section-lavandi').classList.toggle('hidden', activeSpace !== 'lavandi');
+      document.getElementById('section-auditorium').classList.toggle('hidden', activeSpace !== 'auditorium');
 
-      ['office-b', 'zaal-royal', 'zaal-legrand', 'lavandi'].forEach(k => {
+      ['office-b', 'zaal-royal', 'zaal-legrand', 'lavandi', 'auditorium'].forEach(k => {
         const navBtn = document.getElementById('nav-btn-' + k);
         const banBtn = document.getElementById('banner-btn-' + k);
         if (navBtn) navBtn.classList.toggle('active', activeSpace === k);
@@ -1975,9 +2376,12 @@
         } else if (activeSpace === 'zaal-legrand') {
           cta.href = '#booking-zaal-legrand';
           cta.innerHTML = `<span data-i18n="ctaLeGrandShort">${i18n[currentLang].ctaLeGrandShort}</span>`;
-        } else {
+        } else if (activeSpace === 'lavandi') {
           cta.href = '#booking-lavandi';
           cta.innerHTML = `<span data-i18n="ctaLavandiShort">${i18n[currentLang].ctaLavandiShort}</span>`;
+        } else {
+          cta.href = '#booking-auditorium';
+          cta.innerHTML = `<span data-i18n="ctaAudShort">${i18n[currentLang].ctaAudShort}</span>`;
         }
       }
 
@@ -1997,16 +2401,19 @@
         if (activeSpace === 'office-b') cta.innerHTML = `<span data-i18n="ctaBookShort">${i18n[lang].ctaBookShort}</span>`;
         else if (activeSpace === 'zaal-royal') cta.innerHTML = `<span data-i18n="ctaRoyalShort">${i18n[lang].ctaRoyalShort}</span>`;
         else if (activeSpace === 'zaal-legrand') cta.innerHTML = `<span data-i18n="ctaLeGrandShort">${i18n[lang].ctaLeGrandShort}</span>`;
-        else cta.innerHTML = `<span data-i18n="ctaLavandiShort">${i18n[lang].ctaLavandiShort}</span>`;
+        else if (activeSpace === 'lavandi') cta.innerHTML = `<span data-i18n="ctaLavandiShort">${i18n[lang].ctaLavandiShort}</span>`;
+        else cta.innerHTML = `<span data-i18n="ctaAudShort">${i18n[lang].ctaAudShort}</span>`;
       }
       document.getElementById('btn-b-light').textContent = bIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       document.getElementById('btn-r-light').textContent = rIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       document.getElementById('btn-lg-light').textContent = lgIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       document.getElementById('btn-lav-light').textContent = lavIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
+      document.getElementById('btn-aud-light').textContent = audIsEvening ? i18n[lang].lightEve : i18n[lang].lightDay;
       updateOfficeSummaryText();
       updateRoyalSummaryText();
       updateLeGrandSummaryText();
       updateLavandiSummaryText();
+      updateAuditoriumSummaryText();
     }
 
     // SHARED MATERIALS
@@ -3110,12 +3517,6 @@
     lavSunLight.position.set(18, 28, 16);
     lavScene.add(lavSunLight);
 
-    // Architectural footprint matching LAVANDI + WINTERTUIN + ORANGERIE.pdf:
-    // Upper Gallery + Vestiaire + Curved Wall + Inkom/Kantoor 7 (z: -12.8 to -7.4)
-    // Lavandi Brasserie 17.15m x 10.20m (x: -12.6 to +4.55, z: -7.4 to +2.8) + Corridor H on right (x: +4.55 to +8.25)
-    // Wintertuin Brasserie 21.75m x 4.75m (x: -13.5 to +8.25, z: +2.8 to +7.55)
-    // Orangerie Terras 14.55m x 9.95m stepped right wing (x: +8.25 to +22.8, z: -7.2 to +2.75)
-
     const matFloorStone = new THREE.MeshStandardMaterial({ color: 0xDDD8CE, roughness: 0.65 });
     const matFloorWood = new THREE.MeshStandardMaterial({ color: 0x9C856C, roughness: 0.55 });
     const matFloorTerrace = new THREE.MeshStandardMaterial({ color: 0xC6C2BA, roughness: 0.75 });
@@ -3132,7 +3533,6 @@
       lavScene.add(mesh);
     }
 
-    // 1. Main interior slab (Upper Vestiaire/Inkom + Lavandi + Corridor H + Wintertuin)
     const upperSlab = new THREE.Mesh(new THREE.BoxGeometry(23.2, 0.14, 5.4), matFloorStone);
     upperSlab.position.set(-3.35, -0.07, -10.1);
     lavScene.add(upperSlab);
@@ -3141,22 +3541,18 @@
     lavMainFloor.position.set(-4.025, -0.07, -2.3);
     lavScene.add(lavMainFloor);
 
-    // Corridor H connecting Inkom, Lavandi, Orangerie & Wintertuin (x: +4.55 to +8.25)
     const corridorH = new THREE.Mesh(new THREE.BoxGeometry(3.70, 0.14, 15.0), matFloorStone);
     corridorH.position.set(6.40, -0.07, -2.65);
     lavScene.add(corridorH);
 
-    // Wintertuin Brasserie (21.75m x 4.75m along bottom, plus left stairwell G notch)
     const winterFloor = new THREE.Mesh(new THREE.BoxGeometry(21.75, 0.14, 4.75), matFloorStone);
     winterFloor.position.set(-2.625, -0.07, 5.175);
     lavScene.add(winterFloor);
 
-    // 2. Blueprint interior & exterior walls (low-profile architectural height 2.5m so 3D view stays open)
-    // Left outer structural wall & stairwell G core
     addArchWall(-14.95, -12.8, -14.95, 4.2, 2.6, 0.28, matWallDark);
     addArchWall(-14.95, 4.2, -13.5, 4.2, 2.6, 0.28, matWallDark);
     addArchWall(-13.5, 4.2, -13.5, 7.55, 2.6, 0.28, matWallDark);
-    // Bottom Wintertuin glazed facade (with mullions)
+
     const winGlass = new THREE.Mesh(new THREE.BoxGeometry(21.75, 2.5, 0.08), matGlass);
     winGlass.position.set(-2.625, 1.25, 7.55);
     lavScene.add(winGlass);
@@ -3166,25 +3562,20 @@
       lavScene.add(mullion);
     }
 
-    // Wall separating Lavandi from Wintertuin (with double-door openings)
     addArchWall(-12.6, 2.8, -8.2, 2.8, 2.4, 0.24, matWallDark);
     addArchWall(-5.8, 2.8, 4.55, 2.8, 2.4, 0.24, matWallDark);
-    // Wintertuin recessed storage/alcove boxes on lower-left (-13.2 to -8.4, z: 2.8 to 4.9)
     addArchWall(-13.2, 4.9, -8.4, 4.9, 2.2, 0.18, matWall);
     addArchWall(-11.4, 2.8, -11.4, 4.9, 2.2, 0.16, matWall);
     addArchWall(-9.9, 2.8, -9.9, 4.9, 2.2, 0.16, matWall);
     addArchWall(-8.4, 2.8, -8.4, 4.9, 2.2, 0.18, matWall);
 
-    // Right wall separating Lavandi from Corridor H (with two wide doorway gaps)
     addArchWall(4.55, -7.4, 4.55, -5.8, 2.4, 0.24, matWallDark);
     addArchWall(4.55, -3.8, 4.55, -0.5, 2.4, 0.24, matWallDark);
     addArchWall(4.55, 1.4, 4.55, 2.8, 2.4, 0.24, matWallDark);
 
-    // Upper wall separating Lavandi from Upper Hall / Inkom (with central double-door gap)
     addArchWall(-12.6, -7.4, -4.6, -7.4, 2.4, 0.24, matWallDark);
     addArchWall(-2.2, -7.4, 8.25, -7.4, 2.4, 0.24, matWallDark);
 
-    // Curved partition wall in upper gallery (from blueprint)
     const curvePts = [];
     for (let i = 0; i <= 16; i++) {
       const a = Math.PI + (i / 16) * (Math.PI / 2);
@@ -3194,19 +3585,16 @@
       addArchWall(curvePts[i].x, curvePts[i].z, curvePts[i + 1].x, curvePts[i + 1].z, 2.3, 0.18, matWallDark);
     }
 
-    // Inkom & Nieuwe Kantoor 7 partitions (upper right)
     addArchWall(4.55, -12.8, 4.55, -7.4, 2.4, 0.22, matWallDark);
     addArchWall(4.55, -10.3, 8.25, -10.3, 2.4, 0.22, matWallDark);
     addArchWall(8.25, -12.8, 8.25, -5.4, 2.6, 0.28, matWallDark);
     addArchWall(8.25, 1.6, 8.25, 7.55, 2.6, 0.28, matWallDark);
 
-    // 3. Keuken (3.55m deep on left of Lavandi) & L-shaped Bar counter
     addArchWall(-9.05, -7.4, -9.05, 2.8, 2.3, 0.20, matWall);
     const kitchenWorktop = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.95, 9.2), matDuct);
     kitchenWorktop.position.set(-10.8, 0.475, -2.3);
     lavScene.add(kitchenWorktop);
 
-    // L-shaped Bar counter inside Lavandi (x: -8.7 to -6.7, z: -5.4 to +0.2)
     const lavBarLong = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.08, 5.4), matWood);
     lavBarLong.position.set(-8.2, 0.54, -2.6);
     lavScene.add(lavBarLong);
@@ -3267,7 +3655,6 @@
     function updateLavandiEquipment() {
       while (lavEquipmentGroup.children.length > 0) lavEquipmentGroup.remove(lavEquipmentGroup.children[0]);
 
-      // Stepped Orangerie Terras (14.55m x 9.95m) matching the notched blueprint silhouette
       if (document.getElementById('toggle-lav-orangerie').checked) {
         const shape = new THREE.Shape();
         shape.moveTo(8.25, -4.6);
@@ -3286,12 +3673,10 @@
         oraMesh.position.y = 0.0;
         lavEquipmentGroup.add(oraMesh);
 
-        // Stepped outer terrace border steps on top/right
         const stepRing = new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.08, 10.9), matGold);
         stepRing.position.set(17.7, -0.05, -1.8);
         lavEquipmentGroup.add(stepRing);
 
-        // Twin U-shaped Orangerie outdoor bar (5.15m wide) at x: 8.6 to 11.8
         const oraBarBack = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.05, 3.6), matWood);
         oraBarBack.position.set(11.6, 0.525, -1.8);
         lavEquipmentGroup.add(oraBarBack);
@@ -3303,7 +3688,6 @@
         lavEquipmentGroup.add(oraBarTop2);
       }
 
-      // Vestiaire room in upper-left (x: -11.4 to -7.4, z: -12.8 to -10.1)
       if (document.getElementById('toggle-lav-vestiaire').checked) {
         const vestRack = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.85, 2.2), matWood);
         vestRack.position.set(-9.4, 0.925, -11.5);
@@ -3318,13 +3702,10 @@
       while (lavFurnitureGroup.children.length > 0) lavFurnitureGroup.remove(lavFurnitureGroup.children[0]);
 
       const slots = [
-        // Lavandi Brasserie main floor (x: -5.4 to +3.1, z: -5.8 to +1.4)
         [-5.2, -5.6, false], [-2.4, -5.6, false], [0.4, -5.6, false], [3.0, -5.6, false],
         [-5.2, -2.4, false], [-2.4, -2.4, false], [0.4, -2.4, false], [3.0, -2.4, false],
         [-5.2, 0.8, false],  [-2.4, 0.8, false],  [0.4, 0.8, false],  [3.0, 0.8, false],
-        // Wintertuin Brasserie along front glass (x: -6.8 to +6.4, z: +4.6 to +6.1)
         [-6.6, 5.6, false], [-3.8, 5.6, false], [-1.0, 5.6, false], [1.8, 5.6, false], [4.6, 5.6, false], [6.6, 5.6, false],
-        // Orangerie Terras stepped dining deck (x: +14.2 to +20.8, z: -4.8 to +1.4)
         [14.4, -4.8, true], [17.6, -4.8, true], [20.8, -4.8, true],
         [14.4, -1.8, true], [17.6, -1.8, true], [20.8, -1.8, true],
         [14.4, 1.2, true],  [17.6, 1.2, true],  [20.8, 1.2, true], [16.0, -0.3, true]
@@ -3457,6 +3838,303 @@
       window.location.href = mailtoUrl;
     }
 
+    // =====================================================================
+    // 3D ENGINE 5: AUDITORIUM (176 PAX • 260 m² • TIERED SEATS & STAGE)
+    // =====================================================================
+    const audContainer = document.getElementById('canvas-container-auditorium');
+    const audScene = new THREE.Scene();
+    audScene.background = new THREE.Color(0xF4F2ED);
+
+    const audInitW = audContainer.clientWidth || 720;
+    const audInitH = audContainer.clientHeight || 540;
+    const audCamera = new THREE.PerspectiveCamera(45, audInitW / audInitH, 0.1, 160);
+    audCamera.position.set(13.5, 9.5, 16.5);
+
+    const audRenderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    audRenderer.setSize(audInitW, audInitH);
+    audRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    audContainer.appendChild(audRenderer.domElement);
+
+    const audControls = new THREE.OrbitControls(audCamera, audRenderer.domElement);
+    audControls.enableDamping = true;
+    audControls.target.set(0, 1.4, -1.0);
+
+    const audHemiLight = new THREE.HemisphereLight(0xffffff, 0x555555, 0.85);
+    audScene.add(audHemiLight);
+    const audSunLight = new THREE.DirectionalLight(0xfff9ee, 0.9);
+    audSunLight.position.set(-10, 16, 12);
+    audScene.add(audSunLight);
+
+    // 260 m² Auditorium dimensions: 14.0m wide (X) x 18.6m deep (Z) = 260.4 m²
+    const AUD_W = 14.0;
+    const AUD_D = 18.6;
+    const AUD_H = 4.4;
+
+    const audFloor = new THREE.Mesh(new THREE.BoxGeometry(AUD_W, 0.14, AUD_D), new THREE.MeshStandardMaterial({ color: 0xC8C0B4, roughness: 0.7 }));
+    audFloor.position.y = -0.07;
+    audScene.add(audFloor);
+
+    // Front wall with wide projection screen (matching Auditorium-The-Max-007 & 003)
+    const audFrontWall = new THREE.Mesh(new THREE.BoxGeometry(AUD_W + 0.3, AUD_H, 0.24), matWall);
+    audFrontWall.position.set(0, AUD_H / 2, -AUD_D / 2 - 0.12);
+    audScene.add(audFrontWall);
+
+    // Terracotta/orange entrance wall box on front-left
+    const audOrangeWall = new THREE.Mesh(new THREE.BoxGeometry(2.6, AUD_H, 1.6), new THREE.MeshStandardMaterial({ color: 0xB85635, roughness: 0.65 }));
+    audOrangeWall.position.set(-AUD_W / 2 + 1.3, AUD_H / 2, -AUD_D / 2 + 0.8);
+    audScene.add(audOrangeWall);
+
+    // Acoustic horizontal wood-slatted walls on left and right
+    const matAudWoodSlats = new THREE.MeshStandardMaterial({ color: 0x9C6B43, roughness: 0.55 });
+    const leftWoodWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.5, AUD_D - 3.6), matAudWoodSlats);
+    leftWoodWall.position.set(-AUD_W / 2 - 0.07, 2.2, 1.2);
+    audScene.add(leftWoodWall);
+
+    const rightWoodWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.5, AUD_D - 2.4), matAudWoodSlats);
+    rightWoodWall.position.set(AUD_W / 2 + 0.07, 2.2, 0.6);
+    audScene.add(rightWoodWall);
+
+    // Steel H-columns framing the central seating bay
+    [-4.9, 4.9].forEach(cx => {
+      [-4.2, 1.8, 6.8].forEach(cz => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.28, AUD_H, 0.28), matWindowFrame);
+        col.position.set(cx, AUD_H / 2, cz);
+        audScene.add(col);
+      });
+    });
+
+    // Tiered amphitheater concrete risers (11 rows x 16 seats = 176 seats)
+    const NUM_ROWS = 11;
+    const SEATS_PER_ROW = 16;
+    const ROW_START_Z = -3.8;
+    const ROW_PITCH_Z = 1.02;
+    const STEP_RISE_Y = 0.14;
+
+    for (let r = 0; r < NUM_ROWS; r++) {
+      const riserH = (r + 1) * STEP_RISE_Y;
+      const riserZ = ROW_START_Z + r * ROW_PITCH_Z;
+      const riser = new THREE.Mesh(new THREE.BoxGeometry(AUD_W - 0.4, riserH, ROW_PITCH_Z + 0.02), new THREE.MeshStandardMaterial({ color: 0xBDB4A6, roughness: 0.75 }));
+      riser.position.set(0, riserH / 2, riserZ);
+      audScene.add(riser);
+    }
+
+    const audFurnitureGroup = new THREE.Group();
+    audScene.add(audFurnitureGroup);
+    const audEquipmentGroup = new THREE.Group();
+    audScene.add(audEquipmentGroup);
+
+    // Warm beige/tan auditorium upholstery matching Auditorium-The-Max-005.jpg
+    const matAudUpholstery = new THREE.MeshStandardMaterial({ color: 0xA88E72, roughness: 0.8 });
+    const matAudTablet = new THREE.MeshStandardMaterial({ color: 0x3E4044, roughness: 0.45 });
+
+    const audSeatGeo = new THREE.BoxGeometry(0.44, 0.08, 0.42);
+    const audBackGeo = new THREE.BoxGeometry(0.44, 0.54, 0.08);
+    const audArmGeo = new THREE.BoxGeometry(0.06, 0.22, 0.38);
+    const audTabletGeo = new THREE.BoxGeometry(0.36, 0.025, 0.26);
+
+    function createAuditoriumSeat(x, yBase, z, hasTablet = true) {
+      const g = new THREE.Group();
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.36, 8), matBlackMetal);
+      post.position.y = 0.18;
+      g.add(post);
+
+      const cushion = new THREE.Mesh(audSeatGeo, matAudUpholstery);
+      cushion.position.set(0, 0.40, 0);
+      g.add(cushion);
+
+      const backrest = new THREE.Mesh(audBackGeo, matAudUpholstery);
+      backrest.position.set(0, 0.68, 0.18);
+      backrest.rotation.x = 0.12;
+      g.add(backrest);
+
+      [-0.23, 0.23].forEach(ax => {
+        const arm = new THREE.Mesh(audArmGeo, matAudUpholstery);
+        arm.position.set(ax, 0.50, 0.02);
+        g.add(arm);
+      });
+
+      if (hasTablet) {
+        const tablet = new THREE.Mesh(audTabletGeo, matAudTablet);
+        tablet.position.set(0.04, 0.62, -0.26);
+        g.add(tablet);
+      }
+
+      g.position.set(x, yBase, z);
+      return g;
+    }
+
+    function updateAuditoriumEquipment() {
+      while (audEquipmentGroup.children.length > 0) audEquipmentGroup.remove(audEquipmentGroup.children[0]);
+
+      if (document.getElementById('toggle-aud-stage').checked) {
+        // Raised stage (9.6m x 3.2m x 0.65m) with side steps
+        const stage = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.65, 3.2), new THREE.MeshStandardMaterial({ color: 0xB8AD9E, roughness: 0.7 }));
+        stage.position.set(0.4, 0.325, -AUD_D / 2 + 1.8);
+        audEquipmentGroup.add(stage);
+
+        // Wide projection screen with black border
+        const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(7.8, 2.4, 0.08), matBlackMetal);
+        screenFrame.position.set(0.4, 2.35, -AUD_D / 2 + 0.06);
+        audEquipmentGroup.add(screenFrame);
+
+        const screenSurface = new THREE.Mesh(new THREE.BoxGeometry(7.5, 2.15, 0.02), matTableTop);
+        screenSurface.position.set(0.4, 2.35, -AUD_D / 2 + 0.105);
+        audEquipmentGroup.add(screenSurface);
+
+        // Black lectern + white cocktail table on stage
+        const lectern = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.15, 0.50), matBlackMetal);
+        lectern.position.set(-1.6, 1.225, -AUD_D / 2 + 2.4);
+        audEquipmentGroup.add(lectern);
+
+        const cocktailTop = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 16), matTableTop);
+        cocktailTop.position.set(2.4, 1.72, -AUD_D / 2 + 2.4);
+        audEquipmentGroup.add(cocktailTop);
+        const cocktailBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, 1.05, 12), matTableTop);
+        cocktailBase.position.set(2.4, 1.175, -AUD_D / 2 + 2.4);
+        audEquipmentGroup.add(cocktailBase);
+
+        // Rear elevated AV control booth window (Auditorium-The-Max-006.jpg)
+        const boothWall = new THREE.Mesh(new THREE.BoxGeometry(AUD_W - 2.4, 2.4, 0.24), matWall);
+        boothWall.position.set(0, 2.75, AUD_D / 2 - 1.1);
+        audEquipmentGroup.add(boothWall);
+
+        const boothGlass = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.1, 0.08), matGlass);
+        boothGlass.position.set(0, 2.95, AUD_D / 2 - 1.08);
+        audEquipmentGroup.add(boothGlass);
+      }
+
+      // Optional mobile stage extension (+€100 excl.)
+      if (document.getElementById('toggle-aud-mobile-stage').checked) {
+        const extStage = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.55, 1.6), matBlackMetal);
+        extStage.position.set(0.4, 0.275, -AUD_D / 2 + 4.1);
+        audEquipmentGroup.add(extStage);
+      }
+    }
+
+    let audActivePreset = 'full';
+    function rebuildAuditoriumFurniture(seatsCount, hasTablets) {
+      while (audFurnitureGroup.children.length > 0) audFurnitureGroup.remove(audFurnitureGroup.children[0]);
+
+      let placed = 0;
+      for (let r = 0; r < NUM_ROWS && placed < seatsCount; r++) {
+        const yBase = (r + 1) * STEP_RISE_Y;
+        const zPos = ROW_START_Z + r * ROW_PITCH_Z;
+        for (let c = 0; c < SEATS_PER_ROW && placed < seatsCount; c++) {
+          const xPos = -4.25 + c * 0.565;
+          audFurnitureGroup.add(createAuditoriumSeat(xPos, yBase, zPos, hasTablets));
+          placed++;
+        }
+      }
+
+      document.getElementById('hud-aud-guests').textContent = seatsCount;
+      document.getElementById('hud-aud-desks').textContent = hasTablets ? seatsCount : 0;
+      document.getElementById('hud-aud-sqm-pp').textContent = (260 / Math.max(seatsCount, 1)).toFixed(1);
+      document.getElementById('val-aud-chairs').textContent = seatsCount;
+      if (document.getElementById('book-aud-guests')) document.getElementById('book-aud-guests').value = seatsCount;
+      updateAuditoriumSummaryText();
+    }
+
+    function applyAuditoriumPreset(preset) {
+      audActivePreset = preset;
+      ['full', 'seminary', 'keynote', 'panel'].forEach(p => {
+        const btn = document.getElementById('preset-aud-' + p);
+        if (btn) btn.classList.toggle('active', p === preset);
+      });
+      const configs = {
+        full:     { seats: 176, tablets: true },
+        seminary: { seats: 120, tablets: true },
+        keynote:  { seats: 176, tablets: false },
+        panel:    { seats: 96,  tablets: true }
+      };
+      const cfg = configs[preset] || configs.full;
+      document.getElementById('slider-aud-chairs').value = cfg.seats;
+      document.getElementById('toggle-aud-tablets').checked = cfg.tablets;
+      rebuildAuditoriumFurniture(cfg.seats, cfg.tablets);
+    }
+
+    function customAuditoriumAdjust() {
+      const seats = parseInt(document.getElementById('slider-aud-chairs').value, 10);
+      const tablets = document.getElementById('toggle-aud-tablets').checked;
+      rebuildAuditoriumFurniture(seats, tablets);
+    }
+
+    function syncAuditoriumGuestsFromForm(val) {
+      const g = Math.max(1, Math.min(176, parseInt(val, 10) || 1));
+      document.getElementById('slider-aud-chairs').value = g;
+      rebuildAuditoriumFurniture(g, document.getElementById('toggle-aud-tablets').checked);
+    }
+
+    function setAuditoriumCameraView(view) {
+      ['perspective', 'top', 'eye'].forEach(v => document.getElementById('cam-aud-' + v).classList.remove('active'));
+      document.getElementById('cam-aud-' + view).classList.add('active');
+      if (view === 'perspective') { audCamera.position.set(13.5, 9.5, 16.5); audControls.target.set(0, 1.4, -1.0); }
+      else if (view === 'top') { audCamera.position.set(0, 22.0, 0.01); audControls.target.set(0, 0, 0); }
+      else { audCamera.position.set(0, 2.4, 5.2); audControls.target.set(0.4, 1.9, -8.5); }
+      audControls.update();
+    }
+
+    let audIsEvening = false;
+    function toggleAuditoriumLighting() {
+      audIsEvening = !audIsEvening;
+      audScene.background = new THREE.Color(audIsEvening ? 0x161514 : 0xF4F2ED);
+      audHemiLight.intensity = audIsEvening ? 0.32 : 0.85;
+      audSunLight.intensity = audIsEvening ? 0.18 : 0.9;
+      document.getElementById('btn-aud-light').textContent = audIsEvening ? i18n[currentLang].lightEve : i18n[currentLang].lightDay;
+    }
+
+    function calculateAuditoriumPricing() {
+      const seats = parseInt(document.getElementById('slider-aud-chairs').value || '176', 10);
+      const hasTablets = document.getElementById('toggle-aud-tablets').checked;
+      const hasMobileStage = document.getElementById('toggle-aud-mobile-stage').checked;
+      const hasTech = document.getElementById('toggle-aud-tech').checked;
+
+      const baseExcl = RATE_AUDITORIUM_EXCL;
+      const baseIncl = RATE_AUDITORIUM_INCL;
+      const extrasExcl = (hasMobileStage ? RATE_AUDITORIUM_MOBILE_STAGE_EXCL : 0) + (hasTech ? RATE_AUDITORIUM_TECH_EXCL : 0);
+      const extrasIncl = (hasMobileStage ? RATE_AUDITORIUM_MOBILE_STAGE_INCL : 0) + (hasTech ? RATE_AUDITORIUM_TECH_INCL : 0);
+      return { seats, hasTablets, baseExcl, baseIncl, extrasExcl, extrasIncl, grandExcl: baseExcl + extrasExcl, grandIncl: baseIncl + extrasIncl };
+    }
+
+    function updateAuditoriumSummaryText() {
+      const seats = document.getElementById('slider-aud-chairs').value;
+      const hasTablets = document.getElementById('toggle-aud-tablets').checked;
+      document.getElementById('sum-aud-layout').textContent = audActivePreset.toUpperCase();
+      document.getElementById('sum-aud-seats').textContent = `${seats} stoelen • ${hasTablets ? seats : 0} tafeltjes`;
+      updateAuditoriumQuote();
+    }
+
+    function updateAuditoriumQuote() {
+      const { baseExcl, extrasExcl, grandExcl, grandIncl } = calculateAuditoriumPricing();
+      document.getElementById('sum-aud-base').textContent = `${formatEur(baseExcl)} excl.`;
+      document.getElementById('sum-aud-extras').textContent = `${formatEur(extrasExcl)} excl.`;
+      document.getElementById('sum-aud-price-excl').textContent = formatEur(grandExcl);
+      document.getElementById('sum-aud-price-incl').textContent = formatEur(grandIncl);
+    }
+
+    function submitAuditoriumBooking(e) {
+      e.preventDefault();
+      const date = document.getElementById('book-aud-date').value;
+      const name = document.getElementById('book-aud-name').value.trim();
+      const email = document.getElementById('book-aud-email').value.trim();
+      const notes = document.getElementById('book-aud-notes').value.trim();
+      const { seats, hasTablets, grandExcl, grandIncl } = calculateAuditoriumPricing();
+      const subject = `THE MAX Offerte Auditorium (${formatEur(grandIncl)} incl.) — ${name} — ${date}`;
+      const bodyLines = [
+        `Hallo THE MAX Team (info@themax.world),`,
+        `Aanvraag voor Auditorium (176 zitplaatsen, 260 m²): ${name} (${email}), Datum: ${date}, Zitplaatsen: ${seats}, Schrijftafeltjes: ${hasTablets ? 'Ja' : 'Nee'}.`,
+        `Totaal: ${formatEur(grandExcl)} excl. / ${formatEur(grandIncl)} incl. BTW.`,
+        `Meer info: https://www.themax.world/zaal/auditorium/`,
+        `Opmerkingen: ${notes || '-'}`
+      ].join('\n');
+      const mailtoUrl = `mailto:info@themax.world?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+      document.getElementById('mailto-aud-link').href = mailtoUrl;
+      document.getElementById('booking-aud-confirm').classList.remove('hidden');
+      document.getElementById('conf-aud-details').textContent = currentLang === 'nl'
+        ? `Offerte voor ${name} (${date}, ${formatEur(grandIncl)} incl. BTW) staat klaar om per e-mail te versturen naar info@themax.world.`
+        : `Quote for ${name} (${date}, ${formatEur(grandIncl)} incl. VAT) is ready to send via email to info@themax.world.`;
+      window.location.href = mailtoUrl;
+    }
+
     function printQuote() {
       window.print();
     }
@@ -3468,6 +4146,7 @@
     document.getElementById('book-r-date').valueAsDate = tomorrow;
     document.getElementById('book-lg-date').valueAsDate = tomorrow;
     document.getElementById('book-lav-date').valueAsDate = tomorrow;
+    document.getElementById('book-aud-date').valueAsDate = tomorrow;
 
     applyOfficePreset('boardroom');
     updateOfficeEquipment();
@@ -3482,6 +4161,9 @@
     applyLavandiPreset('brasserie');
     updateLavandiEquipment();
 
+    applyAuditoriumPreset('full');
+    updateAuditoriumEquipment();
+
     window.addEventListener('resize', resizeActive3DViewer);
 
     function animate() {
@@ -3495,9 +4177,12 @@
       } else if (activeSpace === 'zaal-legrand') {
         lgControls.update();
         lgRenderer.render(lgScene, lgCamera);
-      } else {
+      } else if (activeSpace === 'lavandi') {
         lavControls.update();
         lavRenderer.render(lavScene, lavCamera);
+      } else {
+        audControls.update();
+        audRenderer.render(audScene, audCamera);
       }
     }
     animate();
